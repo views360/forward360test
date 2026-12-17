@@ -1,2 +1,47 @@
-# forward360test
-Sandbox area for new features
+# Forward360
+
+Position, orient and publish 360° photos to Google Street View: a single photo, a whole sequence, or frames extracted from a 360° video.
+
+**▶ Use it now: [views360.github.io/forward360](https://views360.github.io/forward360/)**. Nothing to install, and it works on computers, tablets and phones.
+
+## What it does
+
+- **Load** a single 360° photo or a whole sequence of 360° JPGs (2:1 equirectangular).
+- **Position** each photo on a satellite or street map, and drag pins to fine-tune.
+- **Orient** each photo by setting its forward view, so Street View opens facing the way you were travelling. For a sequence, *Aim all at next pin* sets a starting direction for every photo in one click, and *Use this forward view for all photos* copies one forward view to the rest.
+- **Check** your photos with a 360° viewer, map view cone, Street View-style arrows and a metadata inspector.
+- **Save** updated JPGs with correct GPS, heading and 360° (GPano) tags, one at a time or as a zip.
+- **Publish** straight to Google Street View, linking photos into a connected path and joining them to photos you published before. Then check, re-link or delete them in **My Street View photos**.
+- **Check before publishing** for photos with no position, duplicates, big gaps and strays, with a button to go to each one.
+- **Nadir patch:** cover the tripod or pole at the bottom of every photo with your logo or a plain disc, previewed in the viewer.
+- **Undo** any move or forward-view change (Ctrl+Z), and **save your work** as you go or as a project file to carry on later.
+- **Search for a place** on the map to move a misplaced photo straight there.
+
+Your photos stay on your device until you choose to publish them. Publishing goes straight from your browser to Google, with no server in between. See the [privacy policy](https://views360.github.io/forward360/privacy.html).
+
+## Desktop version: extract photos from a 360° video
+
+Extracting geotagged photos from a 360° video and its GPX track uses FFmpeg on your computer, so it needs the desktop version. It can pick the sharpest frame near each spot and leave out dark ones. FFmpeg is included:
+
+| Your computer | Download |
+|---|---|
+| Windows | **[Forward360-Windows.zip](https://github.com/views360/forward360/releases/latest/download/Forward360-Windows.zip)** |
+| Mac (Apple Silicon or Intel) | **[Forward360-Mac.zip](https://github.com/views360/forward360/releases/latest/download/Forward360-Mac.zip)** |
+
+1. Unzip it into a folder of its own.
+2. Make sure [Python 3.7+](https://www.python.org/downloads/) or [Node.js 14+](https://nodejs.org/) is installed. You only need one. The desktop version runs a small helper (a local web server) on your computer for video extraction and Google sign-in, and Python or Node.js is what runs it. If neither is installed, the launcher explains what to do and opens the Python download page. On Windows, select **Add python.exe to PATH** in the Python installer.
+3. Double-click `Windows_Start_Forward360.bat` (Windows) or `Mac_Start_Forward360.command` (Mac). The first time, your computer may ask you to confirm running something downloaded from the internet: the included `README.txt` explains how.
+
+The desktop version does everything the website does, plus video extraction. All downloads are on the [Releases page](https://github.com/views360/forward360/releases).
+
+## Support
+
+Forward360 is free. If it's useful to you, you can [buy me some juice 🧃](https://buymeacoffee.com/kelvinahill).
+
+Found a problem or have an idea? [Open an issue](https://github.com/views360/forward360/issues).
+
+## Licence
+
+Forward360 is free software under the [GNU Affero General Public License v3.0](LICENSE). It uses [three.js](https://threejs.org/) (MIT), [Leaflet](https://leafletjs.com/) (BSD-2-Clause) and [JSZip](https://stuk.github.io/jszip/) (MIT), and the desktop version uses [FFmpeg](https://ffmpeg.org/). The Windows download includes FFmpeg 9.1 (LGPL v3, built by [BtbN](https://github.com/BtbN/FFmpeg-Builds)) and the Mac download includes FFmpeg 6.1.1 (GPL v3, built by [osxexperts.net](https://osxexperts.net) and [evermeet.cx](https://evermeet.cx/ffmpeg/)), unchanged, with their licences in the `FFmpeg-licence` folder; their source code is on the Releases page.
+
+“Google”, “Street View” and “Google Maps” are trademarks of Google LLC. Forward360 is not made or endorsed by Google.
