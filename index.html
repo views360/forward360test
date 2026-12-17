@@ -521,6 +521,19 @@
     #nadirPreview { width: 84px; height: 84px; border-radius: 50%; background: repeating-conic-gradient(#2a2f3a 0% 25%, #1d212a 0% 50%) 50% / 14px 14px; flex: none; }
     #nadirPanel .nadir-note { font-size: 11.5px; color: var(--muted); margin: 8px 0 0; }
     #nadirPanel button { font-size: 12.5px; padding: 5px 9px; }
+    /* Blur mode */
+    #blurBar { display: none; position: absolute; top: 10px; left: 50%; transform: translateX(-50%); z-index: 30; align-items: center; gap: 10px; width: min(560px, calc(100% - 20px)); box-sizing: border-box;
+      background: rgba(23,26,33,.95); border: 1px solid #a78bfa; border-radius: 10px; padding: 7px 8px 7px 12px; font-size: 12.5px; box-shadow: 0 6px 18px rgba(0,0,0,.5); max-width: calc(100% - 20px); }
+    #blurBar.show { display: flex; }
+    #blurBar .blur-bar-btns { display: flex; gap: 6px; flex: none; }
+    #blurBarText { flex: 1; }
+    #blurBar button { padding: 4px 9px; font-size: 12px; }
+    #panoContainer.blur-mode { cursor: crosshair; }
+    #blurDraw { display: none; position: absolute; z-index: 25; border: 2px dashed #c4b5fd; background: rgba(167,139,250,.18); pointer-events: none; }
+    #blurBtn.on { border-color: #a78bfa; color: #c4b5fd; }
+    #blurBtn.on .sw { background: rgba(167,139,250,.3); border-color: #a78bfa; }
+    #blurBtn.on .sw::after { background: #a78bfa; }
+    .badge.blur { background: rgba(167,139,250,.18); border-color: #a78bfa; color: #ddd6fe; }
     /* On/off switches under the viewer */
     button.tgl { gap: 8px; }
     button.tgl .sw { position: relative; width: 28px; height: 16px; border-radius: 8px; background: #3a4150; border: 1px solid #4b5563; flex: none; transition: background .15s, border-color .15s; }
@@ -557,6 +570,10 @@
     #map { --ctl: 32px; }
     /* Same height for buttons and fields throughout */
     .heading-input-group button, .project-bar button, .project-bar .file-btn, .sidebar-header .file-btn { height: 32px; box-sizing: border-box; }
+    .heading-input-group { gap: 5px; }
+    .heading-input-group button { padding-left: 9px; padding-right: 9px; }
+    .heading-input-group button.tgl { gap: 6px; }
+    .tgl-group .tgl-gear { padding: 6px 8px; }
     .map-legend { background: var(--panel); border: 1px solid var(--border); border-radius: 8px; font-size: 11.5px; color: var(--muted); line-height: 1.5; box-shadow: 0 2px 8px rgba(0,0,0,.35); max-width: min(330px, calc(100vw - 112px)); }
     .map-legend summary { height: calc(var(--ctl) - 2px); display: flex; align-items: center; gap: 7px; padding: 0 11px; cursor: pointer; color: var(--text); font-size: 12.5px; list-style: none; white-space: nowrap; }
     .map-legend summary::-webkit-details-marker { display: none; }
@@ -835,6 +852,25 @@
     .gsv-tabs { display: flex; gap: 4px; border-bottom: 1px solid var(--border); margin: 8px 0 12px; }
     .gsv-tabs button { border: 1px solid transparent; border-bottom: none; border-radius: 6px 6px 0 0; background: transparent; color: var(--muted); }
     .gsv-tabs button.active { background: var(--panel-alt); border-color: var(--border); color: var(--text); }
+    /* Fix direction / position editor */
+    .ge-strip-wrap { position: relative; margin: 6px 0 10px; user-select: none; }
+    .ge-strip { position: relative; height: 150px; border-radius: 8px; overflow: hidden; background: #000 center / 100% 100% no-repeat; cursor: ew-resize; touch-action: none; border: 1px solid var(--border); }
+    .ge-centre { position: absolute; top: 0; bottom: 0; left: 50%; width: 2px; margin-left: -1px; background: #10b981; box-shadow: 0 0 0 1px rgba(0,0,0,.4); pointer-events: none; }
+    .ge-centre span { position: absolute; top: 4px; left: 5px; font-size: 10.5px; color: #fff; background: rgba(16,185,129,.85); padding: 0 5px; border-radius: 4px; }
+    .ge-mark { position: absolute; top: 0; bottom: 0; width: 2px; margin-left: -1px; background: #f97316; pointer-events: none; }
+    .ge-tape { position: relative; height: 22px; overflow: hidden; border-bottom: 1px solid var(--border); font-size: 11px; color: var(--muted); }
+    .ge-tape span { position: absolute; top: 0; transform: translateX(-50%); white-space: nowrap; }
+    .ge-tape span.major { color: var(--text); font-weight: 700; }
+    .ge-tape span.major.n { color: #f87171; }
+    .ge-grid { display: grid; grid-template-columns: 1fr 250px; gap: 12px; }
+    #geMap { height: 260px; border-radius: 8px; border: 1px solid var(--border); }
+    .ge-controls { font-size: 12.5px; display: flex; flex-direction: column; gap: 10px; }
+    .ge-label { font-weight: 600; margin-bottom: 4px; }
+    .ge-row { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-top: 4px; }
+    .ge-row input[type=number] { width: 90px; background: var(--bg); color: var(--text); border: 1px solid var(--border); border-radius: 6px; padding: 5px 7px; font-size: 14px; }
+    .ge-compass { color: var(--muted); }
+    .ge-nudge button { padding: 4px 8px; font-size: 12px; }
+    @media (max-width: 760px) { .ge-grid { grid-template-columns: 1fr; } #geMap { height: 220px; } .ge-strip { height: 110px; } }
     .gsv-pane { display: none; }
     .gsv-pane.active { display: block; }
     .gsv-setup ol { padding-left: 20px; }
@@ -906,6 +942,7 @@
       <button data-proxy="setForwardBtn"><span class="am-ic">🎯</span>Set forward view (as image centre)</button>
       <button data-proxy="applyForwardAllBtn"><span class="am-ic">🔁</span>Replicate forward view on all photos</button>
       <button data-proxy="toggleArrowsBtn" data-live-label="1"><span class="am-ic">➤</span><span class="am-text">Street View arrows</span></button>
+      <button data-proxy="blurBtn" data-live-label="blur"><span class="am-ic">🫥</span><span class="am-text">Blur faces and number plates</span></button>
       <button data-proxy="nadirBtn" data-live-label="nadir"><span class="am-ic">⭕</span><span class="am-text">Nadir patch</span></button>
       <button data-proxy="nadirSettingsBtn"><span class="am-ic">⚙</span>Nadir patch settings</button>
       <button data-proxy="toggleInspectorBtn"><span class="am-ic">🔍</span>Metadata inspector</button>
@@ -961,6 +998,8 @@
 </div>
       <button id="viewCrosshair" style="display:none;" title="Set forward view as image centre" aria-label="Set forward view as image centre"></button>
       <div id="alignToast"></div>
+      <div id="blurBar" role="status"><span id="blurBarText"></span><span class="blur-bar-btns"><button id="blurUndoBtn" title="Undo (Ctrl+Z)">↶</button><button id="blurClearBtn">Clear all</button><button id="blurDoneBtn" class="primary">Done</button></span></div>
+      <div id="blurDraw"></div>
       <div class="empty-state" id="emptyState">
         <p>Click <strong><span class="inl ic-file"><svg class="ic" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 8.5V18a1.5 1.5 0 0 0 1.5 1.5h16a1.5 1.5 0 0 0 1.5-1.5V9.5A1.5 1.5 0 0 0 20 8h-8l-2-2.5H4A1.5 1.5 0 0 0 2.5 7z"/><rect x="6" y="3" width="7" height="6" rx="0.8" transform="rotate(-10 9.5 6)"/><rect x="11" y="2.6" width="7" height="6" rx="0.8" transform="rotate(8 14.5 5.6)"/><path d="M6.5 15.5l3-3 2.5 2.5 2-2 3.5 3.5" stroke-width="1.5"/></svg></span> Load</strong> at the top to open a sequence of 360° JPGs or a single 360° photo, or <strong><span class="inl ic-file"><svg class="ic" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="4" width="13" height="16" rx="1.5"/><path d="M5.5 4v16M12.5 4v16"/><path d="M3.6 7h0.8M3.6 10.5h0.8M3.6 14h0.8M3.6 17.3h0.8M13.6 7h0.8M13.6 10.5h0.8M13.6 14h0.8M13.6 17.3h0.8" stroke-width="1.4"/><path d="M15.5 12h6M19 9.2l2.6 2.8-2.6 2.8"/></svg></span> Extract JPGs from video</strong> to make a sequence from a 360° video and its GPX track. Your photos stay on your device until you choose to publish them.</p>
       </div>
@@ -981,6 +1020,7 @@
         <button id="setForwardBtn" disabled class="primary" title="Set forward view as image centre: make the spot under the crosshair this photo's forward view (or click the crosshair)">🎯 Set view</button>
         <button id="applyForwardAllBtn" disabled title="Replicate this forward view on all photos: gives every photo the same forward view as this one (the same spot in the picture, and the same tilt). Useful when the camera was fixed in place on a video walk. Each photo keeps its own direction on the map.">🔁 Replicate view</button>
         <button id="toggleArrowsBtn" class="tgl on" role="switch" aria-checked="true" disabled title="Street View arrows: show or hide the simulated forward/back arrows in the 360° view, like the ones Google shows between connected photos (on)">Arrows <span class="sw" aria-hidden="true"></span></button>
+        <button id="blurBtn" class="tgl" role="switch" aria-checked="false" disabled title="Blur faces and number plates: turn on, then drag a box over each one in the photo. Click a box to remove it. The blur is added when you save or publish.">Blur <span class="sw" aria-hidden="true"></span></button>
         <button id="toggleInspectorBtn" disabled title="Metadata inspector: show this photo's location, direction and other data saved in the file">🔍 Metadata</button>
         <span class="tgl-group"><button id="nadirBtn" class="tgl" role="switch" aria-checked="false" disabled title="Nadir patch: turn on or off adding your logo or a plain disc at the bottom of photos, covering the tripod or pole (off)">Nadir <span class="sw" aria-hidden="true"></span></button><button id="nadirSettingsBtn" class="tgl-gear" disabled title="Nadir patch settings: logo, colour, size, direction and which photos" aria-label="Nadir patch settings">⚙</button></span>
       </div>
@@ -1114,6 +1154,7 @@
         <li><a href="#help-extract" data-help-jump="help-extract">Extract JPGs from a 360° video</a></li>
         <li><a href="#help-forward" data-help-jump="help-forward">Set the forward view</a></li>
         <li><a href="#help-single" data-help-jump="help-single">A single 360° photo</a></li>
+        <li><a href="#help-blur" data-help-jump="help-blur">Blur faces and number plates</a></li>
         <li><a href="#help-nadir" data-help-jump="help-nadir">Nadir patch (logo or tripod cap)</a></li>
         <li><a href="#help-publish" data-help-jump="help-publish">Publish to Google Street View</a></li>
       </ul>
@@ -1156,6 +1197,16 @@
     </ol>
     <a class="help-top" href="#helpToc" data-help-jump="helpTitle">↑ Back to contents</a>
 
+    <h3 class="help-h" id="help-blur">Blur faces and number plates</h3>
+    <ol>
+      <li>Google doesn't blur photos for you: it's up to you to blur faces, number plates and anything else private before publishing. Once a blurred photo is published, the blur can't be removed, so check carefully.</li>
+      <li>Turn on the <strong>Blur</strong> switch under the photo, then drag a box over each face or number plate. The area is blurred in the viewer straight away. Click a box to remove it, or press <strong>↶</strong> (or Ctrl+Z) to undo.</li>
+      <li>Press <strong>Done</strong> to look around again, and move on to the next photo to carry on. Photos with blurred areas show 🫥 and the number of areas in the photo list.</li>
+      <li>The blur is added to the photo when you save or publish it; your original files aren't changed. Blurred areas are saved with your project and in this browser.</li>
+      <li>If a device can't redraw a very large photo (some phones), Forward360 won't publish that photo rather than publish it without its blur.</li>
+    </ol>
+    <a class="help-top" href="#helpToc" data-help-jump="helpTitle">↑ Back to contents</a>
+
     <h3 class="help-h" id="help-nadir">Nadir patch (logo or tripod cap)</h3>
     <ol>
       <li>Click the <strong>Nadir</strong> switch under the photo to cover the tripod or pole at the bottom of each photo with your logo or a plain disc. Its settings open with it; the <strong>⚙</strong> beside the switch opens them again.</li>
@@ -1173,6 +1224,7 @@
       <li>Look at <strong>Check before publishing</strong>: it points out photos with no position, photos on top of each other, big gaps and photos far from the rest, with a button to go to each one.</li>
       <li>Choose whether to connect the photos in a chain, and optionally join the start or end to a photo you published before. Then click <strong>Publish</strong>. Your forward-view changes are included, even if you haven't downloaded them. Leave <strong>Re-save each photo so its centre is the forward view</strong> selected: Google Maps opens each photo facing the centre of the image, so this is what makes it open facing your forward view.</li>
       <li>Google reviews each photo before it goes live, and links can take up to 4 days to appear. Check progress, headings and links, or delete uploads, with <strong><span class="inl ic-gsv"><svg class="ic" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 21s-4.8-4.6-4.8-8.2a4.8 4.8 0 0 1 9.6 0C12.8 16.4 8 21 8 21z"/><circle cx="8" cy="12.7" r="1.6"/><path d="M15 6h6.5M15 11h6.5M16.5 16h5"/></svg></span> My Street View photos</strong> in the toolbar. Deleting also takes time: deleted photos can show in Google Maps as empty black images until Google catches up. After deleting photos from a sequence, click <strong>Re-send headings &amp; links</strong> for that sequence to link the photos that are now next to each other.</li>
+      <li>To fix a photo that's already on Google, open <strong>My Street View photos</strong>, tick it and click <strong>✏️ Fix direction / position</strong>. Drag the picture sideways (or use the buttons) until the compass under it and the green line on the map are right, or drag its pin to a new spot, then click <strong>Save to Google</strong>. Tick several photos to turn them all by the same amount, for example when a camera's compass was out for a whole walk. The photos aren't uploaded again and keep their links; changes can take a while to show in Google Maps.</li>
     </ol>
     <a class="help-top" href="#helpToc" data-help-jump="helpTitle">↑ Back to contents</a>
     <div class="modal-footer">
@@ -1439,7 +1491,7 @@
                 <option value="bad">Rejected</option>
               </select>
             </label>
-            <button id="gsvRefresh">↻ Refresh</button><button id="gsvDeleteSel" disabled>🗑️ Delete selected</button>
+            <button id="gsvRefresh">↻ Refresh</button><button id="gsvEditSel" disabled title="Fix the direction or position of the selected photos on Google, without uploading them again">✏️ Fix direction / position</button><button id="gsvDeleteSel" disabled>🗑️ Delete selected</button>
           </span>
         </div>
         <div class="vx-warn" id="gsvSelBanner" style="display:none;background:rgba(245,158,11,.12);border:1px solid var(--amber);border-radius:8px;padding:7px 10px;"></div>
@@ -1452,6 +1504,45 @@
         <p class="vx-error" id="gsvPhotosError"></p>
         <div class="modal-footer"><span></span><button id="gsvPhotosClose">Close</button></div>
       </div>
+    </div>
+  </div>
+</div>
+
+<!-- Fix the direction or position of photos already on Google -->
+<div class="modal-backdrop" id="gsvEditModal" role="dialog" aria-modal="true" aria-labelledby="gsvEditTitle">
+  <div class="modal wide">
+    <h2 id="gsvEditTitle">✏️ Fix direction / position</h2>
+    <p class="vx-note" id="gsvEditIntro" style="margin-top:0;"></p>
+    <div class="ge-strip-wrap">
+      <div class="ge-strip" id="geStrip" title="Drag sideways to turn the photo. Click a spot to see which way it faces on the map.">
+        <div class="ge-centre"><span>centre</span></div>
+        <div class="ge-mark" id="geMark" style="display:none;"></div>
+      </div>
+      <div class="ge-tape" id="geTape" aria-hidden="true"></div>
+    </div>
+    <div class="ge-grid">
+      <div id="geMap"></div>
+      <div class="ge-controls">
+        <div id="geHeadingBox">
+          <label class="ge-label" for="geHeading" id="geHeadingLabel">Centre of the photo faces</label>
+          <div class="ge-row"><input type="number" id="geHeading" step="0.5" /><span id="geHeadingUnit">°</span><span id="geCompass" class="ge-compass"></span></div>
+          <div class="ge-row ge-nudge">
+            <button data-turn="-10">↺ 10°</button><button data-turn="-1">↺ 1°</button><button data-turn="1">1° ↻</button><button data-turn="10">10° ↻</button>
+          </div>
+          <div class="ge-row ge-nudge"><button data-turn="180" title="Turn the photo right round: use this if it faces backwards">Turn 180°</button><button id="geResetTurn">Reset</button></div>
+        </div>
+        <div id="gePosBox">
+          <div class="ge-label">Position</div>
+          <div class="vx-note" style="margin:0;" id="gePosInfo">Drag the blue pin on the map to move the photo.</div>
+          <div class="ge-row"><button id="geResetPos">Reset position</button></div>
+        </div>
+        <div class="vx-note" style="margin:6px 0 0;">The green line shows where the centre of the photo faces; the orange line shows the spot you clicked in the picture. Changes take a while to appear in Google Maps.</div>
+      </div>
+    </div>
+    <p class="vx-error" id="geError"></p>
+    <div class="modal-footer">
+      <span id="geStatus" class="vx-note" style="margin:0;"></span>
+      <span class="vx-buttons"><button id="geCancel">Cancel</button><button class="primary" id="geSave" disabled>Save to Google</button></span>
     </div>
   </div>
 </div>
@@ -2137,7 +2228,7 @@ function initForwardViews(photos, trustSaved) {
 const undoStack = [];
 function pushUndo(label) {
   if (!state.photos.length) return;
-  undoStack.push({ label, items: state.photos.map(p => ({ p, lat: p.lat, lon: p.lon, heading: p.heading, yawOffset: p.yawOffset, viewPitch: p.viewPitch, modified: p.modified })) });
+  undoStack.push({ label, items: state.photos.map(p => ({ p, lat: p.lat, lon: p.lon, heading: p.heading, yawOffset: p.yawOffset, viewPitch: p.viewPitch, modified: p.modified, blurs: (p.blurs || []).slice() })) });
   if (undoStack.length > 100) undoStack.shift();
   updateUndoBtn();
 }
@@ -2157,13 +2248,14 @@ function refreshAfterBulkChange() {
   updateInspector();
   document.getElementById("downloadAllBtn").disabled = !canDownloadAll();
   scheduleAutosave();
+  refreshBlurView();
 }
 function undoLast() {
   const u = undoStack.pop();
   if (!u) return;
   u.items.forEach(it => {
     if (!state.photos.includes(it.p)) return;
-    Object.assign(it.p, { lat: it.lat, lon: it.lon, heading: it.heading, yawOffset: it.yawOffset, viewPitch: it.viewPitch, modified: it.modified });
+    Object.assign(it.p, { lat: it.lat, lon: it.lon, heading: it.heading, yawOffset: it.yawOffset, viewPitch: it.viewPitch, modified: it.modified, blurs: it.blurs });
   });
   refreshAfterBulkChange();
   updateUndoBtn();
@@ -2196,7 +2288,8 @@ const photoKey = p => `${p.name}|${p.file && p.file.size ? p.file.size : ""}`;
 const round6 = v => (v === null || v === undefined || !isFinite(v)) ? null : Math.round(v * 1e6) / 1e6;
 function photoRecord(p) {
   return { name: p.name, size: p.file && p.file.size ? p.file.size : null, lat: round6(p.lat), lon: round6(p.lon),
-           heading: round6(p.heading), yawOffset: round6(p.yawOffset || 0), viewPitch: Math.round(p.viewPitch || 0) };
+           heading: round6(p.heading), yawOffset: round6(p.yawOffset || 0), viewPitch: Math.round(p.viewPitch || 0),
+           ...(p.blurs && p.blurs.length ? { blurs: p.blurs } : {}) };
 }
 function readAutosave() {
   try { const d = JSON.parse(localStorage.getItem(AUTOSAVE_KEY) || "null"); return d && d.entries ? d : { entries: {} }; }
@@ -2219,12 +2312,14 @@ function scheduleAutosave() {
 const recordDiffers = (p, e) =>
   Math.abs((p.lat ?? 999) - (e.lat ?? 999)) > 1e-6 || Math.abs((p.lon ?? 999) - (e.lon ?? 999)) > 1e-6 ||
   Math.abs(norm180((p.heading || 0) - (e.heading || 0))) > 0.05 || Math.abs(norm180((p.yawOffset || 0) - (e.yawOffset || 0))) > 0.05 ||
-  Math.round(p.viewPitch || 0) !== Math.round(e.viewPitch || 0);
+  Math.round(p.viewPitch || 0) !== Math.round(e.viewPitch || 0) ||
+  JSON.stringify(p.blurs || []) !== JSON.stringify(e.blurs || []);
 function applyRecord(p, e) {
   if (e.lat !== null && e.lon !== null && e.lat !== undefined) { p.lat = e.lat; p.lon = e.lon; }
   if (e.heading !== null && e.heading !== undefined) p.heading = norm360(e.heading);
   p.yawOffset = e.yawOffset || 0;
   p.viewPitch = e.viewPitch || 0;
+  if (Array.isArray(e.blurs)) p.blurs = e.blurs.map(b => ({ ...b }));
   p.modified = true;
 }
 let restoreOffer = null;
@@ -2395,10 +2490,12 @@ function showAlignToast(msg, note) {
   }
 
   // Downloads. With a nadir patch the picture is redrawn; if this device can't, say so rather than quietly leaving it out.
+  const hasBlurs = p => !!(p && p.blurs && p.blurs.length);
+  const needsRedraw = p => nadirFor(p) || hasBlurs(p);
   async function exportUpdatedJpeg(photo) {
-    if (!nadirFor(photo)) return exportTaggedOnly(photo);
+    if (!needsRedraw(photo)) return exportTaggedOnly(photo);
     const r = await renderEditedJpeg(photo, false);
-    if (r.failed) throw new Error(`${photo.name}: this device couldn't redraw a photo this large (${photo.width || "?"} × ${photo.height || "?"} pixels), so the nadir patch couldn't be added. Try Forward360 on a computer, or turn the nadir patch off to download without it.`);
+    if (r.failed) throw new Error(`${photo.name}: this device couldn't redraw a photo this large (${photo.width || "?"} × ${photo.height || "?"} pixels), so its ${hasBlurs(photo) ? "blurred areas" : "nadir patch"} couldn't be added. Try Forward360 on a computer.`);
     return r.blob;
   }
 
@@ -2406,8 +2503,10 @@ function showAlignToast(msg, note) {
   // redrawn on this device, the photo is sent with only its data updated and the result says so.
   async function exportForUpload(photo, centre) {
     const offset = centre ? norm180(photo.yawOffset || 0) : 0;
-    if (!nadirFor(photo) && Math.abs(offset) < 0.05) return { blob: await exportTaggedOnly(photo), heading: exportHeading(photo) };
+    if (!needsRedraw(photo) && Math.abs(offset) < 0.05) return { blob: await exportTaggedOnly(photo), heading: exportHeading(photo) };
     const r = await renderEditedJpeg(photo, centre);
+    // Never publish a photo without the blurring it's meant to have
+    if (r.failed && hasBlurs(photo)) throw new Error(`this device couldn't redraw this photo, so its blurred areas couldn't be applied. It wasn't published, to keep those areas private. Publish it from a computer.`);
     if (r.failed) return { blob: await exportTaggedOnly(photo), heading: exportHeading(photo), resaveFailed: Math.abs(offset) >= 0.05, nadirFailed: nadirFor(photo) };
     return r;
   }
@@ -2448,6 +2547,10 @@ function showAlignToast(msg, note) {
     bitmap.close();
     if (before > 8 && after < before * 0.25) { canvas.width = canvas.height = 0; return { failed: true }; }
     const out = centre ? { ...photo, yawOffset: 0, width: w, height: h } : photo;
+    if (hasBlurs(photo)) {
+      try { applyBlurs(ctx, w, h, photo.blurs, (shift / w) * 2 * Math.PI); }
+      catch (err) { canvas.width = canvas.height = 0; return { failed: true }; }
+    }
     if (nadirFor(photo)) {
       try { applyNadir(ctx, w, h, exportHeading(out), nadirTopBearing(photo)); }
       catch (err) { canvas.width = canvas.height = 0; return { failed: true }; }
@@ -2458,6 +2561,88 @@ function showAlignToast(msg, note) {
     canvas.width = canvas.height = 0; // free the memory
     const bytes = buildTaggedJpeg(new Uint8Array(await jpeg.arrayBuffer()), out);
     return { blob: new Blob([bytes], { type: "image/jpeg" }), heading: exportHeading(out), resaved: true, nadir: nadirFor(photo) };
+  }
+
+  // =========================================================================
+  // BLUR: boxes drawn in the viewer, stored in the photo's own frame
+  // A box is { lon, lat, tx, ty }: its centre (radians; lon 0 = centre of the picture, + to the right;
+  // lat + up) and its half-width and half-height measured flat, as seen looking straight at its centre.
+  // =========================================================================
+  const dirOf = (lon, lat) => [Math.cos(lat) * Math.sin(lon), Math.sin(lat), Math.cos(lat) * Math.cos(lon)];
+  function boxFrame(b, lonShift = 0) {
+    const lon = b.lon + lonShift, lat = b.lat;
+    return { c: dirOf(lon, lat), e: [Math.cos(lon), 0, -Math.sin(lon)],
+             n: [-Math.sin(lat) * Math.sin(lon), Math.cos(lat), -Math.sin(lat) * Math.cos(lon)], lon, lat };
+  }
+  // Where a direction falls on the box's flat plane, as fractions of its half-size (|x|,|y| <= 1 = inside)
+  function boxXY(f, b, d) {
+    const dc = d[0] * f.c[0] + d[1] * f.c[1] + d[2] * f.c[2];
+    if (dc <= 0.01) return null;
+    return [(d[0] * f.e[0] + d[1] * f.e[1] + d[2] * f.e[2]) / dc / b.tx, (d[0] * f.n[0] + d[1] * f.n[1] + d[2] * f.n[2]) / dc / b.ty];
+  }
+  function applyBlurs(ctx, w, h, boxes, lonShift = 0) {
+    const TAU = Math.PI * 2;
+    for (const b of boxes) {
+      const f = boxFrame(b, lonShift);
+      // Bounding area in the picture: trace the box outline
+      let minDl = 0, maxDl = 0, minLat = f.lat, maxLat = f.lat;
+      for (let k = 0; k < 96; k++) {
+        const t = (k / 96) * 4, side = Math.floor(t), u = (t - side) * 2 - 1;
+        const [x, y] = side === 0 ? [u, -1] : side === 1 ? [1, u] : side === 2 ? [-u, 1] : [-1, -u];
+        const d = [f.c[0] + x * b.tx * f.e[0] + y * b.ty * f.n[0], f.c[1] + x * b.tx * f.e[1] + y * b.ty * f.n[1], f.c[2] + x * b.tx * f.e[2] + y * b.ty * f.n[2]];
+        const len = Math.hypot(...d), lat = Math.asin(d[1] / len), lon = Math.atan2(d[0], d[2]);
+        const dl = ((lon - f.lon) % TAU + TAU * 1.5) % TAU - Math.PI;
+        minDl = Math.min(minDl, dl); maxDl = Math.max(maxDl, dl); minLat = Math.min(minLat, lat); maxLat = Math.max(maxLat, lat);
+      }
+      // A box over the top or bottom of the picture covers every column there
+      let full = maxDl - minDl > Math.PI * 1.6;
+      for (const pole of [[0, 1, 0], [0, -1, 0]]) {
+        const q = boxXY(f, b, pole);
+        if (q && Math.abs(q[0]) <= 1 && Math.abs(q[1]) <= 1) { full = true; if (pole[1] > 0) maxLat = Math.PI / 2; else minLat = -Math.PI / 2; }
+      }
+      const cx = ((f.lon / TAU + 0.5) % 1 + 1) % 1 * w;
+      let x0 = full ? 0 : Math.floor(cx + (minDl / TAU) * w) - 2, x1 = full ? w : Math.ceil(cx + (maxDl / TAU) * w) + 2;
+      const y0 = Math.max(0, Math.floor((0.5 - maxLat / Math.PI) * h) - 2), y1 = Math.min(h, Math.ceil((0.5 - minLat / Math.PI) * h) + 2);
+      if (y1 <= y0) continue;
+      // Split a box that runs over the left/right edge of the picture into two pieces
+      const pieces = [];
+      if (full || x1 - x0 >= w) pieces.push([0, w]);
+      else {
+        const a = ((x0 % w) + w) % w, len = x1 - x0;
+        if (a + len <= w) pieces.push([a, a + len]); else { pieces.push([a, w]); pieces.push([0, a + len - w]); }
+      }
+      // Strength: the box is shrunk to about 7 pixels across and stretched back, which leaves nothing recognisable
+      const bw = Math.max(1, (maxDl - minDl) / TAU * w), bh = Math.max(1, y1 - y0);
+      const k = Math.max(3, Math.min(bw, bh) / 7);
+      for (const [px0, px1] of pieces) {
+        const sw = px1 - px0, sh = y1 - y0;
+        if (sw < 1) continue;
+        const src = ctx.getImageData(px0, y0, sw, sh);
+        const small = document.createElement("canvas");
+        small.width = Math.max(1, Math.round(sw / k)); small.height = Math.max(1, Math.round(sh / k));
+        const sc = small.getContext("2d"); sc.imageSmoothingEnabled = true; sc.imageSmoothingQuality = "high";
+        sc.drawImage(ctx.canvas, px0, y0, sw, sh, 0, 0, small.width, small.height);
+        const big = document.createElement("canvas"); big.width = sw; big.height = sh;
+        const bc = big.getContext("2d"); bc.imageSmoothingEnabled = true; bc.imageSmoothingQuality = "high";
+        bc.drawImage(small, 0, 0, sw, sh);
+        const blur = bc.getImageData(0, 0, sw, sh).data, d = src.data;
+        for (let yy = 0; yy < sh; yy++) {
+          const lat = (0.5 - (y0 + yy + 0.5) / h) * Math.PI, cl = Math.cos(lat), sl = Math.sin(lat);
+          for (let xx = 0; xx < sw; xx++) {
+            const lon = ((px0 + xx + 0.5) / w - 0.5) * TAU;
+            const q = boxXY(f, b, [cl * Math.sin(lon), sl, cl * Math.cos(lon)]);
+            if (!q) continue;
+            const m = Math.max(Math.abs(q[0]), Math.abs(q[1]));
+            if (m > 1.06) continue;
+            const a = m <= 1 ? 1 : (1.06 - m) / 0.06;   // a slightly soft edge
+            const o = (yy * sw + xx) * 4;
+            d[o] += (blur[o] - d[o]) * a; d[o + 1] += (blur[o + 1] - d[o + 1]) * a; d[o + 2] += (blur[o + 2] - d[o + 2]) * a;
+          }
+        }
+        ctx.putImageData(src, px0, y0);
+        small.width = small.height = big.width = big.height = 0;
+      }
+    }
   }
 
   // =========================================================================
@@ -2636,6 +2821,158 @@ function showAlignToast(msg, note) {
   const sphereMat = new THREE.MeshBasicMaterial({ color: 0xffffff });
   const sphereMesh = new THREE.Mesh(sphereGeo, sphereMat);
   scene.add(sphereMesh);
+
+  // ---- Blur: preview in the viewer, outlines, and drawing boxes ----
+  // The viewer keeps the photo's own texture; when it has blurred areas, a blurred copy is shown instead.
+  var viewerTex = { base: null, blurred: null, photo: null };
+  const blurOutlines = new THREE.Group();
+  sphereMesh.add(blurOutlines);
+  // The sphere's own frame: picture direction (x right, y up, z = picture centre) -> (-z, y, -x)
+  const toSphere = (d, r) => new THREE.Vector3(-d[2] * r, d[1] * r, -d[0] * r);
+  function drawBlurOutlines() {
+    blurOutlines.children.slice().forEach(o => { o.geometry.dispose(); o.material.dispose(); blurOutlines.remove(o); });
+    const photo = state.photos[state.activeIndex];
+    if (!photo || !photo.blurs || !photo.blurs.length || !blurMode.on) return;
+    photo.blurs.forEach(b => {
+      const f = boxFrame(b), pts = [];
+      for (let k = 0; k <= 64; k++) {
+        const t = (k / 64) * 4, side = Math.min(3, Math.floor(t)), u = (t - side) * 2 - 1;
+        const [x, y] = side === 0 ? [u, -1] : side === 1 ? [1, u] : side === 2 ? [-u, 1] : [-1, -u];
+        const d = [0, 1, 2].map(i => f.c[i] + x * b.tx * f.e[i] + y * b.ty * f.n[i]);
+        const len = Math.hypot(...d);
+        pts.push(toSphere(d.map(v => v / len), 450));
+      }
+      const line = new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts), new THREE.LineBasicMaterial({ color: 0xc4b5fd, depthTest: false, transparent: true }));
+      line.renderOrder = 6;
+      blurOutlines.add(line);
+    });
+  }
+  let blurPreviewTimer = null;
+  function refreshBlurView() {
+    drawBlurOutlines();
+    updateBlurBar();
+    clearTimeout(blurPreviewTimer);
+    blurPreviewTimer = setTimeout(() => {
+      const photo = state.photos[state.activeIndex];
+      if (!photo || viewerTex.photo !== photo || !viewerTex.base) return;
+      if (viewerTex.blurred) { viewerTex.blurred.dispose(); viewerTex.blurred = null; }
+      if (photo.blurs && photo.blurs.length && viewerTex.base.image) {
+        const img = viewerTex.base.image;
+        const W = Math.min(img.naturalWidth || img.width, renderer.capabilities.maxTextureSize || 4096, 8192);
+        const c = document.createElement("canvas"); c.width = W; c.height = Math.round(W / 2);
+        const cx = c.getContext("2d");
+        cx.drawImage(img, 0, 0, c.width, c.height);
+        try { applyBlurs(cx, c.width, c.height, photo.blurs, 0); } catch (e) {}
+        viewerTex.blurred = new THREE.CanvasTexture(c);
+        viewerTex.blurred.minFilter = THREE.LinearFilter;
+        sphereMat.map = viewerTex.blurred;
+      } else sphereMat.map = viewerTex.base;
+      sphereMat.needsUpdate = true;
+    }, 60);
+  }
+
+  // Blur mode: drag to draw a box, click a box to remove it
+  var blurMode = { on: false, start: null };
+  const raycaster = new THREE.Raycaster();
+  // Picture direction (lon/lat in the photo's own frame) under a point on the screen
+  function lonLatAt(clientX, clientY) {
+    const r = renderer.domElement.getBoundingClientRect();
+    raycaster.setFromCamera({ x: ((clientX - r.left) / r.width) * 2 - 1, y: -((clientY - r.top) / r.height) * 2 + 1 }, camera);
+    const hit = raycaster.intersectObject(sphereMesh, false)[0];
+    if (!hit || !hit.uv) return null;
+    return { lon: (hit.uv.x - 0.5) * 2 * Math.PI, lat: (hit.uv.y - 0.5) * Math.PI };
+  }
+  function setBlurMode(on) {
+    blurMode.on = !!on && state.activeIndex >= 0;
+    const b = document.getElementById("blurBtn");
+    b.classList.toggle("on", blurMode.on); b.setAttribute("aria-checked", String(blurMode.on));
+    panoContainer.classList.toggle("blur-mode", blurMode.on);
+    document.getElementById("blurBar").classList.toggle("show", blurMode.on);
+    document.getElementById("blurDraw").style.display = "none";
+    blurMode.start = null;
+    updateBlurBar();
+    drawBlurOutlines();
+  }
+  function updateBlurBar() {
+    const photo = state.photos[state.activeIndex], n = photo && photo.blurs ? photo.blurs.length : 0;
+    document.getElementById("blurBarText").textContent = n
+      ? `🫥 ${n} blurred area${n > 1 ? "s" : ""} on this photo. Drag to add another; click one to remove it.`
+      : "🫥 Drag a box over each face or number plate. To look around, press Done.";
+    document.getElementById("blurClearBtn").disabled = !n;
+    document.getElementById("blurUndoBtn").disabled = !undoStack.length;
+  }
+  function blurChanged(photo, label) {
+    photo.modified = true;
+    renderFileList();
+    document.getElementById("downloadAllBtn").disabled = !canDownloadAll();
+    scheduleAutosave();
+    refreshBlurView();
+    updateBlurBar();
+  }
+  function blurBoxFromScreen(x0, y0, x1, y1) {
+    const c = lonLatAt((x0 + x1) / 2, (y0 + y1) / 2);
+    if (!c) return null;
+    const b = { lon: c.lon, lat: c.lat, tx: 1, ty: 1 }, f = boxFrame(b);
+    let tx = 0, ty = 0;
+    for (const [sx, sy] of [[x0, y0], [x1, y0], [x1, y1], [x0, y1], [(x0 + x1) / 2, y0], [(x0 + x1) / 2, y1], [x0, (y0 + y1) / 2], [x1, (y0 + y1) / 2]]) {
+      const ll = lonLatAt(sx, sy);
+      if (!ll) continue;
+      const q = boxXY(f, b, dirOf(ll.lon, ll.lat));
+      if (!q) continue;
+      tx = Math.max(tx, Math.abs(q[0])); ty = Math.max(ty, Math.abs(q[1]));
+    }
+    if (tx < 1e-3 || ty < 1e-3) return null;
+    const r5 = v => Math.round(v * 1e5) / 1e5;
+    return { lon: r5(b.lon), lat: r5(b.lat), tx: r5(Math.min(tx, 6)), ty: r5(Math.min(ty, 6)) };
+  }
+  panoContainer.addEventListener("pointerdown", e => {
+    if (!blurMode.on || e.target.closest("button, #blurBar") || e.button > 0) return;
+    if (e.pointerType === "touch" && touchPoints.size > 0) { blurMode.start = null; document.getElementById("blurDraw").style.display = "none"; return; } // second finger: pinch/look instead
+    blurMode.start = { x: e.clientX, y: e.clientY, id: e.pointerId };
+    e.stopImmediatePropagation();
+  }, true);
+  window.addEventListener("pointermove", e => {
+    if (!blurMode.start || e.pointerId !== blurMode.start.id) return;
+    const r = panoContainer.getBoundingClientRect(), s0 = blurMode.start, el = document.getElementById("blurDraw");
+    const x0 = Math.min(s0.x, e.clientX) - r.left, y0 = Math.min(s0.y, e.clientY) - r.top;
+    Object.assign(el.style, { display: "block", left: x0 + "px", top: y0 + "px", width: Math.abs(e.clientX - s0.x) + "px", height: Math.abs(e.clientY - s0.y) + "px" });
+  });
+  window.addEventListener("pointerup", e => {
+    if (!blurMode.start || e.pointerId !== blurMode.start.id) return;
+    const s0 = blurMode.start; blurMode.start = null;
+    document.getElementById("blurDraw").style.display = "none";
+    const photo = state.photos[state.activeIndex];
+    if (!photo) return;
+    if (Math.abs(e.clientX - s0.x) < 6 && Math.abs(e.clientY - s0.y) < 6) {
+      // A click: remove the box under it (the smallest, if they overlap)
+      const ll = lonLatAt(e.clientX, e.clientY);
+      if (!ll || !photo.blurs) return;
+      const d = dirOf(ll.lon, ll.lat);
+      const hits = photo.blurs.map((b, i) => [b, i]).filter(([b]) => { const q = boxXY(boxFrame(b), b, d); return q && Math.abs(q[0]) <= 1 && Math.abs(q[1]) <= 1; });
+      if (!hits.length) return;
+      hits.sort((a, b) => a[0].tx * a[0].ty - b[0].tx * b[0].ty);
+      pushUndo("remove a blurred area");
+      photo.blurs = photo.blurs.filter((_, i) => i !== hits[0][1]);
+      blurChanged(photo);
+      showAlignToast("Blurred area removed");
+      return;
+    }
+    const box = blurBoxFromScreen(Math.min(s0.x, e.clientX), Math.min(s0.y, e.clientY), Math.max(s0.x, e.clientX), Math.max(s0.y, e.clientY));
+    if (!box) return;
+    pushUndo("add a blurred area");
+    photo.blurs = [...(photo.blurs || []), box];
+    blurChanged(photo);
+  });
+  document.getElementById("blurBtn").addEventListener("click", () => setBlurMode(!blurMode.on));
+  document.getElementById("blurDoneBtn").addEventListener("click", () => setBlurMode(false));
+  document.getElementById("blurUndoBtn").addEventListener("click", () => undoLast());
+  document.getElementById("blurClearBtn").addEventListener("click", () => {
+    const photo = state.photos[state.activeIndex];
+    if (!photo || !photo.blurs || !photo.blurs.length) return;
+    pushUndo("clear blurred areas");
+    photo.blurs = [];
+    blurChanged(photo);
+  });
 
   function resizeViewer() {
     const w = panoContainer.clientWidth;
@@ -2965,6 +3302,7 @@ function updateStreetViewArrows() {
           <span class="file-name">${idx + 1}. ${p.name}</span>
           <span style="display:flex;align-items:center;gap:4px;">
             ${p.gsvPhotoId ? '<span class="badge gsv" title="Published to Google Street View">🌍</span>' : ""}
+            ${p.blurs && p.blurs.length ? `<span class="badge blur" title="${p.blurs.length} blurred area${p.blurs.length > 1 ? "s" : ""}, added when you save or publish">🫥 ${p.blurs.length}</span>` : ""}
             ${badgeHtml}
             <button class="remove-btn" title="Remove this photo from the sequence">×</button>
           </span>
@@ -3014,7 +3352,8 @@ function updateStreetViewArrows() {
   "setForwardBtn",
   "saveProjectBtn",
   "nadirBtn",
-  "nadirSettingsBtn"
+  "nadirSettingsBtn",
+  "blurBtn"
 ].forEach(id => {
     const el = document.getElementById(id);
     if (el) el.disabled = false;
@@ -3045,12 +3384,12 @@ function updateStreetViewArrows() {
 
     tex.minFilter = THREE.LinearFilter;
 
-    if (sphereMat.map) {
-      sphereMat.map.dispose();
-    }
-
+    if (viewerTex.base) viewerTex.base.dispose();
+    if (viewerTex.blurred) { viewerTex.blurred.dispose(); viewerTex.blurred = null; }
+    viewerTex.base = tex; viewerTex.photo = photo;
     sphereMat.map = tex;
     sphereMat.needsUpdate = true;
+    refreshBlurView();
 
     resizeViewer();
 
@@ -3065,6 +3404,8 @@ function updateStreetViewArrows() {
   rebuildMapPins();
   updateInspector();
   syncNadirUi();
+  updateBlurBar();
+  drawBlurOutlines();
 }
 
 
@@ -3445,12 +3786,17 @@ function updateStreetViewArrows() {
 
   function resetToEmpty() {
     state.activeIndex = -1;
-    if (sphereMat.map) { sphereMat.map.dispose(); sphereMat.map = null; sphereMat.needsUpdate = true; }
+    if (viewerTex.blurred) { viewerTex.blurred.dispose(); viewerTex.blurred = null; }
+    if (viewerTex.base) { viewerTex.base.dispose(); viewerTex.base = null; }
+    viewerTex.photo = null;
+    sphereMat.map = null; sphereMat.needsUpdate = true;
+    if (typeof setBlurMode === "function") setBlurMode(false);
+    drawBlurOutlines();
     document.getElementById("emptyState").style.display = "flex";
     document.getElementById("viewCrosshair").style.display = "none";
     [
       "prevPhotoBtn", "nextPhotoBtn", "toggleArrowsBtn", "toggleInspectorBtn",
-      "downloadOneBtn", "downloadAllBtn", "aimAllBtn", "setForwardBtn", "applyForwardAllBtn", "saveProjectBtn", "nadirBtn", "nadirSettingsBtn"
+      "downloadOneBtn", "downloadAllBtn", "aimAllBtn", "setForwardBtn", "applyForwardAllBtn", "saveProjectBtn", "nadirBtn", "nadirSettingsBtn", "blurBtn"
     ].forEach(id => { const el = document.getElementById(id); if (el) el.disabled = true; });
     clearUndo();
     hideRestoreBanner();
@@ -3645,7 +3991,8 @@ function updateStreetViewArrows() {
       const target = document.getElementById(item.dataset.proxy);
       if (!target) return;
       item.disabled = !!target.disabled;
-      if (item.dataset.liveLabel === "nadir") item.querySelector(".am-text").textContent = `Nadir patch: ${target.classList.contains("on") ? "ON" : "OFF"}`;
+      if (item.dataset.liveLabel === "blur") item.querySelector(".am-text").textContent = `Blur faces and number plates: ${target.classList.contains("on") ? "ON" : "OFF"}`;
+      else if (item.dataset.liveLabel === "nadir") item.querySelector(".am-text").textContent = `Nadir patch: ${target.classList.contains("on") ? "ON" : "OFF"}`;
       else if (item.dataset.liveLabel) item.querySelector(".am-text").textContent = `Street View arrows: ${target.classList.contains("on") ? "ON" : "OFF"}`;
     });
   }
@@ -4814,6 +5161,7 @@ function updateStreetViewArrows() {
     $("gsvRepublishLabel").textContent = `Publish the ${nAgain} photo${nAgain > 1 ? "s" : ""} recorded as already published again`;
     $("gsvPubSummary").innerHTML = [
       ["Ready to publish", `${ok.length} of ${state.photos.length} loaded photo${state.photos.length === 1 ? "" : "s"}`],
+      ["Blurred areas", (() => { const n = ok.filter(p => p.blurs && p.blurs.length).length; return n ? `${n} photo${n === 1 ? "" : "s"} (${ok.reduce((t, p) => t + ((p.blurs || []).length), 0)} areas)` : "none"; })()],
       ["Nadir patch", (() => { const n = ok.filter(nadirFor).length; return n ? `added to ${n === ok.length ? (n === 1 ? "this photo" : `all ${n} of these photos`) : `${n} of these photos`}` : "none"; })()],
       // Visitors using the website's built-in sign-in share one allowance, so the figure means nothing to them
       ...(HOSTED && HOSTED_GOOGLE_CLIENT_ID ? [] : [["Daily allowance", `uses about ${calls} of your 2,000 Street View API requests for today`]])
@@ -5169,6 +5517,8 @@ function updateStreetViewArrows() {
     const n = document.querySelectorAll("#gsvRows input[type=checkbox]:checked").length;
     const filtered = $("gsvFilter").value !== "all";
     $("gsvDeleteSel").disabled = !n;
+    $("gsvEditSel").disabled = !n;
+    $("gsvEditSel").textContent = n > 1 ? `✏️ Turn ${n} selected` : "✏️ Fix direction / position";
     $("gsvDeleteSel").textContent = n ? `🗑️ Delete ${n} selected` : "🗑️ Delete selected";
     // Select-all only appears for a filtered view (never for "All photos"), and only covers what's shown
     $("gsvSelAll").style.display = filtered && boxes.length ? "" : "none";
@@ -5178,6 +5528,214 @@ function updateStreetViewArrows() {
     $("gsvSelBanner").style.display = all ? "" : "none";
     if (all) $("gsvSelBanner").textContent = `⚠ All ${n} ${what} photos are selected. Delete will remove every one of them, so be careful.`;
   }
+
+  // =========================================================================
+  // FIX DIRECTION / POSITION of photos already on Google (no re-upload)
+  // Google stores, for each photo, the compass heading of the picture's centre and its position.
+  // Turning the heading rotates the whole photo against the map; the picture itself isn't changed.
+  // =========================================================================
+  const ge = { photos: [], turn: 0, pos: null, map: null, layers: null, markX: null };
+  const compassName = b => ["N", "NE", "E", "SE", "S", "SW", "W", "NW"][Math.round(norm360(b) / 45) % 8];
+  // A point `px` screen pixels from a lat/lng, in a compass direction, on the editor's map
+  function geAhead(ll, bearing, px) {
+    const p = ge.map.latLngToContainerPoint(ll), r = bearing * Math.PI / 180;
+    return ge.map.containerPointToLatLng([p.x + Math.sin(r) * px, p.y - Math.cos(r) * px]);
+  }
+  const geBase = ph => googleHeading(ph);
+  const geCentre = ph => norm360((geBase(ph) ?? 0) + ge.turn);
+  const geSingle = () => ge.photos.length === 1;
+
+  function geOpen(ids) {
+    const all = ids.map(id => gsv.list.find(p => p.photoId.id === id)).filter(Boolean);
+    ge.photos = all.filter(p => photoLatLng(p));
+    ge.skipped = all.length - ge.photos.length;
+    if (!ge.photos.length) { alert("Google hasn't given a position for the selected photos yet, so they can't be edited. Try again once they've finished processing."); return; }
+    ge.turn = 0; ge.markX = null;
+    ge.pos = geSingle() ? photoLatLng(ge.photos[0]).slice() : null;
+    const n = ge.photos.length, noHeading = ge.photos.filter(p => geBase(p) === null).length;
+    $("gsvEditTitle").textContent = geSingle() ? "✏️ Fix direction / position" : `✏️ Turn ${n} photos`;
+    $("gsvEditIntro").innerHTML = (geSingle()
+      ? "Turn the photo until it lines up with the map, or drag its pin to move it. Only Google's record of the photo changes: it isn't uploaded again, and its links are kept."
+      : `Turn all ${n} photos by the same amount, for example when a camera's compass was out for a whole walk. Each photo keeps its own position and links. The picture shown is the first one.`) +
+      (noHeading ? ` <span style="color:#fcd34d;">⚠ ${noHeading} photo${noHeading > 1 ? "s have" : " has"} no heading on Google yet; ${geSingle() ? "it starts at 0° (north)" : "they're left unchanged"}.</span>` : "") +
+      (ge.skipped ? ` <span style="color:#fcd34d;">${ge.skipped} selected photo${ge.skipped > 1 ? "s have" : " has"} no position on Google yet and ${ge.skipped > 1 ? "are" : "is"} left out.</span>` : "");
+    $("geHeadingLabel").textContent = geSingle() ? "Centre of the photo faces" : "Turn every selected photo by";
+    $("geHeadingUnit").textContent = geSingle() ? "°" : "° clockwise";
+    $("gePosBox").style.display = geSingle() ? "" : "none";
+    const thumb = ge.photos[0].thumbnailUrl;
+    $("geStrip").style.backgroundImage = thumb ? `url("${thumb.replace(/"/g, "%22")}")` : "none";
+    $("geMark").style.display = "none";
+    $("geError").textContent = ""; $("geStatus").textContent = "";
+    $("gsvEditModal").classList.add("open");
+    // If the Google sign-in runs out while saving, its "Continue with Google" prompt must show here, not behind this window
+    const rb = $("gsvReauth");
+    if (!ge.reauthHome) ge.reauthHome = { parent: rb.parentNode, next: rb.nextSibling };
+    $("geError").before(rb);
+    if (!ge.map) {
+      ge.map = L.map("geMap", { zoomControl: true, attributionControl: false });
+      L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}", { maxZoom: 21, maxNativeZoom: 19 }).addTo(ge.map);
+      ge.map.on("zoomend moveend", geDrawMap);
+    }
+    if (ge.layers) ge.layers.remove();
+    ge.layers = L.layerGroup().addTo(ge.map);
+    setTimeout(() => {
+      ge.map.invalidateSize();
+      const pts = ge.photos.map(photoLatLng);
+      if (pts.length === 1) ge.map.setView(pts[0], 19); else ge.map.fitBounds(pts, { padding: [30, 30], maxZoom: 19 });
+      geUpdate();
+    }, 50);
+  }
+
+  function geDrawMap() {
+    if (!ge.map || !ge.layers) return;
+    ge.layers.clearLayers();
+    ge.photos.forEach((ph, i) => {
+      const ll = geSingle() ? L.latLng(ge.pos) : L.latLng(photoLatLng(ph));
+      if (geSingle() && ge.pos && (ge.pos[0] !== photoLatLng(ph)[0] || ge.pos[1] !== photoLatLng(ph)[1]))
+        L.circleMarker(photoLatLng(ph), { radius: 5, color: "#9ca3af", weight: 1, fillOpacity: 0.4, dashArray: "2 3" }).addTo(ge.layers).bindTooltip("Where Google has it now");
+      if (geBase(ph) !== null || geSingle())
+        L.polyline([ll, geAhead(ll, geCentre(ph), geSingle() ? 70 : 34)], { color: "#10b981", weight: 3 }).addTo(ge.layers);
+      if (geSingle() && ge.markX !== null)
+        L.polyline([ll, geAhead(ll, geCentre(ph) + (ge.markX - 0.5) * 360, 70)], { color: "#f97316", weight: 3, dashArray: "6 4" }).addTo(ge.layers);
+      const icon = L.divIcon({ className: "", iconSize: [16, 16], iconAnchor: [8, 8],
+        html: '<div style="width:16px;height:16px;border-radius:50%;background:#3b82f6;border:2px solid #fff;box-shadow:0 0 4px rgba(0,0,0,.6);"></div>' });
+      const m = L.marker(ll, { icon, draggable: geSingle(), keyboard: false }).addTo(ge.layers);
+      if (geSingle()) {
+        m.on("drag", e => { ge.pos = [e.latlng.lat, e.latlng.lng]; geUpdate(true); });
+        m.on("dragend", () => geDrawMap());
+      }
+    });
+  }
+
+  function geUpdate(skipMap) {
+    const ph = ge.photos[0];
+    if (geSingle()) {
+      $("geHeading").value = (Math.round(geCentre(ph) * 10) / 10).toString();
+      $("geCompass").textContent = compassName(geCentre(ph));
+      const moved = haversine(...photoLatLng(ph), ...ge.pos);
+      $("gePosInfo").textContent = moved < 0.3 ? "Drag the blue pin on the map to move the photo." : `Moved ${moved < 10 ? moved.toFixed(1) : Math.round(moved)} m from where Google has it.`;
+    } else {
+      const t = norm180(ge.turn);
+      $("geHeading").value = (Math.round(t * 10) / 10).toString();
+      $("geCompass").textContent = t ? (t > 0 ? "clockwise" : "anticlockwise") : "";
+    }
+    // Compass tape under the picture: where each direction falls across the photo
+    const centre = geCentre(ph), tape = $("geTape");
+    let html = "";
+    for (let b = 0; b < 360; b += 15) {
+      const x = (((b - centre) / 360 + 0.5) % 1 + 1) % 1;
+      const major = b % 45 === 0;
+      html += `<span class="${major ? "major" : ""}${b === 0 ? " n" : ""}" style="left:${(x * 100).toFixed(2)}%">${major ? compassName(b) : "·"}</span>`;
+    }
+    tape.innerHTML = html;
+    if (ge.markX !== null) {
+      $("geMark").style.display = ""; $("geMark").style.left = (ge.markX * 100) + "%";
+      $("geStatus").textContent = `Orange mark faces ${Math.round(norm360(centre + (ge.markX - 0.5) * 360))}° ${compassName(centre + (ge.markX - 0.5) * 360)}`;
+    }
+    const turned = Math.abs(norm180(ge.turn)) > 0.05;
+    const moved = geSingle() && haversine(...photoLatLng(ph), ...ge.pos) > 0.3;
+    $("geSave").disabled = !(turned || moved);
+    if (!skipMap) geDrawMap();
+  }
+
+  // Drag the picture sideways to slide the compass under it; a click marks a spot
+  (() => {
+    const strip = $("geStrip");
+    let drag = null;
+    strip.addEventListener("pointerdown", e => {
+      drag = { x: e.clientX, turn: ge.turn, id: e.pointerId, moved: false };
+      strip.setPointerCapture(e.pointerId);
+    });
+    strip.addEventListener("pointermove", e => {
+      if (!drag || e.pointerId !== drag.id) return;
+      const dx = e.clientX - drag.x;
+      if (Math.abs(dx) > 3) drag.moved = true;
+      if (drag.moved) { ge.turn = drag.turn - dx / strip.clientWidth * 360; geUpdate(); }
+    });
+    strip.addEventListener("pointerup", e => {
+      if (!drag || e.pointerId !== drag.id) return;
+      if (!drag.moved && geSingle()) {
+        const r = strip.getBoundingClientRect();
+        ge.markX = Math.min(1, Math.max(0, (e.clientX - r.left) / r.width));
+        geUpdate();
+      }
+      if (drag.moved) ge.turn = Math.round(ge.turn * 2) / 2, geUpdate();
+      drag = null;
+    });
+  })();
+  $("geHeading").addEventListener("input", e => {
+    const v = parseFloat(e.target.value);
+    if (!isFinite(v)) return;
+    ge.turn = geSingle() ? v - (geBase(ge.photos[0]) ?? 0) : v;
+    geUpdate();
+    e.target.value = String(v); // keep what's being typed
+  });
+  document.querySelectorAll("#gsvEditModal [data-turn]").forEach(b => b.addEventListener("click", () => { ge.turn += Number(b.dataset.turn); geUpdate(); }));
+  $("geResetTurn").addEventListener("click", () => { ge.turn = 0; geUpdate(); });
+  $("geResetPos").addEventListener("click", () => { if (geSingle()) { ge.pos = photoLatLng(ge.photos[0]).slice(); geUpdate(); ge.map.panTo(ge.pos); } });
+  function geClose() {
+    $("gsvEditModal").classList.remove("open");
+    if (ge.reauthHome) ge.reauthHome.parent.insertBefore($("gsvReauth"), ge.reauthHome.next);
+  }
+  $("geCancel").addEventListener("click", geClose);
+
+  $("geSave").addEventListener("click", async () => {
+    const turn = norm180(ge.turn);
+    const turned = Math.abs(turn) > 0.05;
+    const ph0 = ge.photos[0];
+    const moved = geSingle() ? haversine(...photoLatLng(ph0), ...ge.pos) : 0;
+    if (moved > 300 && !confirm(`Move this photo ${Math.round(moved)} m? That's a long way. Check the blue pin is where the photo was taken.`)) return;
+    if (!geSingle() && !confirm(`Turn ${ge.photos.length} photos ${Math.abs(Math.round(turn * 10) / 10)}° ${turn > 0 ? "clockwise" : "anticlockwise"} on Google Street View?`)) return;
+    const reqs = ge.photos.map(ph => {
+      const photo = { photoId: { id: ph.photoId.id }, pose: {} }, mask = [];
+      if (turned && (geBase(ph) !== null || geSingle())) { photo.pose.heading = geCentre(ph); mask.push("pose.heading"); }
+      if (geSingle() && moved > 0.3) { photo.pose.latLngPair = { latitude: ge.pos[0], longitude: ge.pos[1] }; mask.push("pose.lat_lng_pair"); }
+      return mask.length ? { photo, updateMask: mask.join(",") } : null;
+    }).filter(Boolean);
+    if (!reqs.length) return;
+    $("geSave").disabled = true; $("geError").textContent = "";
+    const say = m => { $("geStatus").textContent = m; };
+    let ok = [], busy = 0, failed = [];
+    try {
+      for (let i = 0; i < reqs.length; i += 20) {
+        say(`Saving to Google… ${Math.min(i + 20, reqs.length)} of ${reqs.length}`);
+        const chunk = reqs.slice(i, i + 20);
+        const data = await (await gsvCall("/api/gsv/batchUpdate", { method: "POST", headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ updatePhotoRequests: chunk }) }, say)).json();
+        (data.results || []).forEach((r, k) => {
+          const code = r.status && r.status.code;
+          if (!code) ok.push(chunk[k]);
+          else if (RETRY_CODES.has(code)) busy++;
+          else failed.push((r.status.message || `error ${code}`));
+        });
+      }
+    } catch (err) {
+      $("geError").innerHTML = linkify(err.message);
+      $("geSave").disabled = false; say("");
+      return;
+    }
+    // Keep this app's record in step, so "Re-send headings & links" doesn't put the old heading back,
+    // and Open links still face the forward view (which turned with the photo).
+    const done = new Map(ok.map(r => [r.photo.photoId.id, r.photo]));
+    gsv.log.runs.forEach(run => run.photos.forEach(rp => {
+      const upd = done.get(rp.photoId);
+      if (!upd || typeof upd.pose.heading !== "number") return;
+      const before = typeof rp.heading === "number" ? rp.heading : null;
+      rp.heading = upd.pose.heading;
+      if (typeof rp.forward === "number" && before !== null) rp.forward = norm360(rp.forward + norm180(upd.pose.heading - before));
+    }));
+    await gsvSaveLog();
+    let msg = ok.length ? `✓ Saved ${ok.length} photo${ok.length > 1 ? "s" : ""} to Google. It can take a while to show in Google Maps.` : "";
+    if (busy) msg += ` ${busy} photo${busy > 1 ? "s are" : " is"} still being processed by Google, so ${busy > 1 ? "they" : "it"} couldn't be changed yet. Try again later.`;
+    if (failed.length) msg += ` Google refused ${failed.length}: ${failed[0]}`;
+    geClose();
+    gsv.list = null; await gsvFetchList(true); gsvRenderPhotos();
+    $("gsvListInfo").textContent = msg.trim();
+  });
+  $("gsvEditSel").addEventListener("click", () => {
+    const ids = Array.from(document.querySelectorAll("#gsvRows input[type=checkbox]:checked")).map(cb => cb.value);
+    if (ids.length) geOpen(ids);
+  });
   $("gsvSelAll").addEventListener("change", e => {
     document.querySelectorAll("#gsvRows input[type=checkbox]").forEach(cb => { cb.checked = e.target.checked; });
     gsvSelChanged();

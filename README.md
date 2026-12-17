@@ -14,6 +14,8 @@ Position, orient and publish 360° photos to Google Street View: a single photo,
 - **Publish** straight to Google Street View, linking photos into a connected path and joining them to photos you published before. Then check, re-link or delete them in **My Street View photos**.
 - **Check before publishing** for photos with no position, duplicates, big gaps and strays, with a button to go to each one.
 - **Compact layout:** colour-coded tool icons along the top, a menu listing every option by name, and panels you can resize by dragging.
+- **Blur faces and number plates:** drag a box over each one in the viewer; the blur is added when you save or publish.
+- **Fix photos already on Google:** turn or move published photos without uploading them again, one at a time or a whole walk at once.
 - **Nadir patch:** cover the tripod or pole at the bottom of every photo with your logo or a plain disc, previewed in the viewer.
 - **Undo** any move or forward-view change (Ctrl+Z), and **save your work** as you go or as a project file to carry on later.
 - **Search for a place** on the map to move a misplaced photo straight there.
