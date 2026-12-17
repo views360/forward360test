@@ -527,6 +527,12 @@
     #blurBar.show { display: flex; }
     #blurBar .blur-bar-btns { display: flex; gap: 6px; flex: none; }
     #blurBarText { flex: 1; }
+    #blurBar .blur-shape { display: inline-flex; flex: none; }
+    #blurBar .blur-shape button { padding: 4px 8px; line-height: 0; }
+    #blurBar .blur-shape button:first-child { border-radius: 6px 0 0 6px; }
+    #blurBar .blur-shape button:last-child { border-radius: 0 6px 6px 0; border-left: 0; }
+    #blurBar .blur-shape button.active { background: rgba(167,139,250,.3); border-color: #a78bfa; color: #ede9fe; }
+    #blurDraw.oval { border-radius: 50%; }
     #blurBar button { padding: 4px 9px; font-size: 12px; }
     #panoContainer.blur-mode { cursor: crosshair; }
     #blurDraw { display: none; position: absolute; z-index: 25; border: 2px dashed #c4b5fd; background: rgba(167,139,250,.18); pointer-events: none; }
@@ -841,6 +847,7 @@
     .vx-seg { display: flex; gap: 6px; margin-bottom: 10px; }
     .vx-seg label { display: flex; align-items: center; gap: 6px; padding: 6px 12px; border: 1px solid var(--border); border-radius: 6px; cursor: pointer; font-size: 12.5px; }
     .vx-seg label:has(input:checked) { border-color: var(--accent); background: rgba(59,130,246,.16); }
+    .vx-pv-state { margin-left: 3px; }
     .vx-preview { background: #000; border: 1px solid var(--border); border-radius: 8px; overflow: auto; max-height: 52vh; min-height: 120px; margin-bottom: 12px; position: relative; }
     .vx-preview img { display: block; }
     .vx-preview p { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; margin: 0; color: var(--muted); }
@@ -998,7 +1005,7 @@
 </div>
       <button id="viewCrosshair" style="display:none;" title="Set forward view as image centre" aria-label="Set forward view as image centre"></button>
       <div id="alignToast"></div>
-      <div id="blurBar" role="status"><span id="blurBarText"></span><span class="blur-bar-btns"><button id="blurUndoBtn" title="Undo (Ctrl+Z)">↶</button><button id="blurClearBtn">Clear all</button><button id="blurDoneBtn" class="primary">Done</button></span></div>
+      <div id="blurBar" role="status"><span id="blurBarText"></span><span class="blur-shape" role="group" aria-label="Shape"><button data-shape="rect" title="Rectangle: number plates, signs, windows" aria-label="Rectangle"><svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="2.5" y="5" width="15" height="10" rx="1.5"/></svg></button><button data-shape="oval" title="Oval: faces" aria-label="Oval"><svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><ellipse cx="10" cy="10" rx="6.5" ry="7.5"/></svg></button></span><span class="blur-bar-btns"><button id="blurUndoBtn" title="Undo (Ctrl+Z)">↶</button><button id="blurClearBtn">Clear all</button><button id="blurDoneBtn" class="primary">Done</button></span></div>
       <div id="blurDraw"></div>
       <div class="empty-state" id="emptyState">
         <p>Click <strong><span class="inl ic-file"><svg class="ic" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 8.5V18a1.5 1.5 0 0 0 1.5 1.5h16a1.5 1.5 0 0 0 1.5-1.5V9.5A1.5 1.5 0 0 0 20 8h-8l-2-2.5H4A1.5 1.5 0 0 0 2.5 7z"/><rect x="6" y="3" width="7" height="6" rx="0.8" transform="rotate(-10 9.5 6)"/><rect x="11" y="2.6" width="7" height="6" rx="0.8" transform="rotate(8 14.5 5.6)"/><path d="M6.5 15.5l3-3 2.5 2.5 2-2 3.5 3.5" stroke-width="1.5"/></svg></span> Load</strong> at the top to open a sequence of 360° JPGs or a single 360° photo, or <strong><span class="inl ic-file"><svg class="ic" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="4" width="13" height="16" rx="1.5"/><path d="M5.5 4v16M12.5 4v16"/><path d="M3.6 7h0.8M3.6 10.5h0.8M3.6 14h0.8M3.6 17.3h0.8M13.6 7h0.8M13.6 10.5h0.8M13.6 14h0.8M13.6 17.3h0.8" stroke-width="1.4"/><path d="M15.5 12h6M19 9.2l2.6 2.8-2.6 2.8"/></svg></span> Extract JPGs from video</strong> to make a sequence from a 360° video and its GPX track. Your photos stay on your device until you choose to publish them.</p>
@@ -1200,7 +1207,7 @@
     <h3 class="help-h" id="help-blur">Blur faces and number plates</h3>
     <ol>
       <li>Google doesn't blur photos for you: it's up to you to blur faces, number plates and anything else private before publishing. Once a blurred photo is published, the blur can't be removed, so check carefully.</li>
-      <li>Turn on the <strong>Blur</strong> switch under the photo, then drag a box over each face or number plate. The area is blurred in the viewer straight away. Click a box to remove it, or press <strong>↶</strong> (or Ctrl+Z) to undo.</li>
+      <li>Turn on the <strong>Blur</strong> switch under the photo, then choose a shape in the bar at the top of the photo, <strong>▭</strong> rectangle (number plates, signs) or <strong>◯</strong> oval (faces), and drag over each face or number plate. The area is blurred in the viewer straight away. Click a box to remove it, or press <strong>↶</strong> (or Ctrl+Z) to undo.</li>
       <li>Press <strong>Done</strong> to look around again, and move on to the next photo to carry on. Photos with blurred areas show 🫥 and the number of areas in the photo list.</li>
       <li>The blur is added to the photo when you save or publish it; your original files aren't changed. Blurred areas are saved with your project and in this browser.</li>
       <li>If a device can't redraw a very large photo (some phones), Forward360 won't publish that photo rather than publish it without its blur.</li>
@@ -1220,7 +1227,7 @@
 
     <h3 class="help-h" id="help-publish">3. Publish to Google Street View</h3>
     <ol>
-      <li>Click <strong><span class="inl ic-gsv"><svg class="ic" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21.5s-6.5-6.2-6.5-11a6.5 6.5 0 0 1 13 0c0 4.8-6.5 11-6.5 11z"/><path d="M12 14V7M9.3 9.6L12 6.9l2.7 2.7"/></svg></span> Publish to Street View</strong><span class="desktop-only">. The first time, follow the steps shown to connect your own free Google Cloud project, then sign in with Google.</span><span class="hosted-only"> and sign in with the Google account you want the photos published under. Google asks you to allow Forward360 to publish and manage your Street View photos.</span></li>
+      <li>Click <strong><span class="inl ic-gsv"><svg class="ic" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21.5s-6.5-6.2-6.5-11a6.5 6.5 0 0 1 13 0c0 4.8-6.5 11-6.5 11z"/><path d="M12 14V7M9.3 9.6L12 6.9l2.7 2.7"/></svg></span> Publish to Street View</strong> and sign in with the Google account you want the photos published under. Google asks you to allow Forward360 to publish and manage your Street View photos.</li>
       <li>Look at <strong>Check before publishing</strong>: it points out photos with no position, photos on top of each other, big gaps and photos far from the rest, with a button to go to each one.</li>
       <li>Choose whether to connect the photos in a chain, and optionally join the start or end to a photo you published before. Then click <strong>Publish</strong>. Your forward-view changes are included, even if you haven't downloaded them. Leave <strong>Re-save each photo so its centre is the forward view</strong> selected: Google Maps opens each photo facing the centre of the image, so this is what makes it open facing your forward view.</li>
       <li>Google reviews each photo before it goes live, and links can take up to 4 days to appear. Check progress, headings and links, or delete uploads, with <strong><span class="inl ic-gsv"><svg class="ic" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 21s-4.8-4.6-4.8-8.2a4.8 4.8 0 0 1 9.6 0C12.8 16.4 8 21 8 21z"/><circle cx="8" cy="12.7" r="1.6"/><path d="M15 6h6.5M15 11h6.5M16.5 16h5"/></svg></span> My Street View photos</strong> in the toolbar. Deleting also takes time: deleted photos can show in Google Maps as empty black images until Google catches up. After deleting photos from a sequence, click <strong>Re-send headings &amp; links</strong> for that sequence to link the photos that are now next to each other.</li>
@@ -1348,12 +1355,12 @@
     <div class="vx-step" id="vxStepSharpen">
       <p>This is a full-resolution detail from the middle of the route. Switch between the options to compare, then choose one for all images.</p>
       <div class="vx-seg">
-        <label><input type="radio" name="vxSharpen" value="none" checked /> No sharpening</label>
-        <label><input type="radio" name="vxSharpen" value="subtle" /> Subtle</label>
-        <label><input type="radio" name="vxSharpen" value="moderate" /> Moderate</label>
+        <label><input type="radio" name="vxSharpen" value="none" checked /> No sharpening<span class="vx-pv-state" data-level="none"></span></label>
+        <label><input type="radio" name="vxSharpen" value="subtle" /> Subtle<span class="vx-pv-state" data-level="subtle"></span></label>
+        <label><input type="radio" name="vxSharpen" value="moderate" /> Moderate<span class="vx-pv-state" data-level="moderate"></span></label>
       </div>
       <div class="vx-preview"><img id="vxPreviewImg" alt="" /><p id="vxPreviewMsg">Loading previews…</p></div>
-      <div class="modal-footer"><span></span>
+      <div class="modal-footer"><span id="vxPreviewStatus" class="vx-note" style="margin:0;"></span>
         <span class="vx-buttons"><button id="vxSharpenBack">Back</button><button class="primary" id="vxStartBtn">Start extraction</button></span>
       </div>
     </div>
@@ -1565,6 +1572,15 @@ const HOSTED = /^https?:$/.test(location.protocol) && !/^(localhost|127\.0\.0\.1
 // Leave empty to have each visitor set up their own Google Cloud project instead.
 const HOSTED_GOOGLE_CLIENT_ID = "761841446880-krjmp58am0lf65g4ms14s12cq40kdmin.apps.googleusercontent.com";
 document.body.classList.toggle("hosted", HOSTED);
+// The desktop version signs in to Google the same way as the website (from the browser, with the client ID
+// above, no secret), as long as it runs at one of these addresses, which are listed as allowed origins for
+// that client in Google Cloud. The launcher only uses these ports.
+const WEB_SIGNIN_PORTS = [8360, 8361, 8362];
+if (!HOSTED && location.hostname === "127.0.0.1" && WEB_SIGNIN_PORTS.includes(Number(location.port)))
+  location.replace(location.href.replace("//127.0.0.1", "//localhost")); // Google only accepts the localhost spelling
+const LOCAL_WEB_SIGNIN = !HOSTED && !!HOSTED_GOOGLE_CLIENT_ID && location.protocol === "http:" &&
+  location.hostname === "localhost" && WEB_SIGNIN_PORTS.includes(Number(location.port));
+const WEB_SIGNIN = HOSTED || LOCAL_WEB_SIGNIN;
 
 const webGoogle = (() => {
   const GSV = (window.F360_GSV_API || "https://streetviewpublish.googleapis.com/v1").replace(/\/$/, "");
@@ -2574,6 +2590,8 @@ function showAlignToast(msg, note) {
     return { c: dirOf(lon, lat), e: [Math.cos(lon), 0, -Math.sin(lon)],
              n: [-Math.sin(lat) * Math.sin(lon), Math.cos(lat), -Math.sin(lat) * Math.cos(lon)], lon, lat };
   }
+  // How far out a point is: up to 1 = inside. Rectangles use the larger of x and y; ovals the distance from the centre.
+  const boxM = (b, q) => b.shape === "oval" ? Math.hypot(q[0], q[1]) : Math.max(Math.abs(q[0]), Math.abs(q[1]));
   // Where a direction falls on the box's flat plane, as fractions of its half-size (|x|,|y| <= 1 = inside)
   function boxXY(f, b, d) {
     const dc = d[0] * f.c[0] + d[1] * f.c[1] + d[2] * f.c[2];
@@ -2598,7 +2616,7 @@ function showAlignToast(msg, note) {
       let full = maxDl - minDl > Math.PI * 1.6;
       for (const pole of [[0, 1, 0], [0, -1, 0]]) {
         const q = boxXY(f, b, pole);
-        if (q && Math.abs(q[0]) <= 1 && Math.abs(q[1]) <= 1) { full = true; if (pole[1] > 0) maxLat = Math.PI / 2; else minLat = -Math.PI / 2; }
+        if (q && boxM(b, q) <= 1) { full = true; if (pole[1] > 0) maxLat = Math.PI / 2; else minLat = -Math.PI / 2; }
       }
       const cx = ((f.lon / TAU + 0.5) % 1 + 1) % 1 * w;
       let x0 = full ? 0 : Math.floor(cx + (minDl / TAU) * w) - 2, x1 = full ? w : Math.ceil(cx + (maxDl / TAU) * w) + 2;
@@ -2632,7 +2650,7 @@ function showAlignToast(msg, note) {
             const lon = ((px0 + xx + 0.5) / w - 0.5) * TAU;
             const q = boxXY(f, b, [cl * Math.sin(lon), sl, cl * Math.cos(lon)]);
             if (!q) continue;
-            const m = Math.max(Math.abs(q[0]), Math.abs(q[1]));
+            const m = boxM(b, q);
             if (m > 1.06) continue;
             const a = m <= 1 ? 1 : (1.06 - m) / 0.06;   // a slightly soft edge
             const o = (yy * sw + xx) * 4;
@@ -2837,7 +2855,8 @@ function showAlignToast(msg, note) {
       const f = boxFrame(b), pts = [];
       for (let k = 0; k <= 64; k++) {
         const t = (k / 64) * 4, side = Math.min(3, Math.floor(t)), u = (t - side) * 2 - 1;
-        const [x, y] = side === 0 ? [u, -1] : side === 1 ? [1, u] : side === 2 ? [-u, 1] : [-1, -u];
+        const [x, y] = b.shape === "oval" ? [Math.cos(k / 64 * 2 * Math.PI), Math.sin(k / 64 * 2 * Math.PI)]
+          : side === 0 ? [u, -1] : side === 1 ? [1, u] : side === 2 ? [-u, 1] : [-1, -u];
         const d = [0, 1, 2].map(i => f.c[i] + x * b.tx * f.e[i] + y * b.ty * f.n[i]);
         const len = Math.hypot(...d);
         pts.push(toSphere(d.map(v => v / len), 450));
@@ -2872,7 +2891,16 @@ function showAlignToast(msg, note) {
   }
 
   // Blur mode: drag to draw a box, click a box to remove it
-  var blurMode = { on: false, start: null };
+  var blurMode = { on: false, start: null, shape: (() => { try { return localStorage.getItem("forward360.blurShape") === "oval" ? "oval" : "rect"; } catch (e) { return "rect"; } })() };
+  function setBlurShape(shape) {
+    blurMode.shape = shape === "oval" ? "oval" : "rect";
+    try { localStorage.setItem("forward360.blurShape", blurMode.shape); } catch (e) {}
+    document.querySelectorAll("#blurBar [data-shape]").forEach(b => {
+      const on = b.dataset.shape === blurMode.shape;
+      b.classList.toggle("active", on); b.setAttribute("aria-pressed", String(on));
+    });
+    document.getElementById("blurDraw").classList.toggle("oval", blurMode.shape === "oval");
+  }
   const raycaster = new THREE.Raycaster();
   // Picture direction (lon/lat in the photo's own frame) under a point on the screen
   function lonLatAt(clientX, clientY) {
@@ -2890,6 +2918,7 @@ function showAlignToast(msg, note) {
     document.getElementById("blurBar").classList.toggle("show", blurMode.on);
     document.getElementById("blurDraw").style.display = "none";
     blurMode.start = null;
+    setBlurShape(blurMode.shape);
     updateBlurBar();
     drawBlurOutlines();
   }
@@ -2897,7 +2926,7 @@ function showAlignToast(msg, note) {
     const photo = state.photos[state.activeIndex], n = photo && photo.blurs ? photo.blurs.length : 0;
     document.getElementById("blurBarText").textContent = n
       ? `🫥 ${n} blurred area${n > 1 ? "s" : ""} on this photo. Drag to add another; click one to remove it.`
-      : "🫥 Drag a box over each face or number plate. To look around, press Done.";
+      : "🫥 Choose a rectangle or oval, then drag over each face or number plate. To look around, press Done.";
     document.getElementById("blurClearBtn").disabled = !n;
     document.getElementById("blurUndoBtn").disabled = !undoStack.length;
   }
@@ -2923,7 +2952,7 @@ function showAlignToast(msg, note) {
     }
     if (tx < 1e-3 || ty < 1e-3) return null;
     const r5 = v => Math.round(v * 1e5) / 1e5;
-    return { lon: r5(b.lon), lat: r5(b.lat), tx: r5(Math.min(tx, 6)), ty: r5(Math.min(ty, 6)) };
+    return { lon: r5(b.lon), lat: r5(b.lat), tx: r5(Math.min(tx, 6)), ty: r5(Math.min(ty, 6)), ...(blurMode.shape === "oval" ? { shape: "oval" } : {}) };
   }
   panoContainer.addEventListener("pointerdown", e => {
     if (!blurMode.on || e.target.closest("button, #blurBar") || e.button > 0) return;
@@ -2948,7 +2977,7 @@ function showAlignToast(msg, note) {
       const ll = lonLatAt(e.clientX, e.clientY);
       if (!ll || !photo.blurs) return;
       const d = dirOf(ll.lon, ll.lat);
-      const hits = photo.blurs.map((b, i) => [b, i]).filter(([b]) => { const q = boxXY(boxFrame(b), b, d); return q && Math.abs(q[0]) <= 1 && Math.abs(q[1]) <= 1; });
+      const hits = photo.blurs.map((b, i) => [b, i]).filter(([b]) => { const q = boxXY(boxFrame(b), b, d); return q && boxM(b, q) <= 1; });
       if (!hits.length) return;
       hits.sort((a, b) => a[0].tx * a[0].ty - b[0].tx * b[0].ty);
       pushUndo("remove a blurred area");
@@ -2965,6 +2994,7 @@ function showAlignToast(msg, note) {
   });
   document.getElementById("blurBtn").addEventListener("click", () => setBlurMode(!blurMode.on));
   document.getElementById("blurDoneBtn").addEventListener("click", () => setBlurMode(false));
+  document.querySelectorAll("#blurBar [data-shape]").forEach(b => b.addEventListener("click", () => setBlurShape(b.dataset.shape)));
   document.getElementById("blurUndoBtn").addEventListener("click", () => undoLast());
   document.getElementById("blurClearBtn").addEventListener("click", () => {
     const photo = state.photos[state.activeIndex];
@@ -4315,7 +4345,10 @@ function updateStreetViewArrows() {
   }
 
   async function vxApi(path, opts = {}) {
-    if (HOSTED && /^\/api\/(google|gsv)\//.test(path)) return webGoogle.api(path, opts);
+    // Google sign-in and Street View calls go straight from the browser; on the desktop version the
+    // publishing record still lives in a file next to the app, so existing records carry on.
+    if (WEB_SIGNIN && /^\/api\/(google|gsv)\//.test(path) && !(LOCAL_WEB_SIGNIN && path.startsWith("/api/gsv/log")))
+      return webGoogle.api(path, opts);
     const res = await fetch(path, { ...opts, headers: { ...(opts.headers || {}), "X-Token": vx.token } });
     if (!res.ok) {
       const text = await res.text().catch(() => "");
@@ -4350,7 +4383,7 @@ function updateStreetViewArrows() {
         <p>Extracting JPGs from a video uses FFmpeg on your computer, which a website can't run, so it needs the free desktop version of Forward360.</p>
         <p>${desktopDownloadLinks()}</p>
         <p>Unzip it and double-click the <strong>Start Forward360</strong> launcher inside (the <code>.bat</code> file on Windows or the <code>.command</code> file on Mac). FFmpeg is included.</p>
-        <p class="vx-note">The desktop version also needs <a class="gsv-link" href="https://www.python.org/downloads/" target="_blank" rel="noopener">Python</a> or <a class="gsv-link" href="https://nodejs.org/" target="_blank" rel="noopener">Node.js</a> (free; you only need one, and many computers already have it). It runs a small helper on your computer, a local web server, that handles the video and Google sign-in. If neither is installed, the launcher explains what to do and opens the download page. On Windows, select “Add python.exe to PATH” in the Python installer.</p>
+        <p class="vx-note">The desktop version also needs <a class="gsv-link" href="https://www.python.org/downloads/" target="_blank" rel="noopener">Python</a> or <a class="gsv-link" href="https://nodejs.org/" target="_blank" rel="noopener">Node.js</a> (free; you only need one, and many computers already have it). It runs a small helper on your computer, a local web server, that handles the video and saves your files. If neither is installed, the launcher explains what to do and opens the download page. On Windows, select “Add python.exe to PATH” in the Python installer.</p>
         <p class="vx-note">Everything else, including loading photos, setting the forward view and publishing, works here in your browser.</p>`;
       return;
     }
@@ -4610,35 +4643,63 @@ function updateStreetViewArrows() {
   $("vxOutMode").addEventListener("change", vxUpdateEstimate);
 
   // ---- Step 4: sharpening previews ----
+  // The previews are only for comparing: extraction doesn't need them, so Start works as soon as the first
+  // one is on screen, and starting (or going back) stops the rest loading.
+  const VX_LEVELS = ["none", "subtle", "moderate"];
+  const VX_LEVEL_NAMES = { none: "No sharpening", subtle: "Subtle", moderate: "Moderate" };
+  function vxPreviewState(level, text) {
+    const el = document.querySelector(`.vx-pv-state[data-level="${level}"]`);
+    if (el) el.textContent = text;
+  }
   async function vxLoadPreviews() {
+    const gen = vx.previewGen = (vx.previewGen || 0) + 1;
     Object.values(vx.previews).forEach(u => URL.revokeObjectURL(u));
     vx.previews = {};
     $("vxPreviewImg").removeAttribute("src");
     $("vxPreviewMsg").style.display = "flex";
-    $("vxPreviewMsg").textContent = "Loading previews… (each one takes a few seconds for high-resolution video)";
+    $("vxPreviewMsg").textContent = "Loading the first preview… (a few seconds for high-resolution video)";
     $("vxStartBtn").disabled = true;
+    $("vxPreviewStatus").textContent = "⏳ Start extraction will be ready when the first preview appears.";
+    VX_LEVELS.forEach(l => vxPreviewState(l, " ⏳"));
     const mid = vx.plan.samples[Math.floor(vx.plan.samples.length / 2)];
     try {
-      for (const level of ["none", "subtle", "moderate"]) {
+      for (const [i, level] of VX_LEVELS.entries()) {
         const res = await vxApi(`/api/frame?id=${vx.video.id}&t=${mid.seekT.toFixed(3)}&sharpen=${level}&crop=1`);
-        vx.previews[level] = URL.createObjectURL(await res.blob());
-        if (level === vxSharpenChoice()) vxShowPreview();
+        const blob = await res.blob();
+        if (gen !== vx.previewGen) return; // started, or went back: stop here
+        vx.previews[level] = URL.createObjectURL(blob);
+        vxPreviewState(level, "");
+        vxShowPreview();
+        $("vxStartBtn").disabled = false;
+        const left = VX_LEVELS.length - i - 1;
+        $("vxPreviewStatus").textContent = left
+          ? `⏳ Loading the other preview${left > 1 ? "s" : ""} to compare (${i + 1} of ${VX_LEVELS.length} ready). You can start now if you're happy.`
+          : "";
       }
-      $("vxStartBtn").disabled = false;
     } catch (err) {
-      $("vxPreviewMsg").textContent = "Couldn't make the previews: " + err.message;
+      if (gen !== vx.previewGen) return;
+      VX_LEVELS.forEach(l => { if (!vx.previews[l]) vxPreviewState(l, ""); });
+      $("vxPreviewStatus").textContent = "";
+      $("vxPreviewMsg").style.display = "flex";
+      $("vxPreviewMsg").textContent = "Couldn't make the previews: " + err.message + " You can still start the extraction.";
+      $("vxStartBtn").disabled = false;
     }
   }
   const vxSharpenChoice = () => (document.querySelector('input[name="vxSharpen"]:checked') || {}).value || "none";
   function vxShowPreview() {
-    const url = vx.previews[vxSharpenChoice()];
+    const level = vxSharpenChoice(), url = vx.previews[level];
     if (url) { $("vxPreviewImg").src = url; $("vxPreviewMsg").style.display = "none"; }
+    else if (Object.keys(vx.previews).length) {
+      $("vxPreviewImg").removeAttribute("src");
+      $("vxPreviewMsg").style.display = "flex";
+      $("vxPreviewMsg").textContent = `Loading the ${VX_LEVEL_NAMES[level]} preview…`;
+    }
   }
   document.querySelectorAll('input[name="vxSharpen"]').forEach(r => r.addEventListener("change", vxShowPreview));
 
   $("vxSettingsNext").addEventListener("click", () => { vxShow("vxStepSharpen"); vxLoadPreviews(); });
   $("vxSettingsBack").addEventListener("click", () => vxShow("vxStepPick"));
-  $("vxSharpenBack").addEventListener("click", () => vxShow("vxStepSettings"));
+  $("vxSharpenBack").addEventListener("click", () => { vx.previewGen = (vx.previewGen || 0) + 1; vxShow("vxStepSettings"); });
 
   // ---- Step 5: extract, geotag and save every frame ----
   const pad6 = n => String(n).padStart(6, "0");
@@ -4723,6 +4784,7 @@ function updateStreetViewArrows() {
   const VX_DARK = 18; // average brightness (0-255) below which a frame counts as too dark to use
 
   $("vxStartBtn").addEventListener("click", async () => {
+    vx.previewGen = (vx.previewGen || 0) + 1; // stop loading comparison previews
     const samples = vx.plan.samples, n = samples.length;
     const bestFrame = $("vxBestFrame").checked;
     let sharperPicked = 0, darkSkipped = 0, saved = 0;
@@ -4959,8 +5021,8 @@ function updateStreetViewArrows() {
       $("gsvSigninMsg").textContent = "";
       $("gsvSigninError").textContent = "";
       $("gsvSigninBtn").disabled = false;
-      $("gsvChangeClient").style.display = HOSTED && st.builtIn ? "none" : "";
-      if (HOSTED) {
+      $("gsvChangeClient").style.display = WEB_SIGNIN && st.builtIn ? "none" : "";
+      if (WEB_SIGNIN) {
         $("gsvSigninBtn").textContent = st.email ? `Continue as ${st.email}` : "Sign in with Google";
         $("gsvSigninBtn").disabled = true;
         $("gsvSigninMsg").textContent = "Loading Google sign-in…";
@@ -5001,7 +5063,7 @@ function updateStreetViewArrows() {
   // ---- Sign in: open Google in a new tab, then wait for the launcher to receive the result ----
   $("gsvSigninBtn").addEventListener("click", async () => {
     $("gsvSigninError").textContent = "";
-    if (HOSTED) {
+    if (WEB_SIGNIN) {
       $("gsvSigninBtn").disabled = true;
       $("gsvSigninMsg").textContent = "Waiting for you to finish in the Google window…";
       try { await webGoogle.signIn(); $("gsvSigninMsg").textContent = ""; gsvOpen(); }
@@ -5092,7 +5154,7 @@ function updateStreetViewArrows() {
 
   // Google's daily limit (unlike the per-minute one) won't clear by waiting a minute
   const gsvIsDailyLimit = err => err && err.status === 429 && /per day|daily/i.test(err.message || "");
-  const gsvDailyLimitError = () => new Error(HOSTED && HOSTED_GOOGLE_CLIENT_ID
+  const gsvDailyLimitError = () => new Error(WEB_SIGNIN && HOSTED_GOOGLE_CLIENT_ID
     ? "Forward360 has reached Google's daily publishing limit, which is shared by everyone using this website. Photos already uploaded are safe. Please publish the rest tomorrow: Forward360 skips the photos that are already done and links the new ones on to them."
     : "Your Google project has reached Google's daily Street View limit. Photos already uploaded are safe. Publish the rest tomorrow: Forward360 skips the photos that are already done and links the new ones on to them. You can ask Google for a higher limit on the Street View Publish API's Quotas page in the Google Cloud console.");
 
@@ -5164,7 +5226,7 @@ function updateStreetViewArrows() {
       ["Blurred areas", (() => { const n = ok.filter(p => p.blurs && p.blurs.length).length; return n ? `${n} photo${n === 1 ? "" : "s"} (${ok.reduce((t, p) => t + ((p.blurs || []).length), 0)} areas)` : "none"; })()],
       ["Nadir patch", (() => { const n = ok.filter(nadirFor).length; return n ? `added to ${n === ok.length ? (n === 1 ? "this photo" : `all ${n} of these photos`) : `${n} of these photos`}` : "none"; })()],
       // Visitors using the website's built-in sign-in share one allowance, so the figure means nothing to them
-      ...(HOSTED && HOSTED_GOOGLE_CLIENT_ID ? [] : [["Daily allowance", `uses about ${calls} of your 2,000 Street View API requests for today`]])
+      ...(WEB_SIGNIN && HOSTED_GOOGLE_CLIENT_ID ? [] : [["Daily allowance", `uses about ${calls} of your 2,000 Street View API requests for today`]])
     ].map(([k, v]) => `<dt>${k}</dt><dd>${escapeHtml(v)}</dd>`).join("");
     const w = [];
     if (ok.length) {
