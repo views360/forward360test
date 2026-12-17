@@ -274,6 +274,7 @@
 
     .sidebar-actions { display: flex; align-items: center; gap: 6px; }
     .add-btn { padding: 3px 8px; font-size: 11.5px; }
+    .sort-select { background: var(--panel-alt); color: var(--text); border: 1px solid var(--border); border-radius: 6px; padding: 3px 4px; font-size: 11.5px; max-width: 128px; cursor: pointer; }
     .pub-check { margin: 0 0 12px; border: 1px solid var(--border); border-radius: 8px; padding: 8px 10px; font-size: 12.5px; }
     .pub-check h4 { margin: 0 0 6px; font-size: 13px; }
     .pub-check.ok { border-color: rgba(34,197,94,.5); color: #bbf7d0; }
@@ -927,7 +928,10 @@
     <div class="sidebar-header">
       <span id="fileCountLabel">0 photos loaded</span>
       <div class="sidebar-actions">
-        <span title="Sorted alphabetically by filename">Sequence Order</span>
+        <select id="sortMode" class="sort-select" aria-label="Order of the photos" title="Order of the photos. It's the route: Previous and Next follow it, Aim all points each photo at the next one, and published photos are linked in this order.">
+          <option value="name">Sort: filename</option>
+          <option value="time">Sort: time taken</option>
+        </select>
         <label class="file-btn add-btn" title="Add more 360° JPGs to the current sequence">
           ➕ Add
           <input type="file" id="addFileInput" accept=".jpg,.jpeg,image/jpeg" multiple />
@@ -1130,6 +1134,7 @@
 
     <h3 class="help-h" id="help-forward">2. Set the forward view</h3>
     <ol>
+      <li>First check the order of the photos: it's the route. <strong>Previous</strong> and <strong>Next</strong> follow it, <strong>Aim all</strong> points each photo at the next one, and published photos are linked in this order. Choose <strong>Sort: filename</strong> or <strong>Sort: time taken</strong> at the top of the photo list (time taken uses the time saved in each photo, which helps if files were renamed or came from two cameras; photos without one are listed last).</li>
       <li>For a sequence, click <strong>Aim all</strong> (top of the map, next to the search box) to set an initial forward view for all images, pointing each one towards the next pin on the map. (For a single photo, see the section below instead.)</li>
       <li>Next, check each image in turn. If the white <strong>Forward View</strong> arrow isn't on the road ahead, drag the view until the road ahead is under the crosshair in the middle, then click the crosshair or the <strong>🎯 Set view</strong> button (set forward view as image centre).</li>
       <li><strong>Two parts to the direction:</strong> on the map, the green dot and line tell Google which compass direction your forward view faces, so the photo lines up with the map. Point it along the road or path ahead (<strong>Aim all at next pin</strong> sets it for you). Get this right and, in Street View, the arrow to the next photo sits on the road ahead; get it wrong and the arrow points off to the side. The orange cone shows where you're looking now, and moving the dot doesn't change the picture itself. The forward view (the crosshair in the image view) is separate: it corrects rotation in that one photo, for example if the camera turned or drifted while recording. Neither changes the other.</li>
@@ -3146,6 +3151,42 @@ function updateStreetViewArrows() {
 
   const sortByName = (a, b) => a.name.localeCompare(b.name, undefined, { numeric: true });
 
+  // ---- Photo order: by filename, or by the time each photo was taken (EXIF DateTimeOriginal) ----
+  let sortMode = (() => { try { return localStorage.getItem("forward360.sort") === "time" ? "time" : "name"; } catch (e) { return "name"; } })();
+  function photoTakenMs(p) {
+    const t = p.exifExtra && p.exifExtra.dateTimeOriginal;
+    const m = t && /^(\d{4}):(\d\d):(\d\d)[ T](\d\d):(\d\d):(\d\d)/.exec(t);
+    if (!m) return null;
+    const ms = Date.UTC(+m[1], +m[2] - 1, +m[3], +m[4], +m[5], +m[6]);
+    return isNaN(ms) || +m[1] < 1990 ? null : ms;
+  }
+  // Photos without a capture time go after the rest; ties (same second) fall back to the filename.
+  function comparePhotos(a, b) {
+    if (sortMode === "time") {
+      const ta = photoTakenMs(a), tb = photoTakenMs(b);
+      if (ta !== null && tb !== null && ta !== tb) return ta - tb;
+      if ((ta === null) !== (tb === null)) return ta === null ? 1 : -1;
+    }
+    return sortByName(a, b);
+  }
+  function sortPhotos() { state.photos.sort(comparePhotos); }
+  function untimedCount() { return state.photos.filter(p => photoTakenMs(p) === null).length; }
+  document.getElementById("sortMode").value = sortMode;
+  document.getElementById("sortMode").addEventListener("change", e => {
+    sortMode = e.target.value;
+    try { localStorage.setItem("forward360.sort", sortMode); } catch (err) {}
+    if (!state.photos.length) return;
+    const active = state.photos[state.activeIndex];
+    const before = state.photos.map(photoKey).join("|");
+    sortPhotos();
+    const changed = before !== state.photos.map(photoKey).join("|");
+    selectPhoto(Math.max(0, state.photos.indexOf(active)));
+    const missing = sortMode === "time" ? untimedCount() : 0;
+    showAlignToast(changed ? `✓ Sorted by ${sortMode === "time" ? "time taken" : "filename"}` : `Already in ${sortMode === "time" ? "time" : "filename"} order`,
+      missing ? `${missing} photo${missing === 1 ? " has" : "s have"} no capture time, so ${missing === 1 ? "it's" : "they're"} listed last, by filename.` :
+      (changed ? "If you used Aim all, click it again so each photo points at its new next photo." : ""));
+  });
+
   async function readPhoto(file) {
     // Metadata lives at the start of a JPEG, so only read the first 4 MB; the full file is read on export.
     const head = await file.slice(0, 4 * 1024 * 1024).arrayBuffer();
@@ -3293,6 +3334,7 @@ function updateStreetViewArrows() {
 
     state.photos.forEach(p => URL.revokeObjectURL(p.url));
     state.photos = keep;
+    sortPhotos();
     state.activeIndex = -1;
     clearUndo();
     await setUpLoadedPhotos(state.photos.slice());
@@ -3306,7 +3348,7 @@ function updateStreetViewArrows() {
     if (wasEmpty) maybeShowHelpOnFirstLoad();
   });
 
-  // Add photos to the existing sequence (kept in filename order)
+  // Add photos to the existing sequence (kept in the chosen order)
   document.getElementById("addFileInput").addEventListener("change", async e => {
     const files = Array.from(e.target.files);
     e.target.value = "";
@@ -3323,7 +3365,7 @@ function updateStreetViewArrows() {
     read.filter(p => !added.includes(p)).forEach(p => URL.revokeObjectURL(p.url));
     if (!added.length && read.length) return;
     state.photos.push(...added);
-    state.photos.sort(sortByName);
+    sortPhotos();
     await setUpLoadedPhotos(added);
     restoreForLoaded(added);
 
@@ -4454,6 +4496,7 @@ function updateStreetViewArrows() {
       fileHeading: meta.heading,
       savedByThisApp: true
     }));
+    sortPhotos();
     state.activeIndex = -1;
     clearUndo();
     state.pendingProject = null;
