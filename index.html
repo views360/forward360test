@@ -465,12 +465,15 @@
     }
     #dirInfo.show { display: block; }
     #nadirPanel {
-      position: absolute; top: 10px; right: 10px; z-index: 40; display: none; width: 300px; max-height: calc(100% - 80px); overflow-y: auto;
+      position: absolute; top: 10px; right: 10px; z-index: 1200; display: none; width: 300px; max-height: calc(100% - 80px); overflow-y: auto;
       background: rgba(23, 26, 33, 0.97); border: 1px solid #f97316; border-radius: 10px;
       box-shadow: 0 8px 24px rgba(0,0,0,.55); padding: 12px 14px; font-size: 12.5px; line-height: 1.45; color: var(--text);
     }
     #nadirPanel.show { display: block; }
-    #nadirPanel h4 { margin: 0 0 8px; font-size: 13.5px; color: #fdba74; display: flex; justify-content: space-between; align-items: center; }
+    #nadirPanel h4 { cursor: move; touch-action: none; user-select: none; margin: -12px -14px 8px; padding: 10px 14px 6px; position: sticky; top: -12px; z-index: 1; background: rgb(23, 26, 33); border-radius: 10px 10px 0 0; }
+    #nadirPanel.moved { position: fixed; right: auto; max-height: calc(100vh - 20px); }
+    #nadirPanel h4 .drag-hint { font-weight: 400; font-size: 11px; color: var(--muted); margin-left: 6px; }
+    #nadirPanel h4 {  font-size: 13.5px; color: #fdba74; display: flex; justify-content: space-between; align-items: center; }
     #nadirPanel .modal-x { position: static; }
     #nadirPanel .nadir-row { display: flex; align-items: center; gap: 8px; margin: 8px 0; flex-wrap: wrap; }
     #nadirPanel label.nadir-check { display: flex; align-items: center; gap: 6px; cursor: pointer; }
@@ -703,6 +706,7 @@
       .map-legend { display: none; }
       #aimPrompt { width: calc(100% - 100px); font-size: 12.5px; }
       #nadirPanel { left: 8px; right: 8px; width: auto; top: 8px; max-height: calc(100% - 16px); }
+      #nadirPanel.moved { width: calc(100vw - 16px); max-height: 70vh; }
       #dirInfo { width: calc(100% - 20px); font-size: 12px; max-height: calc(100% - 70px); overflow-y: auto; }
       .empty-state { padding: 16px; font-size: 13px; }
 
@@ -886,9 +890,11 @@
       </div>
     </div>
     <div id="nadirPanel" role="dialog" aria-labelledby="nadirTitle">
-      <h4><span id="nadirTitle">⭕ Nadir patch</span><button class="modal-x" id="nadirClose" title="Close" aria-label="Close nadir patch">✕</button></h4>
+      <h4 title="Drag to move"><span><span id="nadirTitle">⭕ Nadir patch</span><span class="drag-hint">⠿ drag to move</span></span><button class="modal-x" id="nadirClose" title="Close" aria-label="Close nadir patch">✕</button></h4>
       <div style="margin:0 0 6px;">Covers the tripod or pole at the bottom of each photo with your logo or a plain disc.</div>
-      <label class="nadir-check"><input type="checkbox" id="nadirOn" /> <strong>Add to all saved and published photos</strong></label>
+      <label class="nadir-check"><input type="checkbox" id="nadirOn" /> <strong>Add a nadir patch when downloading or publishing</strong></label>
+      <div class="nadir-row"><select id="nadirScope" aria-label="Which photos get the patch"></select></div>
+      <p class="nadir-note" style="margin-top:0;">Only photos loaded in Forward360 now, and only when you download or publish them. Photos already on Google Maps are never changed.</p>
       <div class="nadir-row nadir-preview-wrap">
         <canvas id="nadirPreview" width="168" height="168" aria-label="Nadir patch preview"></canvas>
         <div style="display:flex;flex-direction:column;gap:6px;">
@@ -908,10 +914,15 @@
         <select id="nadirOrient" aria-label="Which way the logo faces">
           <option value="travel">Top of logo faces the direction of travel</option>
           <option value="north">Top of logo faces north</option>
+          <option value="custom">Turn the logo to any angle</option>
         </select>
       </div>
+      <div class="nadir-row" id="nadirAngleRow" style="display:none;">
+        <span>Turn</span><input type="range" id="nadirAngle" min="-180" max="180" step="1" value="0" aria-label="Turn the logo" /><span id="nadirAngleLabel" style="min-width:34px;text-align:right;"></span>
+        <div class="nadir-note" style="margin:0;width:100%;">Measured clockwise from the direction of travel (the forward view). Look down while you turn it.</div>
+      </div>
       <div class="nadir-row"><button id="nadirLookDown">👇 Look down to check</button></div>
-      <p class="nadir-note">Shown on every photo. Saving or publishing with a patch re-saves each photo at high quality; your original files aren't changed. Google allows a logo in the bottom quarter of a 360° photo (or the top, not both).</p>
+      <p class="nadir-note">Saving or publishing with a patch re-saves each photo at high quality; your original files aren't changed. Google allows a logo in the bottom quarter of a 360° photo (or the top, not both).</p>
     </div>
   </section>
 
@@ -1045,8 +1056,9 @@
     <h3 class="help-h" id="help-nadir">Nadir patch (logo or tripod cap)</h3>
     <ol>
       <li>Click <strong>⭕ Nadir patch</strong> under the photo to cover the tripod or pole at the bottom of each photo with your logo or a plain disc.</li>
-      <li>Click <strong>Choose logo…</strong> to pick a PNG or JPG (a round logo with a transparent background works best), or leave it out for a plain disc. Choose the disc colour and size, and whether the top of the logo faces the direction of travel or north.</li>
-      <li>Click <strong>👇 Look down to check</strong> to see it in the viewer. It's added to every photo when you download or publish, and your settings are remembered in this browser.</li>
+      <li>Click <strong>Choose logo…</strong> to pick a PNG or JPG (a round logo with a transparent background works best), or leave it out for a plain disc. Choose the disc colour and size, and whether the top of the logo faces the direction of travel, north, or any angle you choose (useful for a single photo: look down and turn it until it's the right way up).</li>
+      <li>Choose which photos get it: all the photos loaded in Forward360, or just one. It's only added when you download or publish them, and photos already on Google Maps are never changed. <strong>Publish to Street View</strong> shows how many photos will get it before you publish.</li>
+      <li>Click <strong>👇 Look down to check</strong> to see it in the viewer. Drag the panel by its title to move it out of the way, over the map if you like. Your settings are remembered in this browser.</li>
       <li>Adding a patch re-saves each photo at high quality; your original files aren't changed. Google allows a logo in the bottom quarter of a 360° photo (or the top, not both).</li>
       <li>On a phone or tablet, very large photos may be too big to redraw. Forward360 tells you if that happens, and those photos are saved or published without the patch. A computer is the most reliable choice.</li>
     </ol>
@@ -2281,7 +2293,7 @@ function showAlignToast(msg, note) {
 
   // Downloads. With a nadir patch the picture is redrawn; if this device can't, say so rather than quietly leaving it out.
   async function exportUpdatedJpeg(photo) {
-    if (!nadirActive()) return exportTaggedOnly(photo);
+    if (!nadirFor(photo)) return exportTaggedOnly(photo);
     const r = await renderEditedJpeg(photo, false);
     if (r.failed) throw new Error(`${photo.name}: this device couldn't redraw a photo this large (${photo.width || "?"} × ${photo.height || "?"} pixels), so the nadir patch couldn't be added. Try Forward360 on a computer, or turn the nadir patch off to download without it.`);
     return r.blob;
@@ -2291,9 +2303,9 @@ function showAlignToast(msg, note) {
   // redrawn on this device, the photo is sent with only its data updated and the result says so.
   async function exportForUpload(photo, centre) {
     const offset = centre ? norm180(photo.yawOffset || 0) : 0;
-    if (!nadirActive() && Math.abs(offset) < 0.05) return { blob: await exportTaggedOnly(photo), heading: exportHeading(photo) };
+    if (!nadirFor(photo) && Math.abs(offset) < 0.05) return { blob: await exportTaggedOnly(photo), heading: exportHeading(photo) };
     const r = await renderEditedJpeg(photo, centre);
-    if (r.failed) return { blob: await exportTaggedOnly(photo), heading: exportHeading(photo), resaveFailed: Math.abs(offset) >= 0.05, nadirFailed: nadirActive() };
+    if (r.failed) return { blob: await exportTaggedOnly(photo), heading: exportHeading(photo), resaveFailed: Math.abs(offset) >= 0.05, nadirFailed: nadirFor(photo) };
     return r;
   }
   async function exportForwardCentred(photo) { return exportForUpload(photo, true); }
@@ -2333,7 +2345,7 @@ function showAlignToast(msg, note) {
     bitmap.close();
     if (before > 8 && after < before * 0.25) { canvas.width = canvas.height = 0; return { failed: true }; }
     const out = centre ? { ...photo, yawOffset: 0, width: w, height: h } : photo;
-    if (nadirActive()) {
+    if (nadirFor(photo)) {
       try { applyNadir(ctx, w, h, exportHeading(out), nadirTopBearing(photo)); }
       catch (err) { canvas.width = canvas.height = 0; return { failed: true }; }
     }
@@ -2342,14 +2354,14 @@ function showAlignToast(msg, note) {
     catch (err) { canvas.width = canvas.height = 0; return { failed: true }; }
     canvas.width = canvas.height = 0; // free the memory
     const bytes = buildTaggedJpeg(new Uint8Array(await jpeg.arrayBuffer()), out);
-    return { blob: new Blob([bytes], { type: "image/jpeg" }), heading: exportHeading(out), resaved: true, nadir: nadirActive() };
+    return { blob: new Blob([bytes], { type: "image/jpeg" }), heading: exportHeading(out), resaved: true, nadir: nadirFor(photo) };
   }
 
   // =========================================================================
   // NADIR PATCH: a logo or plain disc over the tripod at the bottom of each photo
   // =========================================================================
   const NADIR_KEY = "forward360.nadir";
-  const nadir = Object.assign({ on: false, logo: null, bgOn: true, bg: "#111827", size: 20, orient: "travel" },
+  const nadir = Object.assign({ on: false, logo: null, bgOn: true, bg: "#111827", size: 20, orient: "travel", angle: 0, scope: "all", onlyKey: null },
     (() => { try { return JSON.parse(localStorage.getItem(NADIR_KEY) || "{}"); } catch (e) { return {}; } })());
   const NADIR_S = 1024;                      // the patch is drawn at 1024 × 1024 and sampled from there
   const nadirPatch = document.createElement("canvas");
@@ -2357,7 +2369,12 @@ function showAlignToast(msg, note) {
   let nadirPatchData = null, nadirLogoImg = null;
 
   function nadirActive() { return !!(nadir.on && (nadir.logo || nadir.bgOn)); }
-  function nadirTopBearing(photo) { return nadir.orient === "north" ? 0 : (photo.heading || 0); }
+  // Which photos get the patch: every photo loaded in Forward360, or just one chosen photo.
+  function nadirFor(photo) { return nadirActive() && !!photo && (nadir.scope !== "one" || nadir.onlyKey === photoKey(photo)); }
+  function nadirTopBearing(photo) {
+    if (nadir.orient === "north") return 0;
+    return norm360((photo.heading || 0) + (nadir.orient === "custom" ? (nadir.angle || 0) : 0));
+  }
   function saveNadirSettings() {
     try { localStorage.setItem(NADIR_KEY, JSON.stringify(nadir)); }
     catch (e) { const keep = nadir.logo; nadir.logo = null; try { localStorage.setItem(NADIR_KEY, JSON.stringify(nadir)); } catch (e2) {} nadir.logo = keep; }
@@ -2931,6 +2948,7 @@ function updateStreetViewArrows() {
   renderFileList();
   rebuildMapPins();
   updateInspector();
+  syncNadirUi();
 }
 
 
@@ -3499,7 +3517,7 @@ function updateStreetViewArrows() {
   });
 
   document.getElementById("downloadAllBtn").addEventListener("click", async () => {
-    const modifiedPhotos = state.photos.filter(p => p.modified || nadirActive());
+    const modifiedPhotos = state.photos.filter(p => p.modified || nadirFor(p));
     if (!modifiedPhotos.length) return;
     const zip = new JSZip();
     try {
@@ -3509,7 +3527,7 @@ function updateStreetViewArrows() {
     downloadBlob(content, "Forward360-modified-photos.zip");
   });
 
-  function canDownloadAll() { return state.photos.length > 0 && (state.photos.some(q => q.modified) || nadirActive()); }
+  function canDownloadAll() { return state.photos.length > 0 && state.photos.some(q => q.modified || nadirFor(q)); }
 
   // ---- Nadir patch: preview in the viewer, settings panel, phone warning ----
   // The preview is a flat disc just below the camera, attached to the photo sphere so it turns with the
@@ -3517,7 +3535,7 @@ function updateStreetViewArrows() {
   var nadirPreview = { mesh: null, tex: null };
   function updateNadirPreview() {
     const photo = state.photos[state.activeIndex];
-    if (!nadirActive() || !photo) { if (nadirPreview.mesh) nadirPreview.mesh.visible = false; return; }
+    if (!nadirFor(photo)) { if (nadirPreview.mesh) nadirPreview.mesh.visible = false; return; }
     if (!nadirPreview.mesh) {
       if (!nadirPatchData) drawNadirPatch();
       nadirPreview.tex = new THREE.CanvasTexture(nadirPatch);
@@ -3577,10 +3595,23 @@ function updateStreetViewArrows() {
     $n("nadirSize").value = nadir.size;
     $n("nadirSizeLabel").textContent = `${nadir.size}° (${Math.round(nadir.size / 180 * 100)}% of the height)`;
     $n("nadirOrient").value = nadir.orient;
+    $n("nadirAngleRow").style.display = nadir.orient === "custom" ? "" : "none";
+    $n("nadirAngle").value = nadir.angle || 0;
+    $n("nadirAngleLabel").textContent = `${nadir.angle || 0}°`;
     $n("nadirLogoRemove").style.display = nadir.logo ? "" : "none";
     $n("nadirLogoBtn").textContent = nadir.logo ? "🖼 Change logo…" : "🖼 Choose logo…";
-    $n("nadirBtn").classList.toggle("on", nadirActive());
-    $n("nadirBtn").textContent = nadirActive() ? "⭕ Nadir patch: on" : "⭕ Nadir patch";
+    // Scope choices: all loaded photos, the photo already chosen, or the photo on screen now
+    const active = state.photos[state.activeIndex];
+    const chosen = nadir.onlyKey && state.photos.find(p => photoKey(p) === nadir.onlyKey);
+    const opts = [["all", `All ${state.photos.length} photo${state.photos.length === 1 ? "" : "s"} loaded in Forward360`]];
+    if (chosen) opts.push(["chosen", `Only ${chosen.name}`]);
+    if (active && active !== chosen) opts.push(["current", `Only this photo (${active.name})`]);
+    const sel = $n("nadirScope");
+    sel.innerHTML = opts.map(([v, t]) => `<option value="${v}">${escapeHtml(t)}</option>`).join("");
+    sel.value = nadir.scope === "one" && chosen ? "chosen" : "all";
+    const n = state.photos.filter(nadirFor).length;
+    $n("nadirBtn").classList.toggle("on", n > 0);
+    $n("nadirBtn").textContent = n ? `⭕ Nadir patch: ${n === state.photos.length && nadir.scope !== "one" ? "on" : `${n} photo${n > 1 ? "s" : ""}`}` : "⭕ Nadir patch";
     if (state.photos.length) $n("downloadAllBtn").disabled = !canDownloadAll();
   }
   function nadirChanged() { saveNadirSettings(); drawNadirPatch(); syncNadirUi(); updateNadirPreview(); }
@@ -3589,6 +3620,39 @@ function updateStreetViewArrows() {
     const panel = document.getElementById("nadirPanel");
     panel.classList.toggle("show");
   });
+  // Drag the panel by its title bar, anywhere in the window (over the map, say), so the photo stays visible.
+  (() => {
+    const panel = document.getElementById("nadirPanel"), bar = panel.querySelector("h4");
+    let start = null;
+    const place = (x, y) => {
+      const w = panel.offsetWidth, h = panel.offsetHeight;
+      panel.style.left = Math.min(Math.max(0, x), window.innerWidth - Math.min(w, 120)) + "px";
+      panel.style.top = Math.min(Math.max(0, y), window.innerHeight - 40) + "px";
+    };
+    bar.addEventListener("pointerdown", e => {
+      if (e.target.closest("button")) return;
+      const r = panel.getBoundingClientRect();
+      if (panel.parentElement !== document.body) document.body.appendChild(panel); // so it can leave the viewer
+      panel.classList.add("moved");
+      place(r.left, r.top);
+      start = { dx: e.clientX - r.left, dy: e.clientY - r.top, id: e.pointerId };
+      bar.setPointerCapture(e.pointerId);
+      e.preventDefault();
+    });
+    bar.addEventListener("pointermove", e => { if (start && e.pointerId === start.id) place(e.clientX - start.dx, e.clientY - start.dy); });
+    const end = e => {
+      if (!start || e.pointerId !== start.id) return;
+      start = null;
+      try { sessionStorage.setItem("forward360.nadirPos", JSON.stringify({ l: panel.style.left, t: panel.style.top })); } catch (err) {}
+    };
+    bar.addEventListener("pointerup", end); bar.addEventListener("pointercancel", end);
+    // Put it back where it was last left during this visit
+    try {
+      const pos = JSON.parse(sessionStorage.getItem("forward360.nadirPos") || "null");
+      if (pos) { document.body.appendChild(panel); panel.classList.add("moved"); panel.style.left = pos.l; panel.style.top = pos.t; }
+    } catch (err) {}
+    window.addEventListener("resize", () => { if (panel.classList.contains("moved")) place(parseFloat(panel.style.left) || 0, parseFloat(panel.style.top) || 0); });
+  })();
   document.getElementById("nadirClose").addEventListener("click", () => document.getElementById("nadirPanel").classList.remove("show"));
   ["pointerdown", "mousedown", "touchstart", "wheel"].forEach(ev =>
     document.getElementById("nadirPanel").addEventListener(ev, e => e.stopPropagation(), { passive: true }));
@@ -3599,7 +3663,15 @@ function updateStreetViewArrows() {
   document.getElementById("nadirBgOn").addEventListener("change", e => { nadir.bgOn = e.target.checked; nadirChanged(); });
   document.getElementById("nadirBg").addEventListener("input", e => { nadir.bg = e.target.value; nadirChanged(); });
   document.getElementById("nadirSize").addEventListener("input", e => { nadir.size = Number(e.target.value); nadirChanged(); });
+  document.getElementById("nadirScope").addEventListener("change", e => {
+    const v = e.target.value, active = state.photos[state.activeIndex];
+    if (v === "all") nadir.scope = "all";
+    else if (v === "current" && active) { nadir.scope = "one"; nadir.onlyKey = photoKey(active); }
+    else nadir.scope = "one";
+    nadirChanged();
+  });
   document.getElementById("nadirOrient").addEventListener("change", e => { nadir.orient = e.target.value; nadirChanged(); });
+  document.getElementById("nadirAngle").addEventListener("input", e => { nadir.angle = Number(e.target.value); nadirChanged(); });
   document.getElementById("nadirLookDown").addEventListener("click", () => {
     state.cameraPitchDeg = -85; updateCameraAndOverlays();
     // On a phone the panel covers the photo, so get it out of the way
@@ -4501,6 +4573,7 @@ function updateStreetViewArrows() {
     $("gsvRepublishLabel").textContent = `Publish the ${nAgain} photo${nAgain > 1 ? "s" : ""} recorded as already published again`;
     $("gsvPubSummary").innerHTML = [
       ["Ready to publish", `${ok.length} of ${state.photos.length} loaded photo${state.photos.length === 1 ? "" : "s"}`],
+      ["Nadir patch", (() => { const n = ok.filter(nadirFor).length; return n ? `added to ${n === ok.length ? (n === 1 ? "this photo" : `all ${n} of these photos`) : `${n} of these photos`}` : "none"; })()],
       // Visitors using the website's built-in sign-in share one allowance, so the figure means nothing to them
       ...(HOSTED && HOSTED_GOOGLE_CLIENT_ID ? [] : [["Daily allowance", `uses about ${calls} of your 2,000 Street View API requests for today`]])
     ].map(([k, v]) => `<dt>${k}</dt><dd>${escapeHtml(v)}</dd>`).join("");
