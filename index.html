@@ -118,12 +118,10 @@
     #appMenu button:hover:not(:disabled), #appMenu a:hover { background: var(--panel-alt); }
     #appMenu .am-ic { width: 22px; display: inline-flex; justify-content: center; flex: none; font-size: 15px; }
     #appMenu kbd { margin-left: auto; font-size: 10.5px; color: var(--muted); font-family: inherit; }
-    .map-aim-btn { position: absolute; top: 88px; left: 10px; z-index: 1000; box-shadow: 0 2px 8px rgba(0,0,0,.4); }
     /* Drag handles between the three panels */
-    .col-handle { position: absolute; top: 0; bottom: 0; width: 10px; margin-left: -5px; z-index: 1500; cursor: col-resize; touch-action: none; }
+    .col-handle { position: absolute; top: 0; bottom: 0; width: 10px; margin-left: -5px; z-index: 900; cursor: col-resize; touch-action: none; }
     .col-handle::after { content: ""; position: absolute; left: 4px; top: 0; bottom: 0; width: 2px; background: transparent; transition: background .15s; }
     .col-handle:hover::after, .col-handle.dragging::after { background: var(--accent); }
-    .col-handle .grip { position: absolute; top: 50%; left: 1px; width: 8px; height: 34px; margin-top: -17px; border-radius: 4px; background: var(--panel-alt); border: 1px solid var(--border); }
     body.col-resizing, body.col-resizing * { cursor: col-resize !important; user-select: none; }
 
     button, .file-btn {
@@ -521,7 +519,19 @@
     #nadirPreview { width: 84px; height: 84px; border-radius: 50%; background: repeating-conic-gradient(#2a2f3a 0% 25%, #1d212a 0% 50%) 50% / 14px 14px; flex: none; }
     #nadirPanel .nadir-note { font-size: 11.5px; color: var(--muted); margin: 8px 0 0; }
     #nadirPanel button { font-size: 12.5px; padding: 5px 9px; }
+    /* On/off switches under the viewer */
+    button.tgl { gap: 8px; }
+    button.tgl .sw { position: relative; width: 28px; height: 16px; border-radius: 8px; background: #3a4150; border: 1px solid #4b5563; flex: none; transition: background .15s, border-color .15s; }
+    button.tgl .sw::after { content: ""; position: absolute; top: 1px; left: 1px; width: 12px; height: 12px; border-radius: 50%; background: #9ca3af; transition: transform .15s, background .15s; }
+    button.tgl.on { border-color: var(--green); color: #6ee7b7; }
+    button.tgl.on .sw { background: rgba(16, 185, 129, .35); border-color: var(--green); }
+    button.tgl.on .sw::after { transform: translateX(12px); background: #34d399; }
     #nadirBtn.on { border-color: #f97316; color: #fdba74; }
+    #nadirBtn.on .sw { background: rgba(249, 115, 22, .3); border-color: #f97316; }
+    #nadirBtn.on .sw::after { background: #fb923c; }
+    .tgl-group { display: inline-flex; }
+    .tgl-group #nadirBtn { border-top-right-radius: 0; border-bottom-right-radius: 0; }
+    .tgl-group .tgl-gear { border-top-left-radius: 0; border-bottom-left-radius: 0; border-left: 0; padding: 6px 9px; }
     #dirInfo h4 { margin: 0 0 6px; font-size: 13.5px; color: #6ee7b7; }
     #dirInfo p { margin: 0 0 7px; }
     .dir-info-actions { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 8px; }
@@ -530,11 +540,10 @@
     #aimPrompt .aim-actions { display: flex; justify-content: flex-end; margin-top: 8px; }
     #aimPrompt button { padding: 4px 12px; }
     .map-pane.aiming .leaflet-container { cursor: crosshair; }
-    .map-search { background: var(--panel); border: 1px solid var(--border) !important; border-radius: 8px !important; padding: 4px; width: 230px; color: var(--text); }
+    .map-search { background: var(--panel); border: 1px solid var(--border) !important; border-radius: 8px !important; padding: 3px; width: min(290px, calc(100vw - 40px)); color: var(--text); box-shadow: 0 2px 8px rgba(0,0,0,.35); }
     .map-search form { display: flex; gap: 4px; margin: 0; }
     .map-search input { flex: 1; min-width: 0; background: var(--panel-alt); border: 1px solid var(--border); color: var(--text); border-radius: 6px; padding: 5px 8px; font-size: 12.5px; }
     .map-search button { padding: 3px 8px; font-size: 13px; }
-    .map-search-top { position: absolute; top: 10px; left: 50%; transform: translateX(-50%); z-index: 1000; margin: 0 !important; width: min(300px, calc(100% - 130px)); box-shadow: 0 4px 14px rgba(0,0,0,.4); }
     .map-search-results { max-height: 230px; overflow-y: auto; }
     .map-search-results:empty { display: none; }
     .map-search-results .msr-item { display: block; width: 100%; text-align: left; justify-content: flex-start; white-space: normal; margin-top: 4px; font-size: 12px; line-height: 1.35; padding: 5px 7px; }
@@ -542,19 +551,44 @@
     .map-search-results .msr-move { margin-top: 6px; width: 100%; justify-content: center; font-size: 12px; }
     .dir-hidden-note { display: none; color: #fcd34d; }
     .map-pane.dir-hidden .dir-hidden-note { display: inline; }
-    .map-legend {
-      position: absolute;
-      bottom: 24px;
-      left: 10px;
-      background: rgba(15, 17, 21, 0.88);
-      border: 1px solid var(--border);
-      border-radius: 6px;
-      padding: 7px 10px;
-      font-size: 11px;
-      color: var(--muted);
-      z-index: 1000;
-      line-height: 1.5;
+    /* Map controls: one height (--ctl), dark like the rest of the app */
+    #map { --ctl: 32px; }
+    /* Same height for buttons and fields throughout */
+    .heading-input-group button, .project-bar button, .project-bar .file-btn, .sidebar-header .file-btn { height: 32px; box-sizing: border-box; }
+    .map-legend { background: var(--panel); border: 1px solid var(--border); border-radius: 8px; font-size: 11.5px; color: var(--muted); line-height: 1.5; box-shadow: 0 2px 8px rgba(0,0,0,.35); max-width: min(330px, calc(100vw - 112px)); }
+    .map-legend summary { height: calc(var(--ctl) - 2px); display: flex; align-items: center; gap: 7px; padding: 0 11px; cursor: pointer; color: var(--text); font-size: 12.5px; list-style: none; white-space: nowrap; }
+    .map-legend summary::-webkit-details-marker { display: none; }
+    .map-legend summary::after { content: "▴"; font-size: 10px; color: var(--muted); }
+    .map-legend[open] summary::after { content: "▾"; }
+    .map-legend .legend-dots { display: inline-flex; gap: 2px; }
+    .map-legend .legend-dots .dot { width: 7px; height: 7px; margin: 0; }
+    .map-legend .legend-body { padding: 0 11px 8px; }
+    #map .leaflet-bottom.leaflet-left { display: flex; align-items: flex-end; }
+    #map .leaflet-bottom.leaflet-left .leaflet-control { margin-right: 0; }
+    #map .leaflet-bottom .leaflet-control { margin-bottom: 10px; }
+    #map.leaflet-touch .leaflet-bar, #map .leaflet-bar, #map.leaflet-touch .leaflet-control-layers, #map .leaflet-control-layers {
+      border: 1px solid var(--border); border-radius: 8px; background: var(--panel); box-shadow: 0 2px 8px rgba(0,0,0,.35); background-clip: padding-box;
     }
+    #map.leaflet-touch .leaflet-bar a, #map .leaflet-bar a {
+      width: calc(var(--ctl) - 2px); height: calc(var(--ctl) - 2px); line-height: calc(var(--ctl) - 2px);
+      background: var(--panel); color: var(--text); border-bottom-color: var(--border); font-size: 19px;
+    }
+    #map .leaflet-bar a:hover { background: var(--panel-alt); }
+    #map .leaflet-bar a.leaflet-disabled { background: var(--panel); color: #4b5563; }
+    #map.leaflet-touch .leaflet-bar a:first-child, #map .leaflet-bar a:first-child { border-top-left-radius: 7px; border-top-right-radius: 7px; }
+    #map.leaflet-touch .leaflet-bar a:last-child, #map .leaflet-bar a:last-child { border-bottom-left-radius: 7px; border-bottom-right-radius: 7px; border-bottom: none; }
+    #map.leaflet-touch .leaflet-control-layers-toggle, #map .leaflet-control-layers-toggle {
+      width: calc(var(--ctl) - 2px); height: calc(var(--ctl) - 2px); background-size: 19px 19px; background-position: center;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23e5e7eb' stroke-width='1.8' stroke-linejoin='round'%3E%3Cpath d='M12 3 2.5 8 12 13l9.5-5z'/%3E%3Cpath d='m2.5 12 9.5 5 9.5-5'/%3E%3Cpath d='m2.5 16 9.5 5 9.5-5'/%3E%3C/svg%3E");
+    }
+    #map .leaflet-control-layers-expanded { color: var(--text); padding: 6px 10px; }
+    #map .leaflet-control-layers-expanded label { margin: 3px 0; }
+    .map-ctl-btn { height: var(--ctl); padding: 0 11px; border-radius: 8px; background: var(--panel); border: 1px solid var(--border); box-shadow: 0 2px 8px rgba(0,0,0,.35); color: var(--text); font-size: 12.5px; gap: 6px; }
+    .map-ctl-btn svg { color: #f87171; }
+    .map-ctl-btn:disabled svg { color: inherit; }
+    #map .map-search { height: auto; }
+    .map-search form { height: calc(var(--ctl) - 8px); }
+    .map-search input, .map-search button { height: 100%; box-sizing: border-box; }
     .dot {
       display: inline-block;
       width: 9px;
@@ -709,7 +743,6 @@
       #appMenu { position: absolute; top: 100%; left: 0; right: 0; width: auto; border-radius: 0 0 10px 10px; max-height: calc(100dvh - 60px); }
       #appMenu button, #appMenu a { padding: 10px 8px; font-size: 14px; }
       .col-handle { display: none; }
-      .map-aim-btn { top: 82px; font-size: 12px; padding: 6px 9px; }
 
       .workspace { grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1.15fr) minmax(0, 0.85fr); }
       aside {
@@ -727,14 +760,13 @@
       .viewer-pane { border-right: none; border-bottom: 1px solid var(--border); }
       .viewer-controls { padding: 6px 8px; }
       .heading-input-group { width: 100%; }
-      .heading-input-group button { flex: 1 1 calc(33% - 6px); white-space: normal; justify-content: center; text-align: center; min-height: 38px; font-size: 12px; }
+      .heading-input-group button { height: auto; flex: 1 1 calc(33% - 6px); white-space: normal; justify-content: center; text-align: center; min-height: 38px; font-size: 12px; }
       .compass-hud { top: 6px; padding: 4px 10px; gap: 10px; font-size: 11px; }
       .compass-val { font-size: 12.5px; }
       #travelArrow { top: calc(50% + 50px); font-size: 34px; }
       #svNextArrow { top: calc(50% + 22px); }
       #svPrevArrow { top: calc(50% + 108px); }
       .sv-arrow-btn svg { width: 44px; height: 25px; }
-      .map-legend { display: none; }
       #aimPrompt { width: calc(100% - 100px); font-size: 12.5px; }
       #nadirPanel { left: 8px; right: 8px; width: auto; top: 8px; max-height: calc(100% - 16px); }
       #nadirPanel.moved { width: calc(100vw - 16px); max-height: 70vh; }
@@ -862,11 +894,12 @@
       <button data-proxy="prevPhotoBtn"><span class="am-ic ic-nav"><svg class="ic" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></span>Previous photo</button>
       <button data-proxy="nextPhotoBtn"><span class="am-ic ic-nav"><svg class="ic" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></span>Next photo</button>
       <button data-proxy="undoBtn"><span class="am-ic ic-edit"><svg class="ic" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 14L4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg></span>Undo <kbd>Ctrl+Z</kbd></button>
-      <button data-proxy="aimAllBtn"><span class="am-ic">🧭</span>Aim all at next pin</button>
-      <button data-proxy="setForwardBtn"><span class="am-ic">🎯</span>Set forward view as image centre</button>
-      <button data-proxy="applyForwardAllBtn"><span class="am-ic">🔁</span>Use this forward view for all photos</button>
+      <button data-proxy="aimAllBtn"><span class="am-ic" style="color:#cbd5e1"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3.2"/><path d="M12 1.5v4M12 18.5v4M1.5 12h4M18.5 12h4"/></svg></span>Aim all at next pin</button>
+      <button data-proxy="setForwardBtn"><span class="am-ic">🎯</span>Set forward view (as image centre)</button>
+      <button data-proxy="applyForwardAllBtn"><span class="am-ic">🔁</span>Replicate forward view on all photos</button>
       <button data-proxy="toggleArrowsBtn" data-live-label="1"><span class="am-ic">➤</span><span class="am-text">Street View arrows</span></button>
-      <button data-proxy="nadirBtn"><span class="am-ic">⭕</span>Nadir patch</button>
+      <button data-proxy="nadirBtn" data-live-label="nadir"><span class="am-ic">⭕</span><span class="am-text">Nadir patch</span></button>
+      <button data-proxy="nadirSettingsBtn"><span class="am-ic">⚙</span>Nadir patch settings</button>
       <button data-proxy="toggleInspectorBtn"><span class="am-ic">🔍</span>Metadata inspector</button>
       <div class="am-h">Save and publish</div>
       <button data-proxy="downloadOneBtn"><span class="am-ic ic-save"><svg class="ic" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="3.5" width="14" height="11" rx="1.5"/><circle cx="7" cy="7.5" r="1.3"/><path d="M3 13l4-4 3 3 2-2 4 4"/><path d="M19 10.5v9M15.8 16.5l3.2 3.2 3.2-3.2"/></svg></span>Save current JPG</button>
@@ -934,11 +967,11 @@
 
     <div class="viewer-controls">
       <div class="heading-input-group">
-        <button id="setForwardBtn" disabled class="primary" title="Make the spot under the crosshair the forward view (or click the crosshair)">🎯 Set forward view as image centre</button>
-        <button id="applyForwardAllBtn" disabled title="Give every photo the same forward view as this one (the same spot in the picture, and the same tilt). Useful when the camera was fixed in place on a video walk. Each photo keeps its own direction on the map.">🔁 Use this forward view for all photos</button>
-        <button id="toggleArrowsBtn" class="toggle-active" disabled title="Show or hide the simulated Street View forward/back arrows in the 360° view">➤ Street View arrows: ON</button>
-        <button id="toggleInspectorBtn" disabled title="Show the photo's location and direction data">🔍 Metadata</button>
-        <button id="nadirBtn" disabled title="Add your logo or a plain disc at the bottom of each photo, covering the tripod or pole">⭕ Nadir patch</button>
+        <button id="setForwardBtn" disabled class="primary" title="Set forward view as image centre: make the spot under the crosshair this photo's forward view (or click the crosshair)">🎯 Set view</button>
+        <button id="applyForwardAllBtn" disabled title="Replicate this forward view on all photos: gives every photo the same forward view as this one (the same spot in the picture, and the same tilt). Useful when the camera was fixed in place on a video walk. Each photo keeps its own direction on the map.">🔁 Replicate view</button>
+        <button id="toggleArrowsBtn" class="tgl on" role="switch" aria-checked="true" disabled title="Street View arrows: show or hide the simulated forward/back arrows in the 360° view, like the ones Google shows between connected photos (on)">Arrows <span class="sw" aria-hidden="true"></span></button>
+        <button id="toggleInspectorBtn" disabled title="Metadata inspector: show this photo's location, direction and other data saved in the file">🔍 Metadata</button>
+        <span class="tgl-group"><button id="nadirBtn" class="tgl" role="switch" aria-checked="false" disabled title="Nadir patch: turn on or off adding your logo or a plain disc at the bottom of photos, covering the tripod or pole (off)">Nadir <span class="sw" aria-hidden="true"></span></button><button id="nadirSettingsBtn" class="tgl-gear" disabled title="Nadir patch settings: logo, colour, size, direction and which photos" aria-label="Nadir patch settings">⚙</button></span>
       </div>
     </div>
     <div id="nadirPanel" role="dialog" aria-labelledby="nadirTitle">
@@ -981,7 +1014,7 @@
   <!-- Right Map Pane -->
   <section class="map-pane">
     <div id="map"></div>
-    <button id="aimAllBtn" class="map-aim-btn" disabled title="Point every photo's forward view towards the next pin on the map">🧭 Aim all at next pin</button>
+    <button id="aimAllBtn" class="map-ctl-btn" disabled title="Aim all at next pin: point every photo's direction of travel (its green line) towards the next photo's pin on the map, as a starting point for a sequence. You can still fine-tune each photo afterwards." aria-label="Aim all at next pin"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3.2"/><path d="M12 1.5v4M12 18.5v4M1.5 12h4M18.5 12h4"/></svg><span>Aim all</span></button>
     <div id="dirInfo" role="dialog" aria-labelledby="dirInfoTitle">
       <h4 id="dirInfoTitle">The green dot/line: Direction of travel</h4>
       <p>The green line shows the direction of travel and should roughly follow the dotted connector between photos. Click <b>Aim all at next pin</b> to reset all directions, or move the green dot to adjust individual photos.</p>
@@ -995,11 +1028,14 @@
       <span class="aim-tip" id="aimPromptTip"></span>
       <div class="aim-actions"><button id="aimPromptDone">Done</button></div>
     </div>
-    <div class="map-legend">
+    <details class="map-legend" id="mapLegend">
+      <summary title="Show what the map's colours mean"><span class="legend-dots"><span class="dot" style="background:#3b82f6;"></span><span class="dot" style="background:#10b981;"></span><span class="dot" style="background:#f97316;"></span></span>Map legend</summary>
+      <div class="legend-body">
       <div><span class="dot" style="background:#3b82f6;"></span>Active Photo Pin (drag to move)</div>
       <div><span class="dot" style="background:#10b981;"></span>Direction of travel (drag its dot to point it along the way ahead)<span class="dir-hidden-note"> · zoom in to see it</span></div>
       <div><span class="dot" style="background:#f97316;"></span>Where you're looking now (the view cone)</div>
-    </div>
+      </div>
+    </details>
   </section>
 </div>
 
@@ -1087,10 +1123,10 @@
 
     <h3 class="help-h" id="help-forward">2. Set the forward view</h3>
     <ol>
-      <li>For a sequence, click <strong>🧭 Aim all at next pin</strong> (top left of the map) to set an initial forward view for all images, pointing each one towards the next pin on the map. (For a single photo, see the section below instead.)</li>
-      <li>Next, check each image in turn. If the white <strong>Forward View</strong> arrow isn't on the road ahead, drag the view until the road ahead is under the crosshair in the middle, then click the crosshair or the <strong>🎯 Set forward view as image centre</strong> button.</li>
+      <li>For a sequence, click <strong>Aim all</strong> (bottom right of the map, above the zoom buttons) to set an initial forward view for all images, pointing each one towards the next pin on the map. (For a single photo, see the section below instead.)</li>
+      <li>Next, check each image in turn. If the white <strong>Forward View</strong> arrow isn't on the road ahead, drag the view until the road ahead is under the crosshair in the middle, then click the crosshair or the <strong>🎯 Set view</strong> button (set forward view as image centre).</li>
       <li><strong>Two parts to the direction:</strong> on the map, the green dot and line tell Google which compass direction your forward view faces, so the photo lines up with the map. Point it along the road or path ahead (<strong>Aim all at next pin</strong> sets it for you). Get this right and, in Street View, the arrow to the next photo sits on the road ahead; get it wrong and the arrow points off to the side. The orange cone shows where you're looking now, and moving the dot doesn't change the picture itself. The forward view (the crosshair in the image view) is separate: it corrects rotation in that one photo, for example if the camera turned or drifted while recording. Neither changes the other.</li>
-      <li>If the camera was fixed in the same position all the way (on a helmet or pole, say), set the forward view on one photo and click <strong>🔁 Use this forward view for all photos</strong>. Each photo keeps its own direction on the map. Then check a few.</li>
+      <li>If the camera was fixed in the same position all the way (on a helmet or pole, say), set the forward view on one photo and click <strong>🔁 Replicate view</strong>. Each photo keeps its own direction on the map. Then check a few.</li>
       <li>Made a mistake? Click <strong><span class="inl ic-edit"><svg class="ic" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 14L4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg></span> Undo</strong> or press Ctrl+Z (Cmd+Z on a Mac) to undo moves and forward-view changes, one step at a time.</li>
       <li>When the forward view is correct for all images, download all modified images using the <strong><span class="inl ic-save"><svg class="ic" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2.5h8l4.5 4.5V20a1.5 1.5 0 0 1-1.5 1.5H6A1.5 1.5 0 0 1 4.5 20V4A1.5 1.5 0 0 1 6 2.5z"/><path d="M14 2.5V7h4.5"/><path d="M9.5 2.5v1.5M11 4v1.5M9.5 5.5V7M11 7v1.5M9.5 8.5V10" stroke-width="1.5"/><rect x="8.6" y="10.5" width="3.3" height="3.5" rx="0.6"/><path d="M15 13.5v5.5M12.8 17l2.2 2.2 2.2-2.2" stroke-width="1.6"/></svg></span> Download all modified (.zip)</strong> button at the top.</li>
     </ol>
@@ -1110,7 +1146,7 @@
 
     <h3 class="help-h" id="help-nadir">Nadir patch (logo or tripod cap)</h3>
     <ol>
-      <li>Click <strong>⭕ Nadir patch</strong> under the photo to cover the tripod or pole at the bottom of each photo with your logo or a plain disc.</li>
+      <li>Click the <strong>Nadir</strong> switch under the photo to cover the tripod or pole at the bottom of each photo with your logo or a plain disc. Its settings open with it; the <strong>⚙</strong> beside the switch opens them again.</li>
       <li>Click <strong>Choose logo…</strong> to pick a PNG or JPG (a round logo with a transparent background works best), or leave it out for a plain disc. Choose the disc colour and size, and whether the top of the logo faces the direction of travel, north, or any angle you choose (useful for a single photo: look down and turn it until it's the right way up).</li>
       <li>Choose which photos get it: all the photos loaded in Forward360, or just one. It's only added when you download or publish them, and photos already on Google Maps are never changed. <strong>Publish to Street View</strong> shows how many photos will get it before you publish.</li>
       <li>Click <strong>👇 Look down to check</strong> to see it in the viewer. Drag the panel by its title to move it out of the way, over the map if you like. Your settings are remembered in this browser.</li>
@@ -2762,9 +2798,22 @@ function updateStreetViewArrows() {
   const map = L.map("map", {
     center: [51.505, -0.09],
     zoom: 16,
-    layers: [satLayer]
+    layers: [satLayer],
+    zoomControl: false
   });
-  L.control.layers({ "Satellite": satLayer, "OpenStreetMap": osmLayer }).addTo(map);
+  // Laid out like Google Maps: search top left, layers and the legend bottom left, Aim all and zoom bottom right.
+  // (Leaflet stacks bottom-corner controls upwards, so each is added before the one that sits above it.)
+  const MapButtonControl = L.Control.extend({
+    onAdd() {
+      const el = this.options.el;
+      L.DomEvent.disableClickPropagation(el); L.DomEvent.disableScrollPropagation(el);
+      return el;
+    }
+  });
+  new MapButtonControl({ position: "bottomleft", el: document.getElementById("mapLegend") }).addTo(map);
+  L.control.layers({ "Satellite": satLayer, "OpenStreetMap": osmLayer }, null, { position: "bottomleft" }).addTo(map);
+  L.control.zoom({ position: "bottomright" }).addTo(map);
+  new MapButtonControl({ position: "bottomright", el: document.getElementById("aimAllBtn") }).addTo(map);
 
   let markersLayer = L.layerGroup().addTo(map);
   let coneLayer = L.layerGroup().addTo(map);
@@ -2953,7 +3002,8 @@ function updateStreetViewArrows() {
   "aimAllBtn",
   "setForwardBtn",
   "saveProjectBtn",
-  "nadirBtn"
+  "nadirBtn",
+  "nadirSettingsBtn"
 ].forEach(id => {
     const el = document.getElementById(id);
     if (el) el.disabled = false;
@@ -3352,7 +3402,7 @@ function updateStreetViewArrows() {
     document.getElementById("viewCrosshair").style.display = "none";
     [
       "prevPhotoBtn", "nextPhotoBtn", "toggleArrowsBtn", "toggleInspectorBtn",
-      "downloadOneBtn", "downloadAllBtn", "aimAllBtn", "setForwardBtn", "applyForwardAllBtn", "saveProjectBtn", "nadirBtn"
+      "downloadOneBtn", "downloadAllBtn", "aimAllBtn", "setForwardBtn", "applyForwardAllBtn", "saveProjectBtn", "nadirBtn", "nadirSettingsBtn"
     ].forEach(id => { const el = document.getElementById(id); if (el) el.disabled = true; });
     clearUndo();
     hideRestoreBanner();
@@ -3384,8 +3434,6 @@ function updateStreetViewArrows() {
     }
   });
   map.addControl(new SearchControl());
-  // Leaflet has no top-centre corner, so lift the search box out of the left corner and centre it over the map
-  (() => { const el = document.querySelector(".map-search"); el.classList.add("map-search-top"); map.getContainer().appendChild(el); })();
   let lastSearchPlace = null;
   const searchResults = document.getElementById("mapSearchResults");
   function showMoveHere(place) {
@@ -3514,8 +3562,10 @@ function updateStreetViewArrows() {
 
   document.getElementById("toggleArrowsBtn").addEventListener("click", e => {
     state.showSvArrows = !state.showSvArrows;
-    e.currentTarget.textContent = `➤ Street View arrows: ${state.showSvArrows ? "ON" : "OFF"}`;
-    e.currentTarget.classList.toggle("toggle-active", state.showSvArrows);
+    const b = e.currentTarget;
+    b.classList.toggle("on", state.showSvArrows);
+    b.setAttribute("aria-checked", String(state.showSvArrows));
+    b.title = b.title.replace(/\((on|off)\)$/, state.showSvArrows ? "(on)" : "(off)");
     updateStreetViewArrows();
   });
 
@@ -3546,7 +3596,8 @@ function updateStreetViewArrows() {
       const target = document.getElementById(item.dataset.proxy);
       if (!target) return;
       item.disabled = !!target.disabled;
-      if (item.dataset.liveLabel) item.querySelector(".am-text").textContent = target.textContent.replace(/^\S+\s*/, "");
+      if (item.dataset.liveLabel === "nadir") item.querySelector(".am-text").textContent = `Nadir patch: ${target.classList.contains("on") ? "ON" : "OFF"}`;
+      else if (item.dataset.liveLabel) item.querySelector(".am-text").textContent = `Street View arrows: ${target.classList.contains("on") ? "ON" : "OFF"}`;
     });
   }
   document.getElementById("appMenu").addEventListener("click", e => {
@@ -3571,7 +3622,6 @@ function updateStreetViewArrows() {
       h.className = "col-handle"; h.dataset.which = which;
       h.title = "Drag to resize the panels (double-click to reset)";
       h.setAttribute("role", "separator"); h.setAttribute("aria-orientation", "vertical");
-      h.innerHTML = '<span class="grip"></span>';
       ws.appendChild(h); return h;
     };
     const hSide = mk("side"), hMap = mk("map");
@@ -3744,16 +3794,23 @@ function updateStreetViewArrows() {
     sel.innerHTML = opts.map(([v, t]) => `<option value="${v}">${escapeHtml(t)}</option>`).join("");
     sel.value = nadir.scope === "one" && chosen ? "chosen" : "all";
     const n = state.photos.filter(nadirFor).length;
-    $n("nadirBtn").classList.toggle("on", n > 0);
-    $n("nadirBtn").textContent = n ? `⭕ Nadir patch: ${n === state.photos.length && nadir.scope !== "one" ? "on" : `${n} photo${n > 1 ? "s" : ""}`}` : "⭕ Nadir patch";
+    const nb = $n("nadirBtn");
+    nb.classList.toggle("on", nadirActive());
+    nb.setAttribute("aria-checked", String(nadirActive()));
+    nb.title = "Nadir patch: turn on or off adding your logo or a plain disc at the bottom of photos, covering the tripod or pole " +
+      (nadirActive() ? `(on: ${n === state.photos.length && nadir.scope !== "one" ? "all photos" : `${n} photo${n === 1 ? "" : "s"}`})` : "(off)");
     if (state.photos.length) $n("downloadAllBtn").disabled = !canDownloadAll();
   }
   function nadirChanged() { saveNadirSettings(); drawNadirPatch(); syncNadirUi(); updateNadirPreview(); }
 
+  // The switch turns the patch on or off (opening the settings when it's switched on); the gear opens the settings.
   document.getElementById("nadirBtn").addEventListener("click", () => {
-    const panel = document.getElementById("nadirPanel");
-    panel.classList.toggle("show");
+    nadir.on = !nadirActive();
+    if (nadir.on && !nadir.logo && !nadir.bgOn) nadir.bgOn = true; // something to show
+    nadirChanged();
+    if (nadir.on) { document.getElementById("nadirPanel").classList.add("show"); maybeWarnNadirPhone(); }
   });
+  document.getElementById("nadirSettingsBtn").addEventListener("click", () => document.getElementById("nadirPanel").classList.toggle("show"));
   // Drag the panel by its title bar, anywhere in the window (over the map, say), so the photo stays visible.
   (() => {
     const panel = document.getElementById("nadirPanel"), bar = panel.querySelector("h4");
