@@ -93,6 +93,7 @@
     /* Icon ribbon: one line style, coloured by job (photos blue, moving grey, undo amber, saving green, Google orange) */
     .icon-btn { width: 36px; height: 32px; padding: 0 !important; justify-content: center; }
     .icon-btn .ic { display: block; }
+    .icon-btn.with-label { width: auto; padding: 0 11px 0 8px !important; gap: 6px; font-size: 13px; font-weight: 600; }
     .ic-file, .icon-btn.ic-file { color: #60a5fa; }
     .ic-nav  { color: #cbd5e1; }
     .ic-edit, .icon-btn.ic-edit { color: #fbbf24; }
@@ -540,7 +541,7 @@
     #aimPrompt .aim-actions { display: flex; justify-content: flex-end; margin-top: 8px; }
     #aimPrompt button { padding: 4px 12px; }
     .map-pane.aiming .leaflet-container { cursor: crosshair; }
-    .map-search { background: var(--panel); border: 1px solid var(--border) !important; border-radius: 8px !important; padding: 3px; width: min(290px, calc(100vw - 40px)); color: var(--text); box-shadow: 0 2px 8px rgba(0,0,0,.35); }
+    .map-search { background: var(--panel); border: 1px solid var(--border) !important; border-radius: 8px !important; padding: 3px; width: auto; color: var(--text); box-shadow: 0 2px 8px rgba(0,0,0,.35); }
     .map-search form { display: flex; gap: 4px; margin: 0; }
     .map-search input { flex: 1; min-width: 0; background: var(--panel-alt); border: 1px solid var(--border); color: var(--text); border-radius: 6px; padding: 5px 8px; font-size: 12.5px; }
     .map-search button { padding: 3px 8px; font-size: 13px; }
@@ -564,6 +565,11 @@
     .map-legend .legend-dots .dot { width: 7px; height: 7px; margin: 0; }
     .map-legend .legend-body { padding: 0 11px 8px; }
     #map .leaflet-bottom.leaflet-left { display: flex; align-items: flex-end; }
+    /* Search and Aim all side by side along the top; the search box narrows to make room */
+    #map .leaflet-top.leaflet-left { display: flex; align-items: flex-start; right: 10px; }
+    #map .leaflet-top.leaflet-left .map-search { flex: 0 1 290px; min-width: 140px; }
+    #map .leaflet-top.leaflet-left #aimAllBtn { flex: none; }
+    #map .leaflet-top.leaflet-left .leaflet-control { margin-right: 0; }
     #map .leaflet-bottom.leaflet-left .leaflet-control { margin-right: 0; }
     #map .leaflet-bottom .leaflet-control { margin-bottom: 10px; }
     #map.leaflet-touch .leaflet-bar, #map .leaflet-bar, #map.leaflet-touch .leaflet-control-layers, #map .leaflet-control-layers {
@@ -682,7 +688,8 @@
     .splash .splash-lead { color: var(--text); font-size: 14px; margin-bottom: 14px; }
     .splash-steps { display: grid; gap: 10px; margin: 0 0 16px; }
     .splash-step { display: flex; gap: 12px; align-items: flex-start; background: var(--bg); border: 1px solid var(--border); border-radius: 8px; padding: 10px 12px; }
-    .splash-step .icon { font-size: 20px; line-height: 1.2; }
+    .splash-step .icon { font-size: 20px; line-height: 1.2; flex: none; width: 26px; }
+    .splash-step .icon svg { display: block; }
     .splash-step strong { display: block; color: var(--text); margin-bottom: 2px; }
     .splash-step span { color: var(--muted); font-size: 12.5px; }
     .modal { max-height: calc(100vh - 40px); overflow-y: auto; }
@@ -869,8 +876,8 @@
   </div>
 
   <div class="toolbar-group" id="toolbar" role="toolbar" aria-label="Main tools">
+    <label class="file-btn icon-btn ic-file with-label" title="Load 360° JPGs (one photo or a whole sequence)" aria-label="Load 360° JPGs"><svg class="ic" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 8.5V18a1.5 1.5 0 0 0 1.5 1.5h16a1.5 1.5 0 0 0 1.5-1.5V9.5A1.5 1.5 0 0 0 20 8h-8l-2-2.5H4A1.5 1.5 0 0 0 2.5 7z"/><rect x="6" y="3" width="7" height="6" rx="0.8" transform="rotate(-10 9.5 6)"/><rect x="11" y="2.6" width="7" height="6" rx="0.8" transform="rotate(8 14.5 5.6)"/><path d="M6.5 15.5l3-3 2.5 2.5 2-2 3.5 3.5" stroke-width="1.5"/></svg><span class="ib-label">Load</span><input type="file" id="fileInput" accept=".jpg,.jpeg,image/jpeg,.json,application/json" multiple /></label>
     <button id="extractVideoBtn" class="icon-btn ic-file" title="Extract JPGs from video (360° video + GPX track)" aria-label="Extract JPGs from video"><svg class="ic" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="4" width="13" height="16" rx="1.5"/><path d="M5.5 4v16M12.5 4v16"/><path d="M3.6 7h0.8M3.6 10.5h0.8M3.6 14h0.8M3.6 17.3h0.8M13.6 7h0.8M13.6 10.5h0.8M13.6 14h0.8M13.6 17.3h0.8" stroke-width="1.4"/><path d="M15.5 12h6M19 9.2l2.6 2.8-2.6 2.8"/></svg></button>
-    <label class="file-btn icon-btn ic-file" title="Load 360° JPGs (one photo or a whole sequence)" aria-label="Load 360° JPGs"><svg class="ic" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 8.5V18a1.5 1.5 0 0 0 1.5 1.5h16a1.5 1.5 0 0 0 1.5-1.5V9.5A1.5 1.5 0 0 0 20 8h-8l-2-2.5H4A1.5 1.5 0 0 0 2.5 7z"/><rect x="6" y="3" width="7" height="6" rx="0.8" transform="rotate(-10 9.5 6)"/><rect x="11" y="2.6" width="7" height="6" rx="0.8" transform="rotate(8 14.5 5.6)"/><path d="M6.5 15.5l3-3 2.5 2.5 2-2 3.5 3.5" stroke-width="1.5"/></svg><input type="file" id="fileInput" accept=".jpg,.jpeg,image/jpeg,.json,application/json" multiple /></label>
     <span class="tb-sep" aria-hidden="true"></span>
     <button id="prevPhotoBtn" class="icon-btn ic-nav" disabled title="Previous photo" aria-label="Previous photo"><svg class="ic" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
     <button id="nextPhotoBtn" class="icon-btn ic-nav" disabled title="Next photo" aria-label="Next photo"><svg class="ic" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
@@ -886,8 +893,8 @@
     <button id="menuBtn" aria-controls="appMenu" aria-expanded="false" title="Menu: all options" aria-label="Menu"><svg class="ic" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6.5h16M4 12h16M4 17.5h16"/></svg><span class="menu-label">Menu</span></button>
     <nav id="appMenu" aria-label="All options">
       <div class="am-h">Photos</div>
-      <button data-proxy="extractVideoBtn"><span class="am-ic ic-file"><svg class="ic" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="4" width="13" height="16" rx="1.5"/><path d="M5.5 4v16M12.5 4v16"/><path d="M3.6 7h0.8M3.6 10.5h0.8M3.6 14h0.8M3.6 17.3h0.8M13.6 7h0.8M13.6 10.5h0.8M13.6 14h0.8M13.6 17.3h0.8" stroke-width="1.4"/><path d="M15.5 12h6M19 9.2l2.6 2.8-2.6 2.8"/></svg></span>Extract JPGs from video</button>
       <button data-proxy="fileInput"><span class="am-ic ic-file"><svg class="ic" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 8.5V18a1.5 1.5 0 0 0 1.5 1.5h16a1.5 1.5 0 0 0 1.5-1.5V9.5A1.5 1.5 0 0 0 20 8h-8l-2-2.5H4A1.5 1.5 0 0 0 2.5 7z"/><rect x="6" y="3" width="7" height="6" rx="0.8" transform="rotate(-10 9.5 6)"/><rect x="11" y="2.6" width="7" height="6" rx="0.8" transform="rotate(8 14.5 5.6)"/><path d="M6.5 15.5l3-3 2.5 2.5 2-2 3.5 3.5" stroke-width="1.5"/></svg></span>Load 360° JPGs</button>
+      <button data-proxy="extractVideoBtn"><span class="am-ic ic-file"><svg class="ic" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="4" width="13" height="16" rx="1.5"/><path d="M5.5 4v16M12.5 4v16"/><path d="M3.6 7h0.8M3.6 10.5h0.8M3.6 14h0.8M3.6 17.3h0.8M13.6 7h0.8M13.6 10.5h0.8M13.6 14h0.8M13.6 17.3h0.8" stroke-width="1.4"/><path d="M15.5 12h6M19 9.2l2.6 2.8-2.6 2.8"/></svg></span>Extract JPGs from video</button>
       <button data-proxy="projectInput"><span class="am-ic">📂</span>Open project</button>
       <button data-proxy="saveProjectBtn"><span class="am-ic">💾</span>Save project</button>
       <div class="am-h">Move and edit</div>
@@ -951,7 +958,7 @@
       <button id="viewCrosshair" style="display:none;" title="Set forward view as image centre" aria-label="Set forward view as image centre"></button>
       <div id="alignToast"></div>
       <div class="empty-state" id="emptyState">
-        <p>Click <strong><span class="inl ic-file"><svg class="ic" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="4" width="13" height="16" rx="1.5"/><path d="M5.5 4v16M12.5 4v16"/><path d="M3.6 7h0.8M3.6 10.5h0.8M3.6 14h0.8M3.6 17.3h0.8M13.6 7h0.8M13.6 10.5h0.8M13.6 14h0.8M13.6 17.3h0.8" stroke-width="1.4"/><path d="M15.5 12h6M19 9.2l2.6 2.8-2.6 2.8"/></svg></span> Extract JPGs from video</strong> above to make a sequence from a 360° video and its GPX track, or <strong><span class="inl ic-file"><svg class="ic" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 8.5V18a1.5 1.5 0 0 0 1.5 1.5h16a1.5 1.5 0 0 0 1.5-1.5V9.5A1.5 1.5 0 0 0 20 8h-8l-2-2.5H4A1.5 1.5 0 0 0 2.5 7z"/><rect x="6" y="3" width="7" height="6" rx="0.8" transform="rotate(-10 9.5 6)"/><rect x="11" y="2.6" width="7" height="6" rx="0.8" transform="rotate(8 14.5 5.6)"/><path d="M6.5 15.5l3-3 2.5 2.5 2-2 3.5 3.5" stroke-width="1.5"/></svg></span> Load 360° JPGs</strong> to open a sequence you already have or a single 360° photo. Your photos stay on your device until you choose to publish them.</p>
+        <p>Click <strong><span class="inl ic-file"><svg class="ic" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 8.5V18a1.5 1.5 0 0 0 1.5 1.5h16a1.5 1.5 0 0 0 1.5-1.5V9.5A1.5 1.5 0 0 0 20 8h-8l-2-2.5H4A1.5 1.5 0 0 0 2.5 7z"/><rect x="6" y="3" width="7" height="6" rx="0.8" transform="rotate(-10 9.5 6)"/><rect x="11" y="2.6" width="7" height="6" rx="0.8" transform="rotate(8 14.5 5.6)"/><path d="M6.5 15.5l3-3 2.5 2.5 2-2 3.5 3.5" stroke-width="1.5"/></svg></span> Load</strong> at the top to open a sequence of 360° JPGs or a single 360° photo, or <strong><span class="inl ic-file"><svg class="ic" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="4" width="13" height="16" rx="1.5"/><path d="M5.5 4v16M12.5 4v16"/><path d="M3.6 7h0.8M3.6 10.5h0.8M3.6 14h0.8M3.6 17.3h0.8M13.6 7h0.8M13.6 10.5h0.8M13.6 14h0.8M13.6 17.3h0.8" stroke-width="1.4"/><path d="M15.5 12h6M19 9.2l2.6 2.8-2.6 2.8"/></svg></span> Extract JPGs from video</strong> to make a sequence from a 360° video and its GPX track. Your photos stay on your device until you choose to publish them.</p>
       </div>
 
 
@@ -1059,13 +1066,13 @@
     <h2 id="splashTitle"><span class="f360-logo" aria-hidden="true"></span>Forward360</h2>
     <p class="splash-lead">Turn 360° photos and videos into correctly positioned, correctly oriented Google Street View images. Your photos stay on your device until you choose to publish them.</p>
     <div class="splash-steps">
-      <div class="splash-step"><div class="icon">📂</div><div><strong>Upload or extract</strong><span>Upload a single 360° photo or a whole sequence of 360° JPGs, or extract geotagged 360° JPGs from a 360° video and its GPX track at the spacing you choose<span class="hosted-only"> (with the free <a class="gsv-link" href="https://github.com/views360/forward360/releases/latest" target="_blank" rel="noopener">desktop version</a>)</span>.</span></div></div>
-      <div class="splash-step"><div class="icon">🎯</div><div><strong>Position and orient</strong><span>Check each photo's place on the map and set its forward view, for a whole sequence or a single 360° photo.</span></div></div>
-      <div class="splash-step"><div class="icon">🌍</div><div><strong>Publish</strong><span>Upload to Google Street View, link the photos into a connected path, and manage what you've published.</span></div></div>
+      <div class="splash-step"><div class="icon ic-file"><svg class="ic" viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 8.5V18a1.5 1.5 0 0 0 1.5 1.5h16a1.5 1.5 0 0 0 1.5-1.5V9.5A1.5 1.5 0 0 0 20 8h-8l-2-2.5H4A1.5 1.5 0 0 0 2.5 7z"/><rect x="6" y="3" width="7" height="6" rx="0.8" transform="rotate(-10 9.5 6)"/><rect x="11" y="2.6" width="7" height="6" rx="0.8" transform="rotate(8 14.5 5.6)"/><path d="M6.5 15.5l3-3 2.5 2.5 2-2 3.5 3.5" stroke-width="1.5"/></svg></div><div><strong>Upload or extract</strong><span>Upload a single 360° photo or a whole sequence of 360° JPGs, or extract geotagged 360° JPGs from a 360° video and its GPX track at the spacing you choose<span class="hosted-only"> (with the free <a class="gsv-link" href="https://github.com/views360/forward360/releases/latest" target="_blank" rel="noopener">desktop version</a>)</span>.</span></div></div>
+      <div class="splash-step"><div class="icon" style="color:#f87171"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3.2"/><path d="M12 1.5v4M12 18.5v4M1.5 12h4M18.5 12h4"/></svg></div><div><strong>Position and orient</strong><span>Check each photo's place on the map and set its forward view, for a whole sequence or a single 360° photo.</span></div></div>
+      <div class="splash-step"><div class="icon ic-gsv"><svg class="ic" viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21.5s-6.5-6.2-6.5-11a6.5 6.5 0 0 1 13 0c0 4.8-6.5 11-6.5 11z"/><path d="M12 14V7M9.3 9.6L12 6.9l2.7 2.7"/></svg></div><div><strong>Publish</strong><span>Upload to Google Street View, link the photos into a connected path, and manage what you've published.</span></div></div>
     </div>
     <div class="modal-footer">
       <label><input type="checkbox" id="splashDontShow" /> Don't show this again</label>
-      <span class="vx-buttons"><button id="splashHelpBtn">❔ How to use</button><button class="primary" id="splashCloseBtn">Get started</button></span>
+      <span class="vx-buttons"><button id="splashHelpBtn"><span class="inl"><svg class="ic" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.6 8.6a3.5 3.5 0 1 1 5.1 3.1c-1 .5-1.7 1.2-1.7 2.4v.6"/><circle cx="12" cy="18.6" r="0.9" fill="currentColor" stroke="none"/></svg></span> How to use</button><button class="primary" id="splashCloseBtn">Get started</button></span>
     </div>
     <p class="app-links">Free and open source (AGPL-3.0) · <a href="https://github.com/views360/forward360" target="_blank" rel="noopener">Source code</a> · <a href="https://views360.github.io/forward360/privacy.html" target="_blank" rel="noopener">Privacy</a><span class="hosted-only"> · <a href="https://github.com/views360/forward360/releases/latest" target="_blank" rel="noopener">Desktop version</a></span></p>
   </div>
@@ -1123,7 +1130,7 @@
 
     <h3 class="help-h" id="help-forward">2. Set the forward view</h3>
     <ol>
-      <li>For a sequence, click <strong>Aim all</strong> (bottom right of the map, above the zoom buttons) to set an initial forward view for all images, pointing each one towards the next pin on the map. (For a single photo, see the section below instead.)</li>
+      <li>For a sequence, click <strong>Aim all</strong> (top of the map, next to the search box) to set an initial forward view for all images, pointing each one towards the next pin on the map. (For a single photo, see the section below instead.)</li>
       <li>Next, check each image in turn. If the white <strong>Forward View</strong> arrow isn't on the road ahead, drag the view until the road ahead is under the crosshair in the middle, then click the crosshair or the <strong>🎯 Set view</strong> button (set forward view as image centre).</li>
       <li><strong>Two parts to the direction:</strong> on the map, the green dot and line tell Google which compass direction your forward view faces, so the photo lines up with the map. Point it along the road or path ahead (<strong>Aim all at next pin</strong> sets it for you). Get this right and, in Street View, the arrow to the next photo sits on the road ahead; get it wrong and the arrow points off to the side. The orange cone shows where you're looking now, and moving the dot doesn't change the picture itself. The forward view (the crosshair in the image view) is separate: it corrects rotation in that one photo, for example if the camera turned or drifted while recording. Neither changes the other.</li>
       <li>If the camera was fixed in the same position all the way (on a helmet or pole, say), set the forward view on one photo and click <strong>🔁 Replicate view</strong>. Each photo keeps its own direction on the map. Then check a few.</li>
@@ -2813,7 +2820,6 @@ function updateStreetViewArrows() {
   new MapButtonControl({ position: "bottomleft", el: document.getElementById("mapLegend") }).addTo(map);
   L.control.layers({ "Satellite": satLayer, "OpenStreetMap": osmLayer }, null, { position: "bottomleft" }).addTo(map);
   L.control.zoom({ position: "bottomright" }).addTo(map);
-  new MapButtonControl({ position: "bottomright", el: document.getElementById("aimAllBtn") }).addTo(map);
 
   let markersLayer = L.layerGroup().addTo(map);
   let coneLayer = L.layerGroup().addTo(map);
@@ -3434,6 +3440,7 @@ function updateStreetViewArrows() {
     }
   });
   map.addControl(new SearchControl());
+  new MapButtonControl({ position: "topleft", el: document.getElementById("aimAllBtn") }).addTo(map);
   let lastSearchPlace = null;
   const searchResults = document.getElementById("mapSearchResults");
   function showMoveHere(place) {
