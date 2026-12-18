@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <!--
-  Forward360 - position, orient and publish 360° photos to Google Street View.
+  Forward360 - position, orient, and publish 360° photos to Google Street View.
   Copyright (C) 2026 views360
 
   This program is free software: you can redistribute it and/or modify it under the terms of the
@@ -765,7 +765,7 @@
     .splash-steps { display: grid; gap: 10px; margin: 0 0 16px; }
     .splash-step { display: flex; gap: 12px; align-items: flex-start; background: var(--bg); border: 1px solid var(--border); border-radius: 8px; padding: 10px 12px; }
     .splash-step .icon { font-size: 20px; line-height: 1.2; flex: none; width: 26px; }
-    .splash-step .icon svg { display: block; }
+    .splash-step .icon svg { display: block; width: 26px; height: 26px; }
     .splash-step strong { display: block; color: var(--text); margin-bottom: 2px; }
     .splash-step span { color: var(--muted); font-size: 12.5px; }
     .modal { max-height: calc(100vh - 40px); overflow-y: auto; }
@@ -898,6 +898,17 @@
     .vx-estimate { font-size: 13px; background: rgba(16,185,129,.1); border: 1px solid rgba(16,185,129,.4); border-radius: 8px; padding: 8px 12px; color: #a7f3d0; }
     .vx-seg { display: flex; gap: 6px; margin-bottom: 10px; }
     .vx-goal { flex-wrap: wrap; }
+    .vx-goal-q { margin: 0 0 6px; font-weight: 600; font-size: 14px; }
+    .vx-goal-need { font-weight: 400; color: #fbbf24; margin-left: 6px; font-size: 13px; }
+    #vxModal:not(.goal-none) .vx-goal-need { display: none; }
+    #vxModal.goal-none .vx-goal-dep { display: none; }
+    .vx-goal label { align-items: flex-start; padding: 10px 12px; }
+    .vx-goal label input { margin-top: 3px; }
+    .vx-goal-name { display: block; font-weight: 700; font-size: 14px; margin-bottom: 3px; }
+    .vx-goal-text { display: block; color: var(--muted); font-size: 12px; line-height: 1.45; }
+    #vxModal.goal-none .vx-form, #vxModal.goal-none .po, #vxModal.goal-none .so, #vxModal.goal-none #vxEstimate { display: none !important; }
+    .vx-blue-offer { margin-top: 12px; padding: 10px 12px; border: 1px solid var(--accent); border-radius: 8px; background: rgba(59,130,246,.10); }
+    .vx-blue-offer p { margin: 0 0 8px; }
     .vx-files { margin: 6px 0 12px; padding-left: 22px; line-height: 1.7; font-size: 13px; }
     .vx-goal label { flex: 1 1 220px; font-size: 13px; padding: 8px 12px; }
     #vxModal.goal-studio .po { display: none !important; }
@@ -907,19 +918,61 @@
     .vx-sync { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 12px; }
     @media (max-width: 900px) { .vx-sync { grid-template-columns: 1fr; } }
     .vx-sync-frame { position: relative; aspect-ratio: 2 / 1; background: #000; border-radius: 8px; overflow: hidden; }
-    .vx-sync-frame img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .vx-sync-frame img { width: 100%; height: 100%; object-fit: contain; display: block; }
     #vxSyncLoading { position: absolute; left: 8px; top: 6px; font-size: 12px; color: #fff; background: rgba(0,0,0,.55); padding: 2px 6px; border-radius: 4px; }
     #vxSyncSlider { width: 100%; margin: 8px 0 4px; }
     .vx-sync-steps button { padding: 4px 8px; font-size: 12px; }
-    #vxSyncMap { height: 300px; border-radius: 8px; border: 1px solid var(--border); }
+    #vxSyncMap { border-radius: 8px; border: 1px solid var(--border); }
     #vxSyncMap .leaflet-interactive.vx-path { cursor: crosshair; }
+    .vx-tools { margin-bottom: 8px; }
+    #moverModal .vx-resizable { position: relative; resize: both; min-width: min(640px, calc(100vw - 32px)); min-height: 320px; max-width: calc(100vw - 16px); max-height: calc(100vh - 16px); }
+    #moverModal .vx-resizable.vx-big { width: calc(100vw - 24px) !important; height: calc(100vh - 24px) !important; }
+    #moverModal h2 { padding-right: 44px; }
+    #moverModal .vx-sized { display: flex; flex-direction: column; }
+    #moverModal .vx-sized #vxTrackMap { flex: 1 1 auto; height: auto; min-height: 300px; }
+    #vxModal .vx-resizable { position: relative; resize: both; min-width: min(640px, calc(100vw - 32px)); min-height: 320px; max-width: calc(100vw - 16px); max-height: calc(100vh - 16px); }
+    #vxModal .vx-resizable.vx-big { width: calc(100vw - 24px) !important; height: calc(100vh - 24px) !important; }
+    .vx-max-btn { position: absolute; top: 12px; right: 14px; padding: 2px 9px; font-size: 15px; line-height: 1.4; z-index: 3; }
+    #vxModal h2 { padding-right: 44px; }
+    .vx-sync-mapcol { display: flex; flex-direction: column; min-height: 0; }
+    #vxSyncMap { flex: 1 1 auto; min-height: 300px; height: auto !important; }
+    #vxPtsMap { height: 440px; border-radius: 8px; border: 1px solid var(--border); }
+    #vxModal .vx-sized:has(#vxStepPts.active) { display: flex; flex-direction: column; }
+    #vxModal .vx-sized #vxStepPts.active { display: flex; flex-direction: column; flex: 1 1 auto; min-height: 0; }
+    #vxModal .vx-sized #vxPtsMap { flex: 1 1 auto; height: auto; min-height: 300px; }
+    .vx-pt-handle { background: #fbbf24; border: 2px solid #111; border-radius: 50%; box-sizing: border-box; cursor: move; }
+    /* Once the window is made bigger (button or corner), the editor fills it: the video and the map grow to the space */
+    #vxModal .vx-sized:has(#vxStepSync.active) { display: flex; flex-direction: column; }
+    #vxModal .vx-sized #vxStepSync.active { display: flex; flex-direction: column; flex: 1 1 auto; min-height: 0; }
+    #vxModal .vx-sized .vx-sync { flex: 1 1 auto; min-height: 0; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); }
+    #vxModal .vx-sized .vx-sync-video { display: flex; flex-direction: column; min-height: 0; }
+    #vxModal .vx-sized .vx-sync-frame { aspect-ratio: auto; flex: 1 1 auto; min-height: 240px; }
+    .vx-tools label { flex: 0 1 auto; padding: 6px 14px; font-size: 13px; align-items: center; gap: 8px; }
+    .vx-pinnew { flex-basis: 100%; display: flex; flex-wrap: wrap; align-items: center; column-gap: 6px; row-gap: 2px; font-size: 13px; margin-top: 2px; }
+    .vx-pinnew select { background: var(--bg); color: var(--text); border: 1px solid var(--border); border-radius: 6px; padding: 2px 4px; }
+    .vx-tools small { color: var(--muted); font-size: 11.5px; }
+    .vx-tools label.off { opacity: .45; cursor: not-allowed; }
+    #vxSyncPano { position: absolute; inset: 0; display: none; cursor: grab; touch-action: none; }
+    #vxSyncPano canvas { width: 100% !important; height: 100% !important; display: block; }
+    .vx-sync-frame.pano #vxSyncPano { display: block; }
+    .vx-sync-frame.pano img { visibility: hidden; }
+    #vxSyncView { position: absolute; right: 6px; top: 6px; font-size: 12px; padding: 3px 8px; background: rgba(0,0,0,.6); color: #fff; border: 1px solid rgba(255,255,255,.35); }
+    #vxStepSync.tool-draw .vx-pin-only, #vxStepSync.tool-pin .vx-draw-only { display: none !important; }
+    #vxSyncSearch input { background: var(--bg); color: var(--text); border: 1px solid var(--border); border-radius: 6px; padding: 5px 8px; font-size: 13px; }
+    .vx-vertex { background: #fff; border: 2px solid #f97316; border-radius: 50%; box-sizing: border-box; cursor: move; }
+    .vx-vertex.sel { background: #f97316; border-color: #fff; }
+    .vx-vertex.pinned { border-color: #f59e0b; box-shadow: 0 0 0 2px #f59e0b; }
     .vx-sync-list { margin-top: 8px; font-size: 12.5px; display: flex; flex-wrap: wrap; gap: 6px; }
     .vx-sync-list span { border: 1px solid var(--border); border-radius: 14px; padding: 3px 4px 3px 10px; display: inline-flex; align-items: center; gap: 6px; }
     .vx-sync-list button { padding: 0 6px; font-size: 12px; line-height: 18px; }
     .vx-pin-icon { background: #f59e0b; color: #111; font: 700 11px/18px system-ui, sans-serif; text-align: center; border-radius: 50%; border: 2px solid #fff; }
     #vxTrackQuery { background: var(--bg); color: var(--text); border: 1px solid var(--border); border-radius: 6px; padding: 6px 8px; font-size: 13px; }
     #vxTrackMap.dragging-track { user-select: none; }
-    #vxTrackMap { height: 400px; border-radius: 8px; border: 1px solid var(--border); }
+    .mover-size { margin-top: 8px; flex-wrap: wrap; font-size: 13px; }
+    .mover-size input { width: 72px; background: var(--bg); color: var(--text); border: 1px solid var(--border); border-radius: 6px; padding: 4px 6px; }
+    .mover-size button[data-ds], .mover-size button[data-dr] { padding: 2px 9px; }
+    #vxTrackMap .leaflet-interactive.vx-track-end { cursor: nwse-resize; }
+    #vxTrackMap { height: 380px; border-radius: 8px; border: 1px solid var(--border); }
     #vxTrackMap.dragging-track, #vxTrackMap.dragging-track .leaflet-interactive { cursor: grabbing !important; }
     #vxTrackMap .leaflet-interactive.vx-track-line { cursor: grab; }
     .vx-track-results .msr-item { display: block; width: 100%; text-align: left; white-space: normal; margin: 0 0 4px; font-size: 12px; padding: 5px 7px; }
@@ -1003,7 +1056,7 @@
 
   <div class="toolbar-group" id="toolbar" role="toolbar" aria-label="Main tools">
     <label class="file-btn icon-btn ic-file with-label" title="Load 360° JPGs (one photo or a whole sequence)" aria-label="Load 360° JPGs"><svg class="ic" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 8.5V18a1.5 1.5 0 0 0 1.5 1.5h16a1.5 1.5 0 0 0 1.5-1.5V9.5A1.5 1.5 0 0 0 20 8h-8l-2-2.5H4A1.5 1.5 0 0 0 2.5 7z"/><rect x="6" y="3" width="7" height="6" rx="0.8" transform="rotate(-10 9.5 6)"/><rect x="11" y="2.6" width="7" height="6" rx="0.8" transform="rotate(8 14.5 5.6)"/><path d="M6.5 15.5l3-3 2.5 2.5 2-2 3.5 3.5" stroke-width="1.5"/></svg><span class="ib-label">Load</span><input type="file" id="fileInput" accept=".jpg,.jpeg,image/jpeg,.json,application/json" multiple /></label>
-    <button id="extractVideoBtn" class="icon-btn ic-file" title="360° video + GPX: extract JPGs, or prep a blue line for Street View Studio" aria-label="Video and GPX: extract JPGs or prep a blue line"><svg class="ic" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="4" width="13" height="16" rx="1.5"/><path d="M5.5 4v16M12.5 4v16"/><path d="M3.6 7h0.8M3.6 10.5h0.8M3.6 14h0.8M3.6 17.3h0.8M13.6 7h0.8M13.6 10.5h0.8M13.6 14h0.8M13.6 17.3h0.8" stroke-width="1.4"/><path d="M15.5 12h6M19 9.2l2.6 2.8-2.6 2.8"/></svg></button>
+    <button id="extractVideoBtn" class="icon-btn ic-file" title="360° video + GPX: extract JPGs, or prep a blue line for Street View" aria-label="Video and GPX: extract JPGs or prep a blue line"><svg class="ic" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="4" width="13" height="16" rx="1.5"/><path d="M5.5 4v16M12.5 4v16"/><path d="M3.6 7h0.8M3.6 10.5h0.8M3.6 14h0.8M3.6 17.3h0.8M13.6 7h0.8M13.6 10.5h0.8M13.6 14h0.8M13.6 17.3h0.8" stroke-width="1.4"/><path d="M15.5 12h6M19 9.2l2.6 2.8-2.6 2.8"/></svg></button>
     <span class="tb-sep" aria-hidden="true"></span>
     <button id="prevPhotoBtn" class="icon-btn ic-nav" disabled title="Previous photo (←)" aria-label="Previous photo"><svg class="ic" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
     <button id="nextPhotoBtn" class="icon-btn ic-nav" disabled title="Next photo (→)" aria-label="Next photo"><svg class="ic" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
@@ -1013,7 +1066,7 @@
     <button id="downloadAllBtn" class="icon-btn ic-save" disabled title="Download all modified photos (.zip)" aria-label="Download all modified photos as a zip"><svg class="ic" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2.5h8l4.5 4.5V20a1.5 1.5 0 0 1-1.5 1.5H6A1.5 1.5 0 0 1 4.5 20V4A1.5 1.5 0 0 1 6 2.5z"/><path d="M14 2.5V7h4.5"/><path d="M9.5 2.5v1.5M11 4v1.5M9.5 5.5V7M11 7v1.5M9.5 8.5V10" stroke-width="1.5"/><rect x="8.6" y="10.5" width="3.3" height="3.5" rx="0.6"/><path d="M15 13.5v5.5M12.8 17l2.2 2.2 2.2-2.2" stroke-width="1.6"/></svg></button>
     <span class="tb-sep" aria-hidden="true"></span>
     <button id="publishGsvBtn" class="icon-btn ic-gsv" title="Publish to Street View" aria-label="Publish to Street View"><svg class="ic" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21.5s-6.5-6.2-6.5-11a6.5 6.5 0 0 1 13 0c0 4.8-6.5 11-6.5 11z"/><path d="M12 14V7M9.3 9.6L12 6.9l2.7 2.7"/></svg></button>
-    <button id="myGsvBtn" class="icon-btn ic-gsv" title="My Street View photos (status, headings, links and delete)" aria-label="My Street View photos"><svg class="ic" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 21s-4.8-4.6-4.8-8.2a4.8 4.8 0 0 1 9.6 0C12.8 16.4 8 21 8 21z"/><circle cx="8" cy="12.7" r="1.6"/><path d="M15 6h6.5M15 11h6.5M16.5 16h5"/></svg></button>
+    <button id="myGsvBtn" class="icon-btn ic-gsv" title="My Street View photos (status, headings, links, and delete)" aria-label="My Street View photos"><svg class="ic" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 21s-4.8-4.6-4.8-8.2a4.8 4.8 0 0 1 9.6 0C12.8 16.4 8 21 8 21z"/><circle cx="8" cy="12.7" r="1.6"/><path d="M15 6h6.5M15 11h6.5M16.5 16h5"/></svg></button>
   </div>
   <div class="menu-wrap">
     <button id="menuBtn" aria-controls="appMenu" aria-expanded="false" title="Menu: all options" aria-label="Menu"><svg class="ic" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6.5h16M4 12h16M4 17.5h16"/></svg><span class="menu-label">Menu</span></button>
@@ -1030,6 +1083,7 @@
       <button data-proxy="aimAllBtn"><span class="am-ic" style="color:#cbd5e1">🎯</span>Aim all at next pin</button>
       <button data-proxy="levelBtn"><span class="am-ic">⊟</span>Level the horizon<kbd>L</kbd></button>
       <button data-proxy="smoothBtn"><span class="am-ic">〰</span>Smooth the route (GPS wobble)</button>
+      <button data-proxy="moveAllBtn"><span class="am-ic">🗺️</span>Move or resize all photos</button>
       <button data-proxy="setForwardBtn"><span class="am-ic" style="color:#cbd5e1"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3.2"/><path d="M12 1.5v4M12 18.5v4M1.5 12h4M18.5 12h4"/></svg></span>Set forward view (as image centre)</button>
       <button data-proxy="applyForwardAllBtn"><span class="am-ic">🔁</span>Replicate forward view on all photos</button>
       <button data-proxy="toggleArrowsBtn" data-live-label="1"><span class="am-ic">➤</span><span class="am-text">Street View arrows</span></button>
@@ -1075,7 +1129,7 @@
     </div>
     <div class="file-list" id="fileList"></div>
     <div class="project-bar">
-      <button id="saveProjectBtn" disabled title="Save the positions, forward views and tilts of these photos in a small project file, to carry on later or on another computer">💾 Save project</button>
+      <button id="saveProjectBtn" disabled title="Save the positions, forward views, and tilts of these photos in a small project file, to carry on later or on another computer">💾 Save project</button>
       <label class="file-btn" title="Open a project file saved by Forward360. Load the same photos before or after opening it.">
         📂 Open project
         <input type="file" id="projectInput" accept=".json,application/json" />
@@ -1094,11 +1148,12 @@
       <div id="alignToast"></div>
       <button id="skipBtn" hidden></button>
       <button id="smoothBtn" hidden></button>
+      <button id="moveAllBtn" hidden></button>
       <div id="blurBar" role="status"><span id="blurBarText"></span><span class="blur-shape" role="group" aria-label="Shape"><button data-shape="rect" title="Rectangle: number plates, signs, windows" aria-label="Rectangle"><svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="2.5" y="5" width="15" height="10" rx="1.5"/></svg></button><button data-shape="oval" title="Oval: faces" aria-label="Oval"><svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><ellipse cx="10" cy="10" rx="6.5" ry="7.5"/></svg></button></span><span class="blur-bar-btns"><button id="blurUndoBtn" title="Undo (Ctrl+Z)">↶</button><button id="blurClearBtn">Clear all</button><button id="blurDoneBtn" class="primary">Done</button></span></div>
       <div id="blurDraw"></div>
       <div id="levelGuide" aria-hidden="true"><div class="lg-h"></div><div class="lg-h lg-h2"></div><div class="lg-h lg-h3"></div><div class="lg-v"></div></div>
       <div class="empty-state" id="emptyState">
-        <p>Click <strong><span class="inl ic-file"><svg class="ic" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 8.5V18a1.5 1.5 0 0 0 1.5 1.5h16a1.5 1.5 0 0 0 1.5-1.5V9.5A1.5 1.5 0 0 0 20 8h-8l-2-2.5H4A1.5 1.5 0 0 0 2.5 7z"/><rect x="6" y="3" width="7" height="6" rx="0.8" transform="rotate(-10 9.5 6)"/><rect x="11" y="2.6" width="7" height="6" rx="0.8" transform="rotate(8 14.5 5.6)"/><path d="M6.5 15.5l3-3 2.5 2.5 2-2 3.5 3.5" stroke-width="1.5"/></svg></span> Load</strong> at the top to open a sequence of 360° JPGs or a single 360° photo, or <strong><span class="inl ic-file"><svg class="ic" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="4" width="13" height="16" rx="1.5"/><path d="M5.5 4v16M12.5 4v16"/><path d="M3.6 7h0.8M3.6 10.5h0.8M3.6 14h0.8M3.6 17.3h0.8M13.6 7h0.8M13.6 10.5h0.8M13.6 14h0.8M13.6 17.3h0.8" stroke-width="1.4"/><path d="M15.5 12h6M19 9.2l2.6 2.8-2.6 2.8"/></svg></span> Video + GPX</strong> to make a sequence of JPGs from a 360° video and its GPX track, or to prepare the video and track for a blue line in Street View Studio. Your photos stay on your device until you choose to publish them.</p>
+        <p>Click <strong><span class="inl ic-file"><svg class="ic" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 8.5V18a1.5 1.5 0 0 0 1.5 1.5h16a1.5 1.5 0 0 0 1.5-1.5V9.5A1.5 1.5 0 0 0 20 8h-8l-2-2.5H4A1.5 1.5 0 0 0 2.5 7z"/><rect x="6" y="3" width="7" height="6" rx="0.8" transform="rotate(-10 9.5 6)"/><rect x="11" y="2.6" width="7" height="6" rx="0.8" transform="rotate(8 14.5 5.6)"/><path d="M6.5 15.5l3-3 2.5 2.5 2-2 3.5 3.5" stroke-width="1.5"/></svg></span> Load</strong> at the top to open a sequence of 360° JPGs or a single 360° photo, or <strong><span class="inl ic-file"><svg class="ic" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="4" width="13" height="16" rx="1.5"/><path d="M5.5 4v16M12.5 4v16"/><path d="M3.6 7h0.8M3.6 10.5h0.8M3.6 14h0.8M3.6 17.3h0.8M13.6 7h0.8M13.6 10.5h0.8M13.6 14h0.8M13.6 17.3h0.8" stroke-width="1.4"/><path d="M15.5 12h6M19 9.2l2.6 2.8-2.6 2.8"/></svg></span> Video + GPX</strong> to make a sequence of JPGs from a 360° video and its GPX track, or to prepare the video and track for publishing as a blue line on Street View. Your photos stay on your device until you choose to publish them.</p>
       </div>
 
 
@@ -1119,8 +1174,8 @@
         <button id="toggleArrowsBtn" class="tgl on" role="switch" aria-checked="true" disabled title="Street View arrows: show or hide the simulated forward/back arrows in the 360° view, like the ones Google shows between connected photos (on)">Arrows <span class="sw" aria-hidden="true"></span></button>
         <button id="blurBtn" class="tgl" role="switch" aria-checked="false" disabled title="Blur faces and number plates: turn on, then drag a box over each one in the photo. Click a box to remove it. The blur is added when you save or publish. Shortcut: B">Blur <span class="sw" aria-hidden="true"></span></button>
         <button id="levelBtn" disabled title="Level the horizon: straighten a photo that leans, with Lean and Tilt sliders and guide lines. Shortcut: L">⊟ Level</button>
-        <button id="toggleInspectorBtn" disabled title="Metadata inspector: show this photo's location, direction and other data saved in the file">🔍 Metadata</button>
-        <span class="tgl-group"><button id="nadirBtn" class="tgl" role="switch" aria-checked="false" disabled title="Nadir patch: turn on or off adding your logo or a plain disc at the bottom of photos, covering the tripod or pole (off)">Nadir <span class="sw" aria-hidden="true"></span></button><button id="nadirSettingsBtn" class="tgl-gear" disabled title="Nadir patch settings: logo, colour, size, direction and which photos" aria-label="Nadir patch settings">⚙</button></span>
+        <button id="toggleInspectorBtn" disabled title="Metadata inspector: show this photo's location, direction, and other data saved in the file">🔍 Metadata</button>
+        <span class="tgl-group"><button id="nadirBtn" class="tgl" role="switch" aria-checked="false" disabled title="Nadir patch: turn on or off adding your logo or a plain disc at the bottom of photos, covering the tripod or pole (off)">Nadir <span class="sw" aria-hidden="true"></span></button><button id="nadirSettingsBtn" class="tgl-gear" disabled title="Nadir patch settings: logo, colour, size, direction, and which photos" aria-label="Nadir patch settings">⚙</button></span>
       </div>
     </div>
     <div id="levelPanel" role="dialog" aria-labelledby="levelTitle">
@@ -1221,6 +1276,7 @@
       <div class="splash-step"><div class="icon ic-file"><svg class="ic" viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 8.5V18a1.5 1.5 0 0 0 1.5 1.5h16a1.5 1.5 0 0 0 1.5-1.5V9.5A1.5 1.5 0 0 0 20 8h-8l-2-2.5H4A1.5 1.5 0 0 0 2.5 7z"/><rect x="6" y="3" width="7" height="6" rx="0.8" transform="rotate(-10 9.5 6)"/><rect x="11" y="2.6" width="7" height="6" rx="0.8" transform="rotate(8 14.5 5.6)"/><path d="M6.5 15.5l3-3 2.5 2.5 2-2 3.5 3.5" stroke-width="1.5"/></svg></div><div><strong>Upload or extract</strong><span>Upload a single 360° photo or a whole sequence of 360° JPGs, or extract geotagged 360° JPGs from a 360° video and its GPX track at the spacing you choose<span class="hosted-only"> (with the free <a class="gsv-link" href="https://github.com/views360/forward360/releases/latest" target="_blank" rel="noopener">desktop version</a>)</span>.</span></div></div>
       <div class="splash-step"><div class="icon" style="color:#f87171"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3.2"/><path d="M12 1.5v4M12 18.5v4M1.5 12h4M18.5 12h4"/></svg></div><div><strong>Position and orient</strong><span>Check each photo's place on the map and set its forward view, for a whole sequence or a single 360° photo.</span></div></div>
       <div class="splash-step"><div class="icon ic-gsv"><svg class="ic" viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21.5s-6.5-6.2-6.5-11a6.5 6.5 0 0 1 13 0c0 4.8-6.5 11-6.5 11z"/><path d="M12 14V7M9.3 9.6L12 6.9l2.7 2.7"/></svg></div><div><strong>Publish</strong><span>Upload to Google Street View, link the photos into a connected path, and manage what you've published.</span></div></div>
+      <div class="splash-step"><div class="icon ic-file"><svg class="ic" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="4" width="13" height="16" rx="1.5"/><path d="M5.5 4v16M12.5 4v16"/><path d="M3.6 7h0.8M3.6 10.5h0.8M3.6 14h0.8M3.6 17.3h0.8M13.6 7h0.8M13.6 10.5h0.8M13.6 14h0.8M13.6 17.3h0.8" stroke-width="1.4"/><path d="M15.5 12h6M19 9.2l2.6 2.8-2.6 2.8"/></svg></div><div><strong>Or prepare a blue line</strong><span>Desktop version: turn a 360° video and its GPX into an optimised MP4 and GPX pair, with the GPS cleaned up, or trace the route if you have no GPX.</span></div></div>
     </div>
     <div class="modal-footer">
       <label><input type="checkbox" id="splashDontShow" /> Don't show this again</label>
@@ -1261,6 +1317,7 @@
       <ul class="help-toc-grid">
         <li><a href="#help-start" data-help-jump="help-start">Getting started</a></li>
         <li><a href="#help-toolbar" data-help-jump="help-toolbar">Top bar</a></li>
+        <li><a href="#help-video" data-help-jump="help-video">Video + GPX</a></li>
         <li><a href="#help-list" data-help-jump="help-list">Photo list</a></li>
         <li><a href="#help-viewer" data-help-jump="help-viewer">Photo viewer</a></li>
         <li><a href="#help-map" data-help-jump="help-map">Map</a></li>
@@ -1273,13 +1330,13 @@
     <div id="helpBody">
     <section class="hsec" id="help-start">
       <h3 class="help-h">Getting started</h3>
-      <div class="hitem" data-k="about intro overview"><h4>What Forward360 does</h4><p>It positions and points 360° photos (2:1 equirectangular JPGs) so they line up on the map and from one photo to the next, then publishes them to Google Street View. It works with a <strong>sequence</strong> (for example, frames from a 360° video walk) or a <strong>single</strong> photo.</p></div>
+      <div class="hitem" data-k="about intro overview"><h4>What Forward360 does</h4><p>It positions and points 360° photos (2:1 equirectangular JPGs) so they line up on the map and from one photo to the next, then publishes them to Google Street View. It works with a <strong>sequence</strong> (for example, frames from a 360° video walk) or a <strong>single</strong> photo. The desktop version also prepares a 360° video and GPX track as a <strong>blue line</strong>, cleaning up the GPS, or tracing the route if you have no GPX.</p></div>
       <div class="hitem" data-k="workflow steps quick start sequence"><h4>The usual steps</h4><ol>
         <li><strong><span class="inl ic-file"><svg class="ic" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 8.5V18a1.5 1.5 0 0 0 1.5 1.5h16a1.5 1.5 0 0 0 1.5-1.5V9.5A1.5 1.5 0 0 0 20 8h-8l-2-2.5H4A1.5 1.5 0 0 0 2.5 7z"/><rect x="6" y="3" width="7" height="6" rx="0.8" transform="rotate(-10 9.5 6)"/><rect x="11" y="2.6" width="7" height="6" rx="0.8" transform="rotate(8 14.5 5.6)"/><path d="M6.5 15.5l3-3 2.5 2.5 2-2 3.5 3.5" stroke-width="1.5"/></svg></span> Load</strong> your 360° JPGs, or <strong><span class="inl ic-file"><svg class="ic" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="4" width="13" height="16" rx="1.5"/><path d="M5.5 4v16M12.5 4v16"/><path d="M3.6 7h0.8M3.6 10.5h0.8M3.6 14h0.8M3.6 17.3h0.8M13.6 7h0.8M13.6 10.5h0.8M13.6 14h0.8M13.6 17.3h0.8" stroke-width="1.4"/><path d="M15.5 12h6M19 9.2l2.6 2.8-2.6 2.8"/></svg></span> extract</strong> them from a video.</li>
         <li>Check the <strong>order</strong> of the photos (top of the photo list).</li>
         <li>Click <strong>🎯 Aim all</strong> on the map, then check each photo's <strong>forward view</strong> in the viewer.</li>
-        <li>Optionally blur faces, level leaning photos and add a nadir patch.</li>
-        <li><strong><span class="inl ic-gsv"><svg class="ic" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21.5s-6.5-6.2-6.5-11a6.5 6.5 0 0 1 13 0c0 4.8-6.5 11-6.5 11z"/><path d="M12 14V7M9.3 9.6L12 6.9l2.7 2.7"/></svg></span> Publish to Street View</strong>.</li></ol></div>
+        <li>Optionally blur faces, level leaning photos, and add a nadir patch.</li>
+        <li><strong><span class="inl ic-gsv"><svg class="ic" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21.5s-6.5-6.2-6.5-11a6.5 6.5 0 0 1 13 0c0 4.8-6.5 11-6.5 11z"/><path d="M12 14V7M9.3 9.6L12 6.9l2.7 2.7"/></svg></span> Publish to Street View</strong>.</li></ol><p>For a blue line, see <a href="#help-video" data-help-jump="help-video">Video + GPX</a>.</p></div>
       <div class="hitem" data-k="menu icons resize panels search"><h4>Finding your way</h4><p>Tools are the coloured icons along the top: point at one to see its name. <strong>☰ Menu</strong> lists every option by name. Type in the search box above to find anything in this guide. Drag the line between two panels to make one wider; double-click it to reset.</p></div>
       <div class="hitem" data-k="autosave project restore backup"><h4>Saving your work</h4><p>Changes are kept in this browser as you go: load the same photos again and Forward360 offers to restore them. To keep a copy or carry on elsewhere, use <strong>💾 Save project</strong> under the photo list, then later load the photos and <strong>📂 Open project</strong>. Your original files are never changed.</p></div>
       <a class="help-top" href="#helpToc" data-help-jump="helpTitle">↑ Contents</a>
@@ -1289,43 +1346,61 @@
       <p class="hsec-intro">The icons along the top of the window, from left to right.</p>
       <div class="hitem" data-k="help juice coffee donate"><h4><span class="inl ic-help"><svg class="ic" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.6 8.6a3.5 3.5 0 1 1 5.1 3.1c-1 .5-1.7 1.2-1.7 2.4v.6"/><circle cx="12" cy="18.6" r="0.9" fill="currentColor" stroke="none"/></svg></span> How to use, and 🧃 juice</h4><p><strong>?</strong> opens this guide. The juice glass is a link to support the author.</p></div>
       <div class="hitem" data-k="open import jpg files add"><h4><span class="inl ic-file"><svg class="ic" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 8.5V18a1.5 1.5 0 0 0 1.5 1.5h16a1.5 1.5 0 0 0 1.5-1.5V9.5A1.5 1.5 0 0 0 20 8h-8l-2-2.5H4A1.5 1.5 0 0 0 2.5 7z"/><rect x="6" y="3" width="7" height="6" rx="0.8" transform="rotate(-10 9.5 6)"/><rect x="11" y="2.6" width="7" height="6" rx="0.8" transform="rotate(8 14.5 5.6)"/><path d="M6.5 15.5l3-3 2.5 2.5 2-2 3.5 3.5" stroke-width="1.5"/></svg></span> Load</h4><p>Opens 360° JPGs: a whole sequence at once, or a single photo. Photos must be 2:1 equirectangular. You can also open a saved project (.json) here. To add more photos to what's loaded, use <strong>➕ Add</strong> at the top of the photo list.</p></div>
-      <div class="hitem" data-k="video mp4 gpx ffmpeg frames desktop sharpen sharpest"><h4><span class="inl ic-file"><svg class="ic" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="4" width="13" height="16" rx="1.5"/><path d="M5.5 4v16M12.5 4v16"/><path d="M3.6 7h0.8M3.6 10.5h0.8M3.6 14h0.8M3.6 17.3h0.8M13.6 7h0.8M13.6 10.5h0.8M13.6 14h0.8M13.6 17.3h0.8" stroke-width="1.4"/><path d="M15.5 12h6M19 9.2l2.6 2.8-2.6 2.8"/></svg></span> Video + GPX: extract JPGs</h4><p>Turns a 360° video and the GPX track recorded with it into geotagged JPGs. This needs the free desktop version, which includes FFmpeg<span class="hosted-only"> (<a class="gsv-link" href="https://github.com/views360/forward360/releases/latest/download/Forward360-Windows.zip">Windows</a> or <a class="gsv-link" href="https://github.com/views360/forward360/releases/latest/download/Forward360-Mac.zip">Mac</a>: unzip it and double-click Start Forward360)</span>.</p>
-        <ol><li>Choose the GPX and the video, and check the summary. Leave <strong>📷 360° photos for Forward360</strong> selected.</li>
-        <li>If the GPS put the track in the wrong place, click <strong>🗺️ Check or move the track</strong> (see below). Leave <strong>Remove GPS spikes and smooth the track</strong> on unless your GPS is very accurate.</li>
-        <li>Choose the spacing (1–10 metres) and one folder or batches of 25. Leave <strong>Pick the sharpest frame near each spot</strong> on: it swaps blurry frames for sharper neighbours and leaves out near-black ones.</li>
-        <li>Compare the sharpening previews. <strong>Start extraction</strong> is ready as soon as the first preview appears.</li></ol>
-        <p>The JPGs are saved in a "&lt;video name&gt;_GSV_360" folder next to the app and open automatically. The desktop version needs <a class="gsv-link" href="https://www.python.org/downloads/" target="_blank" rel="noopener">Python</a> or <a class="gsv-link" href="https://nodejs.org/" target="_blank" rel="noopener">Node.js</a>; its launcher explains if neither is installed.</p></div>
-      <div class="hitem" data-k="move track wrong place offset shift gps faulty misplaced drag gpx map relocate spikes jumpy smooth"><h4>🗺️ Video + GPX: move a misplaced track, and remove spikes</h4><p>Some GPS receivers record the right shape in the wrong place, sometimes tens of kilometres away. In either video option, click <strong>🗺️ Check or move the track</strong>: search for where you really were, click <strong>Move the track here</strong>, then drag the orange line until it sits on the path in the satellite view, zooming in to fine-tune. Every point moves by the same amount, so the shape and times don't change. <strong>Undo the move</strong> puts it back; the report records how far it was moved.</p>
-        <p>Jumpy GPS is cleaned up automatically: points that would need an impossible speed are removed, and the track is resampled to one point a second and smoothed. For JPGs, this is the <strong>Remove GPS spikes and smooth the track</strong> option; for a blue line it always happens, with a <strong>Smoothing</strong> strength to choose. A spike shows on the map as a sharp spur off the line.</p></div>
-      <div class="hitem" data-k="hand drawn handdrawn gpx.studio gpsbabel no gps lost signal draw route sync points pin stops speed match video timing artificial"><h4>✍️ Video + GPX: a track you drew by hand</h4><p>If the GPS failed and you drew the route afterwards (for example in gpx.studio), tick <strong>Track drawn by hand</strong> in either video option. Only the route's shape is used; its times are ignored, and the track is timed from the video instead:</p>
-        <ol><li><strong>Walk started</strong> comes from the camera's clock. Change it if the camera's clock was wrong.</li>
-        <li>The walk lasts exactly as long as the video, or the real time it covers for a time-lapse (set <strong>Recorded as</strong> first).</li>
-        <li><strong>🎞️ Match the speed to the video</strong> measures how much the picture changes each second. Where it stays still, you stopped; the track stops there too. Without it, the track moves at a steady speed.</li>
-        <li><strong>📌 Sync points</strong>: step through the video to a moment you can place, such as reaching a gate or a bridge, click that spot on the orange line, and click <strong>Pin</strong>. The track passes through every pinned spot at exactly that moment. The blue dot shows where the track puts you at the moment on screen, so you can see where it's out.</li></ol>
-        <p>Sharp corners in the drawing are rounded automatically. A drawn track is always an estimate, so Street View may still reject it; sync points make the biggest difference.</p></div>
-      <div class="hitem" data-k="blue line street view studio video gpx prep prepper frame rate fps timelapse time-lapse inaccurate jumpy gps smooth align encode"><h4><span class="inl ic-file"><svg class="ic" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="4" width="13" height="16" rx="1.5"/><path d="M5.5 4v16M12.5 4v16"/><path d="M3.6 7h0.8M3.6 10.5h0.8M3.6 14h0.8M3.6 17.3h0.8M13.6 7h0.8M13.6 10.5h0.8M13.6 14h0.8M13.6 17.3h0.8" stroke-width="1.4"/><path d="M15.5 12h6M19 9.2l2.6 2.8-2.6 2.8"/></svg></span> Video + GPX: blue line for Street View Studio</h4><p>Prepares a 360° video and its GPX track for upload to <a class="gsv-link" href="https://streetviewstudio.maps.google.com/" target="_blank" rel="noopener">Street View Studio</a>, where Google turns them into a blue line. Desktop version only.</p>
-        <ol><li>Choose the GPX and the video, then pick <strong>🎞️ Blue line: video + GPX for Street View Studio</strong>.</li>
-        <li><strong>Recorded as</strong>: <em>Normal video</em>, or <em>Time-lapse</em> with the camera's interval (for example one frame every 2 s). It's suggested for you when the GPX lasts much longer than the video.</li>
-        <li><strong>Frame rate</strong>: 0.5 or 1 fps for walking, 3 for slow cycling or a boat, 5 for cycling or a faster boat, 7 for driving. Fewer frames mean a smaller file and quicker processing at Google.</li>
-        <li>Set <strong>Video starts</strong> if the video and the GPX didn't start together, and move the track if it's in the wrong place, then <strong>Next: check the GPS</strong>.</li>
-        <li>Check the report and the speed chart (grey: as recorded; green: cleaned). Change <strong>Smoothing</strong> if the green line still wobbles (stronger) or cuts corners (lighter), then <strong>Make the video and GPX</strong>.</li></ol>
-        <p>The new video plays in real time, so the GPX lines up second for second without being stretched. The track is cleaned up: repeated times and impossible spikes are removed, it's resampled to one point a second on whole seconds, smoothed, and trimmed to the part both files cover. The video's recording time is set to the track's first point and it's tagged as 360°. These are the usual causes of “Inaccurate GPS” and “Jumpy GPS”. Everything is saved in a "&lt;video name&gt;_StreetView" folder with a report of what changed.</p>
-        <p>Large videos keep their full size, including 8K and 11K. Above 8K the app uses a software HEVC (H.265) encoder, which is slower, so allow extra time for long videos.</p></div>
+      <div class="hitem" data-k="video mp4 gpx desktop"><h4><span class="inl ic-file"><svg class="ic" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="4" width="13" height="16" rx="1.5"/><path d="M5.5 4v16M12.5 4v16"/><path d="M3.6 7h0.8M3.6 10.5h0.8M3.6 14h0.8M3.6 17.3h0.8M13.6 7h0.8M13.6 10.5h0.8M13.6 14h0.8M13.6 17.3h0.8" stroke-width="1.4"/><path d="M15.5 12h6M19 9.2l2.6 2.8-2.6 2.8"/></svg></span> Video + GPX</h4><p>Works with a 360° video and its GPX track (desktop version): extract geotagged JPGs, or prepare a blue line. See <a href="#help-video" data-help-jump="help-video">Video + GPX</a>.</p></div>
       <div class="hitem" data-k="navigate arrows"><h4><span class="inl ic-nav"><svg class="ic" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></span><span class="inl ic-nav"><svg class="ic" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></span> Previous and Next</h4><p>Step through the photos in list order. Keys: <kbd>←</kbd> <kbd>→</kbd>.</p></div>
-      <div class="hitem" data-k="undo mistake revert"><h4><span class="inl ic-edit"><svg class="ic" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 14L4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg></span> Undo</h4><p>Undoes moves, forward-view changes, blurs, levelling, leaving out and more, one step at a time. Keys: <kbd>Ctrl</kbd>+<kbd>Z</kbd> (<kbd>⌘</kbd>+<kbd>Z</kbd> on a Mac).</p></div>
-      <div class="hitem" data-k="download single jpg save"><h4><span class="inl ic-save"><svg class="ic" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="3.5" width="14" height="11" rx="1.5"/><circle cx="7" cy="7.5" r="1.3"/><path d="M3 13l4-4 3 3 2-2 4 4"/><path d="M19 10.5v9M15.8 16.5l3.2 3.2 3.2-3.2"/></svg></span> Save current JPG</h4><p>Downloads the photo on screen with its new position, direction and any blur, levelling or nadir patch.</p></div>
+      <div class="hitem" data-k="undo mistake revert"><h4><span class="inl ic-edit"><svg class="ic" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 14L4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg></span> Undo</h4><p>Undoes moves, forward-view changes, blurs, levelling, leaving out, and more, one step at a time. Keys: <kbd>Ctrl</kbd>+<kbd>Z</kbd> (<kbd>⌘</kbd>+<kbd>Z</kbd> on a Mac).</p></div>
+      <div class="hitem" data-k="download single jpg save"><h4><span class="inl ic-save"><svg class="ic" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="3.5" width="14" height="11" rx="1.5"/><circle cx="7" cy="7.5" r="1.3"/><path d="M3 13l4-4 3 3 2-2 4 4"/><path d="M19 10.5v9M15.8 16.5l3.2 3.2 3.2-3.2"/></svg></span> Save current JPG</h4><p>Downloads the photo on screen with its new position, direction, and any blur, levelling, or nadir patch.</p></div>
       <div class="hitem" data-k="zip download all"><h4><span class="inl ic-save"><svg class="ic" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2.5h8l4.5 4.5V20a1.5 1.5 0 0 1-1.5 1.5H6A1.5 1.5 0 0 1 4.5 20V4A1.5 1.5 0 0 1 6 2.5z"/><path d="M14 2.5V7h4.5"/><path d="M9.5 2.5v1.5M11 4v1.5M9.5 5.5V7M11 7v1.5M9.5 8.5V10" stroke-width="1.5"/><rect x="8.6" y="10.5" width="3.3" height="3.5" rx="0.6"/><path d="M15 13.5v5.5M12.8 17l2.2 2.2 2.2-2.2" stroke-width="1.6"/></svg></span> Download all modified (.zip)</h4><p>Downloads every changed photo in one zip file. Photos you've left out aren't included.</p></div>
       <div class="hitem" data-k="publish upload google"><h4><span class="inl ic-gsv"><svg class="ic" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21.5s-6.5-6.2-6.5-11a6.5 6.5 0 0 1 13 0c0 4.8-6.5 11-6.5 11z"/><path d="M12 14V7M9.3 9.6L12 6.9l2.7 2.7"/></svg></span> Publish to Street View</h4><p>Opens the publishing window: see <a href="#help-publish" data-help-jump="help-publish">Publishing to Street View</a>.</p></div>
       <div class="hitem" data-k="published list manage"><h4><span class="inl ic-gsv"><svg class="ic" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 21s-4.8-4.6-4.8-8.2a4.8 4.8 0 0 1 9.6 0C12.8 16.4 8 21 8 21z"/><circle cx="8" cy="12.7" r="1.6"/><path d="M15 6h6.5M15 11h6.5M16.5 16h5"/></svg></span> My Street View photos</h4><p>Lists what you've published, and lets you fix or delete it: see <a href="#help-mysv" data-help-jump="help-mysv">My Street View photos</a>.</p></div>
       <div class="hitem" data-k="menu options phone"><h4>☰ Menu</h4><p>Every option by name, including <strong>〰 Smooth the route</strong>, which only lives here. On a phone, the menu replaces the icons.</p></div>
       <a class="help-top" href="#helpToc" data-help-jump="helpTitle">↑ Contents</a>
     </section>
+    <section class="hsec" id="help-video">
+      <h3 class="help-h">Video + GPX (desktop version)</h3>
+      <p class="hsec-intro">Click <span class="inl ic-file"><svg class="ic" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="4" width="13" height="16" rx="1.5"/><path d="M5.5 4v16M12.5 4v16"/><path d="M3.6 7h0.8M3.6 10.5h0.8M3.6 14h0.8M3.6 17.3h0.8M13.6 7h0.8M13.6 10.5h0.8M13.6 14h0.8M13.6 17.3h0.8" stroke-width="1.4"/><path d="M15.5 12h6M19 9.2l2.6 2.8-2.6 2.8"/></svg></span> <strong>Video + GPX</strong> in the top bar, choose the GPX track and the 360° video (or only the video, to trace the route), then choose what to make.</p>
+      <div class="hitem" data-k="choose photos blue line which option what to make"><h4>360° photos or a blue line?</h4><p><strong>📷 360° photos</strong> extracts geotagged JPGs from the video to check, position, orient, and publish in Forward360. <strong>🎞️ Blue line</strong> makes an optimised MP4 and GPX pair to publish as a blue line with your preferred Street View publishing tool. Both share the GPS tools below, and the window can be enlarged with <strong>⤢</strong>.</p></div>
+      <div class="hitem" data-k="video mp4 gpx ffmpeg frames desktop sharpen sharpest"><h4><span class="inl ic-file"><svg class="ic" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="4" width="13" height="16" rx="1.5"/><path d="M5.5 4v16M12.5 4v16"/><path d="M3.6 7h0.8M3.6 10.5h0.8M3.6 14h0.8M3.6 17.3h0.8M13.6 7h0.8M13.6 10.5h0.8M13.6 14h0.8M13.6 17.3h0.8" stroke-width="1.4"/><path d="M15.5 12h6M19 9.2l2.6 2.8-2.6 2.8"/></svg></span> Extract JPGs</h4><p>Turns a 360° video and the GPX track recorded with it into geotagged JPGs. This needs the free desktop version, which includes FFmpeg<span class="hosted-only"> (<a class="gsv-link" href="https://github.com/views360/forward360/releases/latest/download/Forward360-Windows.zip">Windows</a> or <a class="gsv-link" href="https://github.com/views360/forward360/releases/latest/download/Forward360-Mac.zip">Mac</a>: unzip it and double-click Start Forward360)</span>.</p>
+        <ol><li>Choose the GPX and the video, and check the summary. Under “What would you like to make?”, choose <strong>📷 360° photos</strong> (there’s no default, so you always choose).</li>
+        <li>If the GPS put the track in the wrong place, click <strong>🗺️ Check or move the track</strong> (see below). Leave <strong>Remove GPS spikes and smooth the track</strong> on unless your GPS is very accurate.</li>
+        <li>Choose the spacing (1–10 metres) and one folder or batches of 25. Leave <strong>Pick the sharpest frame near each spot</strong> on: it swaps blurry frames for sharper neighbours and leaves out near-black ones.</li>
+        <li>Compare the sharpening previews. <strong>Start extraction</strong> is ready as soon as the first preview appears.</li></ol>
+        <p>The JPGs are saved in a "&lt;video name&gt;_GSV_360" folder next to the app and open automatically. The desktop version needs <a class="gsv-link" href="https://www.python.org/downloads/" target="_blank" rel="noopener">Python</a> or <a class="gsv-link" href="https://nodejs.org/" target="_blank" rel="noopener">Node.js</a>; its launcher explains if neither is installed.</p></div>
+      <div class="hitem" data-k="blue line street view studio video gpx prep prepper frame rate fps timelapse time-lapse inaccurate jumpy gps smooth align encode"><h4><span class="inl ic-file"><svg class="ic" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="4" width="13" height="16" rx="1.5"/><path d="M5.5 4v16M12.5 4v16"/><path d="M3.6 7h0.8M3.6 10.5h0.8M3.6 14h0.8M3.6 17.3h0.8M13.6 7h0.8M13.6 10.5h0.8M13.6 14h0.8M13.6 17.3h0.8" stroke-width="1.4"/><path d="M15.5 12h6M19 9.2l2.6 2.8-2.6 2.8"/></svg></span> Blue line</h4><p>Prepares a 360° video and its GPX track as an optimised pair for publishing to Street View as a blue line. Publish the pair with your preferred Street View publishing tool; Google's own <a class="gsv-link" href="https://streetviewstudio.maps.google.com/" target="_blank" rel="noopener">Street View Studio</a> also accepts it, as a fallback. Desktop version only.</p>
+        <ol><li>Choose the GPX and the video, then under “What would you like to make?” pick <strong>🎞️ Blue line</strong>. (After extracting JPGs, the finished screen also offers it.)</li>
+        <li><strong>Recorded as</strong>: <em>Normal video</em>, or <em>Time-lapse</em> with the camera's interval (for example one frame every 2 s). It's suggested for you when the GPX lasts much longer than the video.</li>
+        <li><strong>Frame rate</strong>: 0.5 or 1 fps for walking, 3 for slow cycling or a boat, 5 for cycling or a faster boat, and 7 for driving. Fewer frames mean a smaller file and quicker processing at Google.</li>
+        <li>Set <strong>Video starts</strong> if the video and the GPX didn't start together, and move the track if it's in the wrong place, then <strong>Next: check the GPS</strong>.</li>
+        <li>Check the report and the speed chart (grey: as recorded; green: cleaned). Change <strong>Smoothing</strong> if the green line still wobbles (stronger) or cuts corners (lighter), then <strong>Make the video and GPX</strong>.</li></ol>
+        <p>The new video plays in real time, so the GPX lines up second for second without being stretched. The track is cleaned up: repeated times and impossible spikes are removed, it's resampled to one point a second on whole seconds, smoothed, and trimmed to the part both files cover. The video's recording time is set to the track's first point and it's tagged as 360°. These are the usual causes of “Inaccurate GPS” and “Jumpy GPS”. Everything is saved on your computer in a "&lt;video name&gt;_StreetView" folder inside the Forward360 folder, with a report of what changed. When it finishes, <strong>📂 Show the files in their folder</strong> opens that folder with the video selected, ready to add to your publishing tool; each file also has a <strong>⬇ Download</strong> link if you want a copy in your Downloads folder.</p>
+        <p>Large videos keep their full size, including 8K and 11K. Above 8K the app uses a software HEVC (H.265) encoder, which is slower, so allow extra time for long videos.</p></div>
+      <div class="hitem" data-k="move track wrong place offset shift gps faulty misplaced drag gpx map relocate spikes jumpy smooth resize scale size too big overshoot degrees minutes rotate turn angle"><h4>🗺️ Move, resize, or turn a misplaced track, and remove spikes</h4><p>Some GPS receivers record a track in the wrong place, and sometimes the wrong size too. Click <strong>🗺️ Check or move the track</strong>: search for where you really were, click <strong>Move the start here</strong>, then drag the orange line until it sits on the path in the satellite view. If the track overshoots, falls short, or points slightly the wrong way, drag the <strong>red end dot</strong> to where you finished: the track resizes and turns around the green start so both ends land where you put them. <strong>Size</strong> and <strong>Turn</strong> fine-tune it (positive turns are clockwise). The times don't change, and the report records what was done.</p>
+        <p><strong>🧮 Fix a GPS that got degrees and minutes mixed up</strong> undoes a common GPS fault exactly: the track comes out about 1⅔ times too big (so 60% is the right size) and tens of kilometres away. Search for the real area first, then click it.</p>
+        <p>Do this before extracting or making the video and GPX. For JPGs you can also do it afterwards: <strong>☰ Menu › Move or resize all photos</strong> does the same for every photo in the app (Ctrl+Z undoes it).</p>
+        <p>Jumpy GPS is cleaned up automatically: points that would need an impossible speed are removed, and the track is resampled to one point a second and smoothed. For JPGs, this is the <strong>Remove GPS spikes and smooth the track</strong> option; for a blue line it always happens, with a <strong>Smoothing</strong> strength to choose.</p></div>
+      <div class="hitem" data-k="check points edit gpx remove point drag drift wander spike red recorded track fix"><h4>🔍 Check the points</h4><p>For a recorded GPX, <strong>🔍 Check the points</strong> (next to Check or move the track) shows every point on the satellite view. Points in red need an impossible speed to reach, so they're removed automatically anyway. For mistakes the clean-up can't spot, such as GPS drifting off the path at walking pace, click a point to select it, or shift-click another to select a whole stretch. Then click <strong>Remove</strong> (or press Delete), or drag the selected point's yellow handle onto the path. Removed points are shown hollow and can be put back with <strong>Put back</strong>.</p>
+        <p>Every point keeps its recorded time: a removed point is filled in from its neighbours, and a moved one just changes place. <strong>Undo</strong> (Ctrl+Z) steps back, <strong>Start again</strong> restores the file as recorded, and the report lists what you changed. Your changes stay in place if you then move, resize, or turn the whole track.</p></div>
+      <div class="hitem" data-k="hand drawn handdrawn gpx.studio gpsbabel no gps lost signal draw route sync points pin stops speed match video timing artificial"><h4>✍️ A track you drew by hand</h4><p>If the GPS failed and you drew the route afterwards (for example in gpx.studio), tick <strong>Track drawn by hand</strong> in either video option. Only the route's shape is used; its times are ignored, and the track is timed from the video instead:</p>
+        <ol><li><strong>Walk started</strong> comes from the camera's clock. Change it if the camera's clock was wrong.</li>
+        <li>The walk lasts exactly as long as the video, or the real time it covers for a time-lapse (set <strong>Recorded as</strong> first).</li>
+        <li><strong>🎞️ Match the speed to the video</strong> (available once there's a route) measures how much the picture changes each second. Where it stays still, you stopped; the track stops there too. Without it, the track moves at a steady speed.</li>
+        <li><strong>📌 Sync points</strong>: step through the video to a moment you can place, such as reaching a gate or a bridge, click that spot on the orange line, and click <strong>Pin</strong>. The track passes through every pinned spot at exactly that moment. The blue dot shows where the track puts you at the moment on screen, so you can see where it's out.</li></ol>
+        <p>Sharp corners in the drawing are rounded automatically. A drawn track is always an estimate, so Street View may still reject it; sync points make the biggest difference.</p></div>
+      <div class="hitem" data-k="trace draw route no gpx without gpx shape points bend curve pin moments editor save route gpx"><h4>✏️ No GPX? Trace the route</h4><p>No GPX at all? On the first screen, tick <strong>No GPX? I'll trace the route on a map instead</strong> and choose only the video. Then, in the settings, click <strong>✏️ Trace the route and pin moments</strong>. The same editor also adjusts a GPX you loaded or drew elsewhere.</p>
+        <p>The video frame shows in 360°: drag it to look around and scroll to zoom, which makes it easier to tell where you were. <strong>▭ Flat</strong> switches to the whole panorama. For a bigger video and map, click <strong>⤢</strong> at the top right of the window to fill the screen, or drag the window's bottom-right corner. <strong>↶ Undo</strong> (or Ctrl+Z) steps back through every change to the route and its pinned moments.</p>
+        <ol><li><strong>Step 1 · ✏️ Draw the route</strong>: plot the whole route first. Search for the place, then click the satellite map where the walk started, and along the way. Each click adds a point to the end; click the line to add a bend, drag a point to move it, and double-click a point (or select it and click <strong>Remove point</strong>) to delete it. <strong>Undo</strong> steps back.</li>
+        <li>Optional, for tracing while you watch: tick <strong>pin each new point to the moment shown</strong>. Each point you add is pinned to the moment on screen, then the video moves on by the amount you choose (2 to 30 s), ready for the next point. A moment can only be pinned once, so two points can't share it.</li>
+        <li><strong>Step 2 · 📌 Pin moments</strong>, available once there's a route: find a moment you can place, click that spot on the line, and click <strong>Pin</strong>. The blue dot shows where the track currently puts you at that moment.</li>
+        <li><strong>💾 Save the route as GPX</strong> downloads the route, timed from the video, to keep or open in other tools.</li></ol>
+        <p>Between pinned moments, the speed comes from the video (after <strong>🎞️ Match the speed to the video</strong>), so stops are kept. Pinned moments are places, so they stay put when you edit the route.</p></div>
+      <a class="help-top" href="#helpToc" data-help-jump="helpTitle">↑ Contents</a>
+    </section>
     <section class="hsec" id="help-list">
       <h3 class="help-h">Photo list</h3>
       <p class="hsec-intro">The panel on the left (📷 Photos on a phone).</p>
       <div class="hitem" data-k="sort order reverse time filename sequence direction"><h4>Order of the photos</h4><p>The order is the route: Previous and Next follow it, Aim all points each photo at the next one, and published photos are linked in this order. Choose it at the top of the list:</p><ul><li><strong>Filename</strong> or <strong>Time taken</strong> (from the time saved in each photo; photos without one go last).</li><li><strong>Reversed</strong> versions run the route the other way, for a walk that should approach something rather than leave it. Forward360 offers to turn every photo round at the same time, so you don't have to set each forward view again.</li></ul></div>
-      <div class="hitem" data-k="thumbnail badge modified row"><h4>Rows and badges</h4><p>Each row shows a thumbnail, the position and the forward direction. Badges: <strong>Modified</strong> (changed), <strong>🌍</strong> (published), <strong>🫥 2</strong> (blurred areas), <strong>⊟</strong> (levelled), <strong>Left out</strong>. Click a row to show that photo.</p></div>
-      <div class="hitem" data-k="skip exclude leave out hide"><h4>⊘ Leave a photo out</h4><p>Holds a photo back without removing it (blurry, private or a duplicate). It's shown faded, isn't published or downloaded, and Aim all and the route skip it. Click ⊘ again to include it. Key: <kbd>X</kbd>.</p></div>
+      <div class="hitem" data-k="thumbnail badge modified row"><h4>Rows and badges</h4><p>Each row shows a thumbnail, the position, and the forward direction. Badges: <strong>Modified</strong> (changed), <strong>🌍</strong> (published), <strong>🫥 2</strong> (blurred areas), <strong>⊟</strong> (levelled), <strong>Left out</strong>. Click a row to show that photo.</p></div>
+      <div class="hitem" data-k="skip exclude leave out hide"><h4>⊘ Leave a photo out</h4><p>Holds a photo back without removing it (blurry, private, or a duplicate). It's shown faded, isn't published or downloaded, and Aim all and the route skip it. Click ⊘ again to include it. Key: <kbd>X</kbd>.</p></div>
       <div class="hitem" data-k="remove delete"><h4>× Remove</h4><p>Takes the photo out of the list (the file itself isn't touched).</p></div>
       <div class="hitem" data-k="project save open json"><h4>💾 Save project and 📂 Open project</h4><p>Saves all your changes to a small file, and opens it again later after loading the same photos.</p></div>
       <a class="help-top" href="#helpToc" data-help-jump="helpTitle">↑ Contents</a>
@@ -1340,7 +1415,7 @@
       <div class="hitem" data-k="arrows street view links"><h4>Arrows</h4><p>Shows or hides the Street View-style arrows to the previous and next photo.</p></div>
       <div class="hitem" data-k="blur privacy face plate oval rectangle"><h4>Blur (faces and number plates)</h4><p>Google doesn't blur photos for you, and a published blur can't be removed, so check carefully. Turn on <strong>Blur</strong> (key <kbd>B</kbd>), choose a rectangle (plates, signs) or an oval (faces) in the bar at the top of the photo, and drag over each one. Click a blurred area to remove it; <strong>Done</strong> (or <kbd>Esc</kbd>) lets you look around again. The blur is added when you save or publish. A device that can't redraw a very large photo won't publish it without its blur.</p></div>
       <div class="hitem" data-k="level horizon lean tilt straighten roll"><h4>⊟ Level the horizon</h4><p>Straightens a photo that leans. Click <strong>⊟ Level</strong> (key <kbd>L</kbd>) and line the horizon or a building edge up with the dashed guides using <strong>Lean</strong>; look to the side and use <strong>Tilt</strong> if needed. <strong>Use for all photos</strong> applies the same correction to every photo. The photo is redrawn when you save or publish. Level before blurring.</p></div>
-      <div class="hitem" data-k="metadata exif xmp gps info"><h4>🔍 Metadata</h4><p>Shows the position, direction and other data saved in the photo file.</p></div>
+      <div class="hitem" data-k="metadata exif xmp gps info"><h4>🔍 Metadata</h4><p>Shows the position, direction, and other data saved in the photo file.</p></div>
       <div class="hitem" data-k="nadir logo tripod cap patch disc"><h4>Nadir patch</h4><p>Covers the tripod or pole at the bottom of the photo with your logo or a plain disc. The <strong>Nadir</strong> switch turns it on (its settings open); <strong>⚙</strong> opens the settings again. Choose a logo (a round PNG with a transparent background works best), disc colour, size, which way the logo faces (direction of travel, north, or any angle), and all photos or just one. <strong>👇 Look down to check</strong>; drag the panel by its title to move it. Google allows a logo in the bottom quarter (or the top, not both). Very large photos may be too big to redraw on a phone.</p></div>
       <a class="help-top" href="#helpToc" data-help-jump="helpTitle">↑ Contents</a>
     </section>
@@ -1353,6 +1428,7 @@
       <div class="hitem" data-k="aim all next pin heading"><h4>🎯 Aim all</h4><p>Points every photo's green line at the next pin, as a starting point for a sequence. Run it again after changing the order or smoothing the route.</p></div>
       <div class="hitem" data-k="search place address move"><h4>Search for a place</h4><p>Top left of the map. Pick a result to go there, and click <strong>Move the current photo here</strong> to move a photo a long way.</p></div>
       <div class="hitem" data-k="layers satellite legend existing purple dots"><h4>Layers and Map legend</h4><p>Bottom left. Layers switches between Satellite and OpenStreetMap, and <strong>My Street View photos</strong> shows what you've already published as faint purple dots (no Google requests used; updated whenever you open My Street View photos). <strong>Map legend</strong> explains the colours.</p></div>
+      <div class="hitem" data-k="move resize scale all photos wrong place shift relocate size"><h4>🗺️ Move or resize all photos</h4><p>From ☰ Menu. Moves every photo together, and can shrink, enlarge, or turn the route around the first photo (turning also turns each photo's direction of travel), for when the GPS put the whole sequence in the wrong place or made it the wrong size. Ctrl+Z undoes it.</p></div>
       <div class="hitem" data-k="smooth gps wobble zigzag"><h4>〰 Smooth the route</h4><p>From ☰ Menu. Evens out GPS zig-zags by moving each photo a little towards the line through its neighbours (first and last stay put; big gaps aren't bridged). Apply again for more, Ctrl+Z to undo, then click Aim all.</p></div>
       <a class="help-top" href="#helpToc" data-help-jump="helpTitle">↑ Contents</a>
     </section>
@@ -1361,7 +1437,7 @@
       <p class="hsec-intro"><strong><span class="inl ic-gsv"><svg class="ic" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21.5s-6.5-6.2-6.5-11a6.5 6.5 0 0 1 13 0c0 4.8-6.5 11-6.5 11z"/><path d="M12 14V7M9.3 9.6L12 6.9l2.7 2.7"/></svg></span> Publish to Street View</strong>, Publish tab.</p>
       <div class="hitem" data-k="sign in google account login"><h4>Signing in</h4><p>Sign in with the Google account to publish under; Google asks you to allow Forward360 to manage your Street View photos. Nothing to set up, on the website or the desktop version.</p></div>
       <div class="hitem" data-k="summary daily limit quota requests 2000"><h4>The summary</h4><p>How many photos are ready, how many have blurred areas or a nadir patch, and <strong>Google's daily limit</strong>: roughly how many requests this needs and how many this browser has used today. Google allows Forward360 2,000 a day, shared by everyone using it; it resets at midnight Pacific time (8 or 9 am UK time). If a batch runs out, publish the rest the next day: Forward360 carries on where it stopped.</p></div>
-      <div class="hitem" data-k="check gaps duplicates stray"><h4>Check before publishing</h4><p>Points out photos with no position, photos on top of each other, big gaps and stray photos, with a button to go to each.</p></div>
+      <div class="hitem" data-k="check gaps duplicates stray"><h4>Check before publishing</h4><p>Points out photos with no position, photos on top of each other, big gaps, and stray photos, with a button to go to each.</p></div>
       <div class="hitem" data-k="connect chain join resave centre publish"><h4>Options and Publish</h4><p>Choose whether to connect the photos in a chain and optionally join the start or end to a photo published before. Leave <strong>Re-save each photo so its centre is the forward view</strong> on: Google Maps opens photos facing the centre of the picture. Your changes are included even if you haven't downloaded them.</p></div>
       <div class="hitem" data-k="review processing links days"><h4>After publishing</h4><p>Google reviews each photo before it goes live, and links can take up to 4 days to appear.</p></div>
       <a class="help-top" href="#helpToc" data-help-jump="helpTitle">↑ Contents</a>
@@ -1369,7 +1445,7 @@
     <section class="hsec" id="help-mysv">
       <h3 class="help-h">My Street View photos</h3>
       <p class="hsec-intro"><strong><span class="inl ic-gsv"><svg class="ic" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 21s-4.8-4.6-4.8-8.2a4.8 4.8 0 0 1 9.6 0C12.8 16.4 8 21 8 21z"/><circle cx="8" cy="12.7" r="1.6"/><path d="M15 6h6.5M15 11h6.5M16.5 16h5"/></svg></span> My Street View photos</strong>.</p>
-      <div class="hitem" data-k="list status open link resend"><h4>The list</h4><p>Your published photos with their status, heading and Open links (which open facing your forward view and tilt). <strong>Re-send headings &amp; links</strong> repairs a sequence, for example after deleting photos from it.</p></div>
+      <div class="hitem" data-k="list status open link resend"><h4>The list</h4><p>Your published photos with their status, heading, and Open links (which open facing your forward view and tilt). <strong>Re-send headings &amp; links</strong> repairs a sequence, for example after deleting photos from it.</p></div>
       <div class="hitem" data-k="fix heading position rotate published edit"><h4>✏️ Fix direction / position</h4><p>Tick a photo and drag the picture sideways (or use the buttons) until the compass under it and the green line on the map are right, or drag its pin. Tick several to turn them all by the same amount. <strong>Save to Google</strong> updates Google's record without uploading again, and links are kept. Changes take a while to show.</p></div>
       <div class="hitem" data-k="delete remove published"><h4>🗑️ Delete</h4><p>Deletes the ticked photos from Street View. Deleted photos may show as black images in Google Maps for a while.</p></div>
       <a class="help-top" href="#helpToc" data-help-jump="helpTitle">↑ Contents</a>
@@ -1382,7 +1458,7 @@
     <section class="hsec" id="help-tips">
       <h3 class="help-h">Tips and troubleshooting</h3>
       <div class="hitem" data-k="single photo one image"><h4>A single 360° photo</h4><p>Load it, place it on the map (click, drag, or search), set the forward view on a recognisable feature in the viewer, then point the green dot at that same feature on the map (or click it on the map). Check by turning the view: the orange cone should follow.</p></div>
-      <div class="hitem" data-k="phone tablet mobile large"><h4>Phones and tablets</h4><p>Everything works, but very large photos may be too big for a phone to redraw for blur, levelling or a nadir patch. Forward360 says when that happens; a computer is more reliable.</p></div>
+      <div class="hitem" data-k="phone tablet mobile large"><h4>Phones and tablets</h4><p>Everything works, but very large photos may be too big for a phone to redraw for blur, levelling, or a nadir patch. Forward360 says when that happens; a computer is more reliable.</p></div>
       <div class="hitem" data-k="desktop localhost port 8360"><h4>Desktop version and Google sign-in</h4><p>The desktop version runs at http://localhost:8360 (or 8361/8362). If all three are busy, Forward360 is probably already running: look for its browser tab.</p></div>
       <div class="hitem" data-k="privacy data"><h4>Privacy</h4><p>Your photos stay on your device until you publish them. See the <a class="gsv-link" href="https://views360.github.io/forward360/privacy.html" target="_blank" rel="noopener">privacy page</a>.</p></div>
       <a class="help-top" href="#helpToc" data-help-jump="helpTitle">↑ Contents</a>
@@ -1445,7 +1521,8 @@
 
 <!-- Video extraction wizard -->
 <div class="modal-backdrop" id="vxModal" role="dialog" aria-modal="true" aria-labelledby="vxTitle">
-  <div class="modal wide">
+  <div class="modal wide vx-resizable">
+    <button type="button" id="vxMaxBtn" class="vx-max-btn" title="Make this window fill the screen (or drag its bottom-right corner to resize it)" aria-label="Make this window bigger">⤢</button>
     <h2 id="vxTitle">🎬 Extract geotagged frames from a 360° video</h2>
 
     <div class="vx-step" id="vxStepCheck">
@@ -1455,7 +1532,8 @@
 
     <div class="vx-step" id="vxStepPick">
       <p>Choose the GPX track and the 360° video recorded with it.</p>
-      <div class="vx-pick">
+      <label class="vx-inline" style="cursor:pointer;margin-bottom:8px;" title="For when you have no GPX at all: after choosing the video, you draw the route on a satellite map while watching it"><input type="checkbox" id="vxNoGpx" /> No GPX? I'll trace the route on a map instead</label>
+      <div class="vx-pick" id="vxGpxPick">
         <label class="file-btn">📍 Choose GPX…<input type="file" id="vxGpxInput" accept=".gpx,application/gpx+xml" /></label>
         <span id="vxGpxName" class="vx-filename">No file chosen</span>
       </div>
@@ -1476,9 +1554,14 @@
     </div>
 
     <div class="vx-step" id="vxStepSettings">
+      <p class="vx-goal-q">What would you like to make? <span class="vx-goal-need">Choose one to continue.</span></p>
       <div class="vx-seg vx-goal" role="radiogroup" aria-label="What to make">
-        <label title="Geotagged 360° JPGs to position, check and publish with Forward360"><input type="radio" name="vxGoal" value="photos" checked /> 📷 360° photos for Forward360</label>
-        <label title="A smaller video and a cleaned-up GPX track, ready to upload to Google's Street View Studio as a blue line"><input type="radio" name="vxGoal" value="studio" /> 🎞️ Blue line: video + GPX for Street View Studio</label>
+        <label><input type="radio" name="vxGoal" value="photos" />
+          <span><span class="vx-goal-name">📷 360° photos</span>
+          <span class="vx-goal-text">Extracts one or more geotagged 360° photos (JPGs) from the video, positioned using the GPX track. They open in Forward360, where you can check, position, and orient them, then publish them to Street View as single photos, or as a sequence of connected or unconnected photos.</span></span></label>
+        <label><input type="radio" name="vxGoal" value="studio" />
+          <span><span class="vx-goal-name">🎞️ Blue line</span>
+          <span class="vx-goal-text">Generates an optimised MP4 and GPX pair: a smaller video at a lower frame rate, and a cleaned-up GPX track that matches it second for second. Publish the pair as a blue line with your preferred Street View publishing tool, or with Google's Street View Studio as a fallback. No photos are made.</span></span></label>
       </div>
       <dl class="vx-summary" id="vxSummary"></dl>
       <div class="vx-warn" id="vxWarnings"></div>
@@ -1513,15 +1596,18 @@
         <label for="vxOffset" title="Use this if the video and the GPX track didn't start at the same moment">Video starts</label>
         <div class="vx-inline"><input type="number" id="vxOffset" value="0" step="0.5" style="width:90px;" /> seconds after the GPX track starts <span class="vx-note">(0 = same moment)</span></div>
         <label>GPS track</label>
-        <div class="vx-inline" style="flex-wrap:wrap;"><button id="vxTrackBtn" title="See the GPX track on a map, and move all of it if your GPS put it in the wrong place">🗺️ Check or move the track</button> <span class="vx-note" id="vxTrackState">As recorded</span></div>
+        <div class="vx-inline" style="flex-wrap:wrap;"><button id="vxTrackBtn" title="See the GPX track on a map, and move or resize all of it if your GPS put it in the wrong place">🗺️ Check or move the track</button> <button id="vxPtsBtn" title="See every point of the recorded GPX on a satellite map: remove or drag any that are wrong, such as GPS drift. Each keeps its recorded time.">🔍 Check the points</button> <span class="vx-note" id="vxTrackState">As recorded</span>
+          <span class="vx-note" id="vxPtsState" style="flex-basis:100%;display:none;"></span>
+          <span class="vx-note po" style="flex-basis:100%;">You can also do this after extracting: ☰ Menu › Move or resize all photos.</span>
+          <span class="vx-note so" style="flex-basis:100%;color:#fbbf24;">For a blue line, check the track before making the video and GPX: the GPX can't be moved afterwards.</span></div>
         <span></span>
         <div>
           <label class="vx-inline" style="cursor:pointer;" title="For a track you drew yourself (for example in gpx.studio) because the GPS failed. Its times are ignored: the track is timed from the video instead."><input type="checkbox" id="vxHandDrawn" /> Track drawn by hand: ignore its times and time it from the video</label>
           <div id="vxHandPanel" class="vx-hand" style="display:none;">
             <div class="vx-inline"><label for="vxHandStart">Walk started</label> <input type="datetime-local" id="vxHandStart" step="1" /> <span class="vx-note" id="vxHandStartNote"></span></div>
-            <div class="vx-inline"><button id="vxMotionBtn" title="Measures how much the picture changes each second, to find where you stopped, slowed down or sped up">🎞️ Match the speed to the video</button> <span class="vx-note" id="vxMotionState">Not done yet: the track moves at a steady speed.</span></div>
+            <div class="vx-inline"><button id="vxSyncBtn" title="Draw or adjust the route on a satellite map, and pin moments in the video to places on it, such as reaching a gate or a bridge">✏️ Trace the route and pin moments</button> <span class="vx-note" id="vxSyncState">None. Two or three on a long walk make the timing much more accurate.</span></div>
+            <div class="vx-inline"><button id="vxMotionBtn" title="Measures how much the picture changes each second, to find where you stopped, slowed down, or sped up">🎞️ Match the speed to the video</button> <span class="vx-note" id="vxMotionState">Not done yet: the track moves at a steady speed.</span></div>
             <div class="vx-bar" id="vxMotionBarWrap" style="display:none;"><div id="vxMotionBar"></div></div>
-            <div class="vx-inline"><button id="vxSyncBtn" title="Pin moments in the video to places on the map, such as reaching a gate or a bridge">📌 Sync points</button> <span class="vx-note" id="vxSyncState">None. Two or three on a long walk make the timing much more accurate.</span></div>
             <div class="vx-note" id="vxHandInfo"></div>
           </div>
         </div>
@@ -1541,39 +1627,55 @@
       </div>
     </div>
 
-    <div class="vx-step" id="vxStepTrack">
-      <p class="vx-note" style="margin-top:0;">If your GPS put the whole track in the wrong place, move it: search for where you really were and click <strong>Move the track here</strong>, then drag the orange line to line it up with the path on the satellite view. Zoom in to fine-tune. Every point moves by the same amount, so the shape and times don't change.</p>
-      <form class="vx-inline" id="vxTrackSearch" style="margin-bottom:6px;">
-        <input type="search" id="vxTrackQuery" placeholder="Search for the real place" style="flex:1;min-width:200px;" />
-        <button type="submit">🔍 Search</button>
-        <button type="button" id="vxTrackHere" title="Puts the start of the track at the centre of the map">📍 Move the track here</button>
-      </form>
-      <div id="vxTrackResults" class="vx-track-results"></div>
-      <div id="vxTrackMap"></div>
-      <p class="vx-note" id="vxTrackInfo"></p>
-      <div class="modal-footer"><button id="vxTrackReset">Undo the move</button>
-        <span class="vx-buttons"><button id="vxTrackCancel">Cancel</button><button class="primary" id="vxTrackApply">Use this position</button></span>
-      </div>
-    </div>
-
     <div class="vx-step" id="vxStepSync">
-      <p class="vx-note" style="margin-top:0;">Find a moment in the video you can place on the map, such as reaching a gate, a bridge or a corner. Click that spot on the orange line, then <strong>Pin</strong>. The track will pass through every pinned spot at exactly that moment. The blue dot shows where the track currently puts you.</p>
+      <div class="vx-seg vx-tools" role="radiogroup" aria-label="Editing tool">
+        <label title="Click the map to add points to the end of the route, click the line to add a bend, drag a point to move it"><input type="radio" name="vxTool" value="draw" /> <span><strong>1 · ✏️ Draw the route</strong><br><small>Plot the whole orange route first</small></span></label>
+        <label id="vxToolPinLabel" title="Find a moment in the video, click where you were on the route, then Pin"><input type="radio" name="vxTool" value="pin" /> <span><strong>2 · 📌 Pin moments</strong><br><small id="vxToolPinNote">Then pin moments along it</small></span></label>
+      </div>
+      <p class="vx-note" style="margin-top:0;" id="vxSyncHelp"></p>
       <div class="vx-sync">
         <div class="vx-sync-video">
-          <div class="vx-sync-frame"><img id="vxSyncImg" alt="Video frame" /><span id="vxSyncLoading">Loading…</span></div>
-          <input type="range" id="vxSyncSlider" min="0" max="1" step="0.1" value="0" />
+          <div class="vx-sync-frame"><img id="vxSyncImg" alt="Video frame" /><div id="vxSyncPano" title="Drag to look around; scroll to zoom"></div><span id="vxSyncLoading">Loading…</span>
+            <button type="button" id="vxSyncView" title="Switch between the 360° view and the flat panorama">▭ Flat</button></div>
+          <input type="range" id="vxSyncSlider" min="0" max="1" step="0.1" value="0" aria-label="Moment in the video" />
           <div class="vx-inline vx-sync-steps">
             <button data-step="-10">⏪ 10 s</button><button data-step="-1">◀ 1 s</button><button data-step="1">1 s ▶</button><button data-step="10">10 s ⏩</button>
             <span class="vx-note" id="vxSyncTime"></span>
           </div>
         </div>
         <div class="vx-sync-mapcol">
+          <form class="vx-inline" id="vxSyncSearch" style="margin-bottom:6px;">
+            <input type="search" id="vxSyncQuery" placeholder="Search for a place" style="flex:1;min-width:120px;" aria-label="Search for a place" />
+            <button type="submit">🔍</button>
+          </form>
+          <div id="vxSyncResults" class="vx-track-results"></div>
           <div id="vxSyncMap"></div>
-          <div class="vx-inline" style="margin-top:6px;"><button class="primary" id="vxSyncPin" disabled>📌 Pin: at this moment I was here</button> <span class="vx-note" id="vxSyncHint">Click the orange line where you were.</span></div>
+          <div class="vx-inline vx-draw-only" style="margin-top:6px;flex-wrap:wrap;">
+            <button id="vxShapeDelete" disabled title="Remove the selected point (or double-click a point)">🗑 Remove point</button>
+            <div class="vx-pinnew">
+              <label class="vx-inline" style="cursor:pointer;" title="For tracing while you watch: each point you add at the end of the route is pinned to the moment on screen, and the video then moves on, ready for the next point"><input type="checkbox" id="vxPinNew" /> Optional: pin each new point to the moment shown,</label>
+              <label class="vx-inline" for="vxPinStep">then move the video on by <select id="vxPinStep"><option value="2">2 s</option><option value="5" selected>5 s</option><option value="10">10 s</option><option value="30">30 s</option></select></label>
+            </div>
+          </div>
+          <div class="vx-inline vx-pin-only" style="margin-top:6px;"><button class="primary" id="vxSyncPin" disabled>📌 Pin: at this moment I was here</button> <span class="vx-note" id="vxSyncHint">Click the orange line where you were.</span></div>
         </div>
       </div>
       <div id="vxSyncList" class="vx-sync-list"></div>
-      <div class="modal-footer"><span></span><span class="vx-buttons"><button class="primary" id="vxSyncDone">Done</button></span></div>
+      <p class="vx-note" id="vxSyncInfo"></p>
+      <div class="modal-footer"><span class="vx-buttons"><button id="vxShapeUndo" title="Undo the last change to the route or its pinned moments (Ctrl+Z)">↶ Undo</button><button id="vxShapeSave" title="Downloads the route, timed from the video, as a GPX file you can keep or open in other tools">💾 Save the route as GPX</button></span><span class="vx-buttons"><button class="primary" id="vxSyncDone">Done</button></span></div>
+    </div>
+
+    <div class="vx-step" id="vxStepPts">
+      <p class="vx-note" style="margin-top:0;">Every point of the recorded GPX, on the satellite view. <span style="color:#f87171">Red</span> points need an impossible speed to reach, so the clean-up removes them anyway. To fix the rest, such as GPS drift away from the path: click a point to select it (shift-click another to select a whole stretch), then <strong>Remove</strong>, or drag the selected point onto the path. Each point keeps its recorded time.</p>
+      <div id="vxPtsMap"></div>
+      <div class="vx-inline" style="margin-top:6px;flex-wrap:wrap;">
+        <button id="vxPtsRemove" disabled title="Remove the selected points (Delete key)">🗑 Remove</button>
+        <button id="vxPtsRestore" disabled title="Put back the removed points in the selected stretch">↩ Put back</button>
+        <span class="vx-note" id="vxPtsSel">Nothing selected.</span>
+      </div>
+      <p class="vx-note" id="vxPtsInfo"></p>
+      <div class="modal-footer"><span class="vx-buttons"><button id="vxPtsUndo" disabled title="Undo the last change (Ctrl+Z)">↶ Undo</button><button id="vxPtsReset" title="Put every point back as recorded">Start again</button></span>
+        <span class="vx-buttons"><button class="primary" id="vxPtsDone">Done</button></span></div>
     </div>
 
     <div class="vx-step" id="vxStepPrep">
@@ -1619,6 +1721,33 @@
   </div>
 </div>
 
+<!-- Move or resize a whole track (GPX in the video tools, or every photo in the app) -->
+<div class="modal-backdrop" id="moverModal" role="dialog" aria-modal="true" aria-labelledby="moverTitle">
+  <div class="modal wide vx-resizable">
+    <button type="button" id="mvMaxBtn" class="vx-max-btn" title="Make this window fill the screen (or drag its bottom-right corner to resize it)" aria-label="Make this window bigger">⤢</button>
+    <h2 id="moverTitle">🗺️ Check or move the track</h2>
+    <p class="vx-note" style="margin-top:0;" id="moverIntro"></p>
+    <form class="vx-inline" id="vxTrackSearch" style="margin-bottom:6px;flex-wrap:wrap;">
+      <input type="search" id="vxTrackQuery" placeholder="Search for the real place" style="flex:1;min-width:200px;" />
+      <button type="submit">🔍 Search</button>
+      <button type="button" id="vxTrackHere" title="Puts the start (green dot) at the centre of the map">📍 Move the start here</button>
+    </form>
+    <div id="vxTrackResults" class="vx-track-results"></div>
+    <div id="vxTrackMap"></div>
+    <div class="vx-inline mover-size">
+      <label for="mvScale" title="Shrinks or enlarges the whole track around its start (green dot)">Size</label>
+      <button type="button" data-ds="-1">−</button><input type="number" id="mvScale" value="100" min="5" max="500" step="0.1" /><span>%</span><button type="button" data-ds="1">+</button>
+      <label for="mvRot" title="Turns the whole track around its start (green dot). Positive is clockwise." style="margin-left:10px;">Turn</label>
+      <button type="button" data-dr="-1" title="0.5° anticlockwise">↺</button><input type="number" id="mvRot" value="0" min="-180" max="180" step="0.1" /><span>°</span><button type="button" data-dr="1" title="0.5° clockwise">↻</button>
+      <button type="button" id="mvDegMin" title="Some GPS receivers store their positions wrongly, so the track comes out about 1⅔ times too big and tens of kilometres away. This undoes that exactly.">🧮 Fix a GPS that got degrees and minutes mixed up</button>
+    </div>
+    <p class="vx-note" id="vxTrackInfo"></p>
+    <div class="modal-footer"><button id="vxTrackReset">Start again</button>
+      <span class="vx-buttons"><button id="vxTrackCancel">Cancel</button><button class="primary" id="vxTrackApply">Use this position</button></span>
+    </div>
+  </div>
+</div>
+
 <!-- Publish to Google Street View -->
 <div class="modal-backdrop" id="gsvModal" role="dialog" aria-modal="true" aria-labelledby="gsvTitle">
   <div class="modal wide">
@@ -1658,12 +1787,13 @@
     </div>
 
     <div class="vx-step" id="gsvStepSignin">
+      <p id="gsvSigninWhy" style="color:var(--text);font-weight:600;"></p>
       <div class="desktop-only">
         <p>Sign in with the Google account you added as a test user. A new tab will open where you approve access; then come back here.</p>
         <p class="vx-note">Google may warn that it hasn't verified the app. That's expected for your own project: click <strong>Continue</strong>.</p>
       </div>
       <div class="hosted-only">
-        <p>Sign in with the Google account you want your photos published under. A Google window opens where you choose the account and allow Forward360 to publish and manage your Street View photos.</p>
+        <p>Sign in with the Google account you publish your photos under. A Google window opens where you choose the account and allow Forward360 to publish and manage your Street View photos.</p>
         <p class="vx-note">Forward360 runs entirely in your browser: your sign-in goes straight to Google and isn't sent anywhere else. It lasts about an hour, and the app asks you to confirm before it continues after that.</p>
       </div>
       <p id="gsvSigninMsg" class="vx-note"></p>
@@ -2640,7 +2770,7 @@ async function openProjectFile(file) {
   state.pendingProject = data;
   hideRestoreBanner();
   if (!state.photos.length) {
-    alert(`Project opened (${data.photos.length} photo${data.photos.length === 1 ? "" : "s"}).\n\nNow load the same photos with Load 360° JPGs (the folder icon at the top): their positions, forward views and tilts will be restored automatically.`);
+    alert(`Project opened (${data.photos.length} photo${data.photos.length === 1 ? "" : "s"}).\n\nNow load the same photos with Load 360° JPGs (the folder icon at the top): their positions, forward views, and tilts will be restored automatically.`);
     return;
   }
   const n = applyProject(data, state.photos);
@@ -3729,7 +3859,7 @@ function updateStreetViewArrows() {
       const div = document.createElement("div");
       div.className = `file-item ${idx === state.activeIndex ? "active" : ""}${p.skip ? " skipped" : ""}`;
       const gpsText = p.lat !== null ? `${p.lat.toFixed(5)}, ${p.lon.toFixed(5)}` : "No GPS (click map)";
-      const badgeHtml = p.skip ? `<span class="badge warn" title="Left out of publishing, downloads and Aim all">Left out</span>` : p.modified
+      const badgeHtml = p.skip ? `<span class="badge warn" title="Left out of publishing, downloads, and Aim all">Left out</span>` : p.modified
         ? `<span class="badge modified">Modified</span>`
         : (p.lat === null ? `<span class="badge warn">No GPS</span>` : `<span class="badge">#${idx + 1}</span>`);
 
@@ -3743,7 +3873,7 @@ function updateStreetViewArrows() {
             ${levelActive(p) ? `<span class="badge" title="Levelled: lean ${p.level.roll.toFixed(1)}°, tilt ${p.level.pitch.toFixed(1)}°, added when you save or publish">⊟</span>` : ""}
             ${p.blurs && p.blurs.length ? `<span class="badge blur" title="${p.blurs.length} blurred area${p.blurs.length > 1 ? "s" : ""}, added when you save or publish">🫥 ${p.blurs.length}</span>` : ""}
             ${badgeHtml}
-            <button class="skip-btn${p.skip ? " on" : ""}" title="${p.skip ? "Include this photo again" : "Leave this photo out of publishing, downloads and Aim all (it stays in the list) (X)"}" aria-label="${p.skip ? "Include this photo again" : "Leave this photo out"}">⊘</button>
+            <button class="skip-btn${p.skip ? " on" : ""}" title="${p.skip ? "Include this photo again" : "Leave this photo out of publishing, downloads, and Aim all (it stays in the list) (X)"}" aria-label="${p.skip ? "Include this photo again" : "Leave this photo out"}">⊘</button>
             <button class="remove-btn" title="Remove this photo from the sequence">×</button>
           </span>
         </div>
@@ -3817,7 +3947,7 @@ function updateStreetViewArrows() {
     window.__levelSync = sync;
   })();
   document.getElementById("smoothBtn").addEventListener("click", () => { if (state.photos.length) smoothRoute(); });
-  // Leave a photo out (or include it again): it stays in the list but isn't published, downloaded or aimed at
+  // Leave a photo out (or include it again): it stays in the list but isn't published, downloaded, or aimed at
   function toggleSkip(idx) {
     const p = state.photos[idx];
     if (!p) return;
@@ -4296,7 +4426,7 @@ function updateStreetViewArrows() {
     if (!files.length) {
       if (projectFiles.length && state.pendingProject) {
         if (state.photos.length) { const n = applyProject(state.pendingProject, state.photos); alert(`Restored ${n} of the ${state.pendingProject.photos.length} photos in the project.`); }
-        else alert("Project opened. Now load the same photos with Load 360° JPGs (the folder icon at the top): their positions, forward views and tilts will be restored automatically.");
+        else alert("Project opened. Now load the same photos with Load 360° JPGs (the folder icon at the top): their positions, forward views, and tilts will be restored automatically.");
       }
       return;
     }
@@ -4994,7 +5124,7 @@ function updateStreetViewArrows() {
         <p>${desktopDownloadLinks()}</p>
         <p>Unzip it and double-click the <strong>Start Forward360</strong> launcher inside (the <code>.bat</code> file on Windows or the <code>.command</code> file on Mac). FFmpeg is included.</p>
         <p class="vx-note">The desktop version also needs <a class="gsv-link" href="https://www.python.org/downloads/" target="_blank" rel="noopener">Python</a> or <a class="gsv-link" href="https://nodejs.org/" target="_blank" rel="noopener">Node.js</a> (free; you only need one, and many computers already have it). It runs a small helper on your computer, a local web server, that handles the video and saves your files. If neither is installed, the launcher explains what to do and opens the download page. On Windows, select “Add python.exe to PATH” in the Python installer.</p>
-        <p class="vx-note">Everything else, including loading photos, setting the forward view and publishing, works here in your browser.</p>`;
+        <p class="vx-note">Everything else, including loading photos, setting the forward view, and publishing, works here in your browser.</p>`;
       return;
     }
     $("vxCheckMsg").innerHTML = "<p>Checking for FFmpeg…</p>";
@@ -5026,14 +5156,21 @@ function updateStreetViewArrows() {
         <p>Then close the launcher window and start it again.</p>`;
       return;
     }
+    // No default: the user chooses what to make each time
+    document.querySelectorAll('input[name="vxGoal"]').forEach(r => { r.checked = false; });
+    vxApplyGoal();
     vxResetPick();
     vxShow("vxStepPick");
   }
 
   function vxResetPick() {
     $("vxPickError").textContent = "";
-    $("vxPickNext").disabled = !($("vxGpxInput").files[0] && $("vxVideoInput").files[0]);
+    const noGpx = $("vxNoGpx").checked;
+    $("vxGpxPick").style.opacity = noGpx ? "0.4" : "";
+    $("vxGpxInput").disabled = noGpx;
+    $("vxPickNext").disabled = !((noGpx || $("vxGpxInput").files[0]) && $("vxVideoInput").files[0]);
   }
+  $("vxNoGpx").addEventListener("change", vxResetPick);
 
   ["vxGpxInput", "vxVideoInput"].forEach(id => {
     $(id).addEventListener("change", e => {
@@ -5168,12 +5305,18 @@ function updateStreetViewArrows() {
 
   $("vxPickNext").addEventListener("click", async () => {
     const gpxFile = $("vxGpxInput").files[0], videoFile = $("vxVideoInput").files[0];
+    const traceOnly = $("vxNoGpx").checked;
     $("vxPickError").textContent = "";
     try {
-      vx.gpxRaw = parseGpx(await gpxFile.text());
-      vx.gpxName = gpxFile.name;
-      vx.gpxShift = { dLat: 0, dLon: 0 };
-      vx.hand = { on: $("vxHandDrawn").checked, start: null, motion: null, pins: [], path: null, pathKey: null };
+      vx.traceOnly = traceOnly;
+      vx.gpxRaw = traceOnly ? null : parseGpx(await gpxFile.text());
+      vx.gpxName = traceOnly ? "(traced in Forward360)" : gpxFile.name;
+      vx.gpxShift = { dLat: 0, dLon: 0, scale: 1, rot: 0, lonK: null };
+      vx.ptEdits = { removed: new Set(), moved: new Map() };
+      vx.video = null;
+      if (traceOnly) $("vxHandDrawn").checked = true;
+      $("vxHandDrawn").disabled = traceOnly;
+      vx.hand = { on: $("vxHandDrawn").checked, start: null, motion: null, pins: [], path: null, pathKey: null, shape: traceOnly ? [] : null, shapeVer: 0 };
       vxApplyTrack();
     } catch (err) {
       $("vxPickError").textContent = err.message;
@@ -5212,6 +5355,22 @@ function updateStreetViewArrows() {
     vxPrepSuggest();
     if (vx.hand.on) vxApplyTrack();
     const g = vx.gpxBase, v = vx.video;
+    if (!g) {
+      // Tracing from scratch, and nothing traced yet
+      $("vxSummary").innerHTML = `<dt>Route</dt><dd>Not traced yet<span class="vx-goal-dep">: click ✏️ Trace the route and pin moments, below</span></dd>` + [
+        ["Video", `${v.width}×${v.height} ${String(v.codec || "").toUpperCase()} · ${v.fps ? (Math.round(v.fps * 100) / 100) + " fps" : "unknown frame rate"} · ${v.duration.toFixed(1)} s long`],
+        ["Video recorded", v.recorded ? fmtUtc(v.recorded) : "not stored in the file: set “Walk started” below"]]
+        .map(([k, val]) => `<dt>${k}</dt><dd>${escapeHtml(val)}</dd>`).join("");
+      $("vxWarnings").innerHTML = "";
+      vxApplyGoal();
+      const sel = $("vxInterval");
+      if (!sel.options.length) for (let m = 1; m <= 10; m++) sel.add(new Option(`${m} metre${m > 1 ? "s" : ""}`, m, m === 3, m === 3));
+      $("vxEstimate").textContent = "Trace the route first.";
+      $("vxSettingsNext").disabled = true;
+      $("vxPrepNext").disabled = true;
+      return;
+    }
+    $("vxPrepNext").disabled = false;
     const speed = gpxTypicalSpeed(g), kmh = speed * 3.6;
     const mode = kmh < 8 ? "Hiking" : kmh < 26 ? "Cycling" : kmh < 45 ? "Boating / slow driving" : "Driving / fast boating";
     const perFrame = v.fps ? speed / v.fps : null;
@@ -5244,6 +5403,7 @@ function updateStreetViewArrows() {
   }
 
   function vxUpdateEstimate() {
+    if (!vx.gpx) return;
     const interval = parseFloat($("vxInterval").value);
     const offset = parseFloat($("vxOffset").value) || 0;
     vx.plan = vxPlan(interval, offset);
@@ -5273,10 +5433,12 @@ function updateStreetViewArrows() {
     "3": { name: "slow cycling or boat", limit: 12, sigma: 2.5 }, "5": { name: "cycling or boat", limit: 20, sigma: 2 },
     "7": { name: "driving", limit: 50, sigma: 1.5 }
   };
-  function vxGoal() { return document.querySelector('input[name="vxGoal"]:checked').value; }
+  function vxGoal() { const r = document.querySelector('input[name="vxGoal"]:checked'); return r ? r.value : null; }
   function vxApplyGoal() {
     vxModal.classList.toggle("goal-studio", vxGoal() === "studio");
-    $("vxTitle").textContent = vxGoal() === "studio" ? "🎞️ Blue line prep for Street View Studio" : "🎬 Extract geotagged frames from a 360° video";
+    vxModal.classList.toggle("goal-none", !vxGoal());
+    $("vxTitle").textContent = vxGoal() === "studio" ? "🎞️ Blue line prep for Street View"
+      : vxGoal() === "photos" ? "🎬 Extract geotagged frames from a 360° video" : "🎬 360° video + GPX track";
     if (vxGoal() === "studio") vxPrepFpsLimits();
   }
   document.querySelectorAll('input[name="vxGoal"]').forEach(r => r.addEventListener("change", vxApplyGoal));
@@ -5310,8 +5472,13 @@ function updateStreetViewArrows() {
   // First guesses from the files: time-lapse if the GPX lasts much longer than the video; frame rate from the speed
   function vxPrepSuggest() {
     const g = vx.gpxShifted || vx.gpxBase, v = vx.video; // the file's own times: for a hand-drawn track, the walk's length
-    if (vx.prepSuggestedFor === v.id) return;
+    if (!g || vx.prepSuggestedFor === v.id) return;
     vx.prepSuggestedFor = v.id;
+    if (vx.hand.shape) { // traced here: no real times to compare, so only the speed of the timed track is a guide
+      $("vxRecMode").value = "normal";
+      vxPrepFpsLimits();
+      return;
+    }
     const ratio = v.duration > 0 ? g.duration / v.duration : 1;
     if (ratio > 1.8 && v.fps > 0) {
       const n = ratio / v.fps, nice = [0.5, 1, 2, 3, 5, 10, 15, 30, 60];
@@ -5328,9 +5495,40 @@ function updateStreetViewArrows() {
     for (let i = 1; i < points.length; i++) points[i].cum = points[i - 1].cum + haversine(points[i - 1].lat, points[i - 1].lon, points[i].lat, points[i].lon);
     return { points, total: points[points.length - 1].cum, start: points[0].t, duration: points[points.length - 1].t - points[0].t };
   }
+  // A route traced or edited in Forward360 (vx.hand.shape) stands in for the GPX: its points are the path, and the
+  // times are made up, since a hand-drawn track is always timed from the video.
+  function vxShapeGpx(shape) {
+    const T = Math.round((vx.video && vx.video.recorded) || Date.now() / 1000);
+    return gpxFromPoints(shape.map((q, i) => ({ t: T + i, lat: q.lat, lon: q.lon, ele: null, cum: 0 })));
+  }
+  function vxHasTrack() { return !!(vx.gpxRaw && vx.gpxRaw.points.length >= 2); }
+  // Points of a recorded GPX that the user removed or moved in 🔍 Check the points. Kept by index, with moved
+  // positions in the file's own coordinates (before any move, resize or turn), so later moves carry them along.
+  function vxEditedRaw() {
+    const ed = vx.ptEdits;
+    if (!ed || vx.hand.shape) return vx.gpxRaw.points;
+    return vx.gpxRaw.points.map((p, i) => ed.moved.has(i) ? { ...p, ...ed.moved.get(i), idx: i } : { ...p, idx: i }).filter(p => !ed.removed.has(p.idx));
+  }
+  function mvInverse(q, a, xf) {
+    const s = xf.scale || 1, nLat0 = a.lat + (xf.dLat || 0), nLon0 = a.lon + (xf.dLon || 0);
+    const cA = Math.cos(a.lat * Math.PI / 180), cN = xf.lonK === 1 ? cA : Math.cos(nLat0 * Math.PI / 180);
+    let y = (q.lat - nLat0) / s, x = (q.lon - nLon0) * cN / s;
+    const r = (xf.rot || 0) * Math.PI / 180;
+    if (r) { const c = Math.cos(r), sn = Math.sin(r); [x, y] = [x * c - y * sn, x * sn + y * c]; }
+    return { lat: a.lat + y, lon: a.lon + x / cA };
+  }
   function vxApplyTrack() {
+    if (vx.hand.shape) vx.gpxRaw = vx.hand.shape.length >= 2 ? vxShapeGpx(vx.hand.shape) : null;
+    if (!vxHasTrack()) {
+      vx.gpxShifted = vx.gpxBase = vx.gpx = null;
+      vxHandUi();
+      $("vxTrackState").textContent = "Not traced yet";
+      return;
+    }
     const { dLat, dLon } = vx.gpxShift;
-    vx.gpxShifted = gpxFromPoints(vx.gpxRaw.points.map(p => ({ ...p, lat: p.lat + dLat, lon: p.lon + dLon })));
+    const scaled = Math.abs((vx.gpxShift.scale || 1) - 1) > 1e-6, turned = Math.abs(vx.gpxShift.rot || 0) > 1e-6;
+    const a0 = vx.gpxRaw.points[0];
+    vx.gpxShifted = gpxFromPoints(vxEditedRaw().map(p => ({ ...p, ...mvXform(p, a0, vx.gpxShift) })));
     if (vx.hand.on && vx.video) {
       // Drawn by hand: keep only the path, and time it from the video
       vx.gpxBase = vx.gpx = vxHandTrack(vx.gpxShifted);
@@ -5342,9 +5540,13 @@ function updateStreetViewArrows() {
       }
     }
     vxHandUi();
+    vxPtsUi();
     const moved = dLat || dLon ? haversine(vx.gpxRaw.points[0].lat, vx.gpxRaw.points[0].lon, vx.gpxShifted.points[0].lat, vx.gpxShifted.points[0].lon) : 0;
-    $("vxTrackState").textContent = moved ? `Moved ${vxFmtDist(moved)} ${vxCompass(vx.gpxRaw.points[0], vx.gpxShifted.points[0])}` : "As recorded";
+    $("vxTrackState").textContent = [moved && `Moved ${vxFmtDist(moved)} ${vxCompass(vx.gpxRaw.points[0], vx.gpxShifted.points[0])}`,
+      scaled && `resized to ${+(vx.gpxShift.scale * 100).toFixed(1)}%`, turned && `turned ${vxFmtRot(vx.gpxShift.rot)}`]
+      .filter(Boolean).join(", ").replace(/^./, c => c.toUpperCase()) || "As recorded";
   }
+  function vxFmtRot(d) { return `${Math.abs(+d.toFixed(1))}° ${d > 0 ? "clockwise" : "anticlockwise"}`; }
   function vxFmtDist(m) { return m >= 1000 ? `${(m / 1000).toFixed(m >= 10000 ? 1 : 2)} km` : `${m.toFixed(1)} m`; }
   function vxCompass(a, b) {
     const names = ["north", "north-east", "east", "south-east", "south", "south-west", "west", "north-west"];
@@ -5442,7 +5644,7 @@ function updateStreetViewArrows() {
     // 2. Drop points that would need an impossible speed (GPS spikes)
     const { kept, spikes, jumps } = vxRemoveSpikes(pts, mode.limit);
     if (spikes > Math.max(5, 0.05 * pts.length))
-      warns.push(`⚠ ${spikes} GPS points (${Math.round(spikes / pts.length * 100)}%) were too far off the route to be real and were removed. Check the green line in the chart and the blue line in Studio: a faulty GPS can leave parts of the journey without good positions.`);
+      warns.push(`⚠ ${spikes} GPS points (${Math.round(spikes / pts.length * 100)}%) were too far off the route to be real and were removed. Check the green line in the chart, and the blue line once it's published: a faulty GPS can leave parts of the journey without good positions.`);
     if (jumps) warns.push(`⚠ The GPS track jumps ${jumps === 1 ? "once" : jumps + " times"} to a far-off place and stays there. That usually means a faulty GPS fix: Street View will reject the jump. Trim the track or record again.`);
     if (kept.length < 2) return { error: "Too few usable GPS points after cleaning." };
 
@@ -5495,7 +5697,7 @@ function updateStreetViewArrows() {
     const dist = out.slice(1).reduce((d, p, i) => d + haversine(out[i].lat, out[i].lon, p.lat, p.lon), 0);
     const avg = dist / (b - a);
     const stopped = cleanSp.filter(x => x.v < 0.3).length;
-    if (stopped > 0.25 * cleanSp.length) warns.push(`⚠ You're standing still for about ${Math.round(stopped / cleanSp.length * 100)}% of the video. Street View Studio prefers continuous movement: consider cutting the stops out of the video and GPX before recording again.`);
+    if (stopped > 0.25 * cleanSp.length) warns.push(`⚠ You're standing still for about ${Math.round(stopped / cleanSp.length * 100)}% of the video. Street View works best with continuous movement: consider cutting the stops out of the video and GPX before recording again.`);
     if (avg > mode.limit * 0.7) warns.push(`⚠ The average speed (${(avg * 3.6).toFixed(0)} km/h) is high for “${mode.name}”. If that's right, pick a higher frame rate.`);
     if (v.recorded && !vx.hand.on && Math.abs(v.recorded - vStart) > 5)
       warns.push(`ⓘ The video file says recording started ${fmtUtc(v.recorded)}, ${Math.abs(v.recorded - vStart).toFixed(0)} s ${v.recorded > vStart ? "after" : "before"} the start these settings give. If the camera clock is right, set “Video starts” to ${(v.recorded - g.start).toFixed(0)} s.`);
@@ -5586,15 +5788,17 @@ ${pts}
   function vxPrepReport(plan, files, enc) {
     const st = plan.stats, v = vx.video, kmh = x => (x * 3.6).toFixed(1) + " km/h";
     return [
-      "Forward360 blue line prep for Google Street View Studio",
+      "Forward360 blue line prep for Google Street View",
       `Made ${new Date().toISOString()}`, "",
       `Source video: ${v.name} (${v.width}x${v.height}, ${v.fps ? (+v.fps.toFixed(3)) + " fps" : "unknown fps"}, ${v.duration.toFixed(1)} s)`,
       `Source GPX:   ${vx.gpxName || ""} (${st.rawPoints} points)`,
       `Recorded as:  ${plan.K === 1 ? "normal video" : `time-lapse, slowed to real speed (x${+plan.K.toFixed(3)})`}`,
       `Video starts: ${plan.offset} s after the GPX track starts`,
       ...(vx.hand.on ? [`Track:        drawn by hand; ${vxHandSummary()}; walk started ${new Date(vx.hand.T0 * 1000).toISOString()}`,
-        ...vx.hand.pins.map((p, i) => `  Sync point ${i + 1}: video ${p.vt.toFixed(1)} s = ${p.s.toFixed(0)} m along the track`)] : []),
-      `Track moved:  ${vx.gpxShift.dLat || vx.gpxShift.dLon ? `${$("vxTrackState").textContent.replace(/^Moved /, "")} (latitude ${vx.gpxShift.dLat >= 0 ? "+" : ""}${vx.gpxShift.dLat.toFixed(6)}, longitude ${vx.gpxShift.dLon >= 0 ? "+" : ""}${vx.gpxShift.dLon.toFixed(6)})` : "no"}`, "",
+        ...vx.hand.pins.slice().sort((a, b) => a.vt - b.vt).map((p, i) => `  Sync point ${i + 1}: video ${p.vt.toFixed(1)} s at ${p.lat.toFixed(6)}, ${p.lon.toFixed(6)} (${vxPathNearest(vx.hand.path, p.lat, p.lon).s.toFixed(0)} m along the route)`),
+        ...(vx.hand.shape ? [`  Route traced or edited in Forward360: ${vx.hand.shape.length} points`] : [])] : []),
+      ...(vx.ptEdits && (vx.ptEdits.removed.size || vx.ptEdits.moved.size) && !vx.hand.shape ? [`Points:       checked by you: ${vx.ptEdits.removed.size} removed, ${vx.ptEdits.moved.size} moved (each keeps its recorded time)`] : []),
+      `Track moved:  ${$("vxTrackState").textContent === "As recorded" ? "no" : `${$("vxTrackState").textContent} (start: latitude ${vx.gpxShift.dLat >= 0 ? "+" : ""}${vx.gpxShift.dLat.toFixed(6)}, longitude ${vx.gpxShift.dLon >= 0 ? "+" : ""}${vx.gpxShift.dLon.toFixed(6)}; size ${+((vx.gpxShift.scale || 1) * 100).toFixed(2)}% and turned ${+(vx.gpxShift.rot || 0).toFixed(2)}° clockwise around the start${vx.gpxShift.lonK === 1 ? "; degrees/minutes fix" : ""})`}`, "",
       `New video:    ${files.video}`,
       `              ${plan.fps} fps (${plan.mode.name}), ${(plan.b - plan.a)} s, ${st.frames} frames, encoder ${enc}${files.scaled ? ", reduced to 4096x2048" : ""}`,
       `              taken from ${plan.ss.toFixed(2)} s to ${(plan.ss + plan.tSrc).toFixed(2)} s of the source; recording time ${new Date(plan.a * 1000).toISOString()}`,
@@ -5610,10 +5814,13 @@ ${pts}
       `  Sudden speed changes:     ${st.rawJolts} -> ${st.cleanJolts} (more than ${kmh(st.joltStep)} in a second)`,
       `  Distance / average speed: ${(st.dist / 1000).toFixed(2)} km / ${kmh(st.avg)}`, "",
       ...(plan.warns.length || plan.notes.length ? ["Notes", ...[...plan.warns, ...plan.notes].map(w => "  " + w), ""] : []),
-      "Upload",
-      "  1. Open Street View Studio and choose Upload, then select the new video.",
-      "  2. If Studio asks for GPS, or the blue line looks wrong, add the GPX under More > Upload GPX file.",
-      "  3. The video's recording time matches the GPX's first point, so Studio can line them up.", ""
+      "Publishing",
+      "  1. Add the new video and its GPX to your preferred Street View publishing tool. Dedicated publishing",
+      "     tools usually give more control than Google's basic uploader, so use one if you have it.",
+      "  2. Otherwise, use Google's Street View Studio (https://streetviewstudio.maps.google.com/) as a fallback:",
+      "     choose Upload and select the video; if it says there's no GPS, or the blue line looks wrong,",
+      "     add the GPX under More > Upload GPX file.",
+      "  3. The video's recording time matches the GPX's first point, so the two line up.", ""
     ].join("\r\n");
   }
 
@@ -5684,20 +5891,35 @@ ${pts}
     if (failure) html = `<p class="vx-error">The blue line prep stopped: ${escapeHtml(failure.message)}</p>`;
     else if (!used) html = `<p>Stopped. Nothing was saved.</p>`;
     else html = `
-      <p>✅ Ready for Street View Studio, in ${where}:</p>
+      <p>✅ Ready to publish. The files are saved on this computer, in ${where}:</p>
+      <div class="vx-inline" style="flex-wrap:wrap;margin:4px 0 8px;">
+        <button class="primary" id="vxShowFiles" title="Opens the folder with the new video selected, so you can add it and the GPX to your publishing tool">📂 Show the files in their folder</button>
+        <span class="vx-note" id="vxShowFilesMsg"></span>
+      </div>
       <ul class="vx-files">
-        <li>🎞️ <strong>${escapeHtml(files.video.split("/").pop())}</strong> · ${plan.fps} fps · ${(files.size / 1048576).toFixed(files.size > 1048576 * 10 ? 0 : 1)} MB${files.tagged ? " · tagged as 360°" : ""}${files.scaled ? " · reduced to 4096×2048 (this computer's FFmpeg can't encode larger)" : ""}</li>
-        <li>📍 <strong>${escapeHtml(files.gpx.split("/").pop())}</strong> · ${plan.stats.outPoints} points, one a second, matching the video</li>
-        <li>📝 <strong>${escapeHtml(files.report.split("/").pop())}</strong> · what was changed</li>
+        <li>🎞️ <strong>${escapeHtml(files.video.split("/").pop())}</strong> ${vxDl(files.video)} · ${plan.fps} fps · ${(files.size / 1048576).toFixed(files.size > 1048576 * 10 ? 0 : 1)} MB${files.tagged ? " · tagged as 360°" : ""}${files.scaled ? " · reduced to 4096×2048 (this computer's FFmpeg can't encode larger)" : ""}</li>
+        <li>📍 <strong>${escapeHtml(files.gpx.split("/").pop())}</strong> ${vxDl(files.gpx)} · ${plan.stats.outPoints} points, one a second, matching the video</li>
+        <li>📝 <strong>${escapeHtml(files.report.split("/").pop())}</strong> ${vxDl(files.report)} · what was changed</li>
       </ul>
-      <p><strong>To upload:</strong></p>
+      <p><strong>To publish:</strong></p>
       <ol class="vx-files">
-        <li>Open <a class="gsv-link" href="https://streetviewstudio.maps.google.com/" target="_blank" rel="noopener">Street View Studio</a>, choose <em>Upload</em> and select the video.</li>
-        <li>If Studio says the video has no GPS, or the blue line looks wrong, add the GPX: <em>More › Upload GPX file</em>.</li>
-        <li>Studio takes a while to process. If it reports “Inaccurate GPS”, check the speed chart in the report for any remaining spikes.</li>
+        <li>Add the video and its GPX from the folder above to your preferred Street View publishing tool. Dedicated publishing tools usually give you more control and more features than Google's basic uploader, so use one if you have it. There's no need to download the files first: <strong>⬇</strong> just makes an extra copy in your Downloads folder.</li>
+        <li>As a fallback, use Google's <a class="gsv-link" href="https://streetviewstudio.maps.google.com/" target="_blank" rel="noopener">Street View Studio</a>: choose <em>Upload</em> and select the video. If it says the video has no GPS, or the blue line looks wrong, add the GPX under <em>More › Upload GPX file</em>.</li>
+        <li>If the upload is rejected for “Inaccurate GPS” or “Jumpy GPS”, check the speed chart in the report for any remaining spikes.</li>
       </ol>`;
     $("vxDoneMsg").innerHTML = html;
     vxShow("vxStepDone");
+    const show = $("vxShowFiles");
+    if (show) show.addEventListener("click", async () => {
+      try {
+        await vxApi(`/api/openfolder?path=${encodeURIComponent(files.video)}`, { method: "POST" });
+        $("vxShowFilesMsg").textContent = "Opened (it may be behind this window).";
+      } catch (err) { $("vxShowFilesMsg").textContent = `Couldn't open it: ${err.message}`; }
+    });
+  }
+  // A download link for one of the blue line files (the local helper streams it)
+  function vxDl(rel) {
+    return `<a class="gsv-link" download href="/api/download?path=${encodeURIComponent(rel)}&token=${encodeURIComponent(vx.token)}" title="Download a copy">⬇ Download</a>`;
   }
   $("vxPrepMake").addEventListener("click", vxPrepRun);
 
@@ -5710,7 +5932,7 @@ ${pts}
   // sync points the user pins.
   // =========================================================================
   function vxHandPath(g) {
-    const key = `${vx.gpxShift.dLat},${vx.gpxShift.dLon}`;
+    const key = JSON.stringify(vx.gpxShift) + "|" + (vx.hand.shape ? vx.hand.shapeVer : "file");
     if (vx.hand.path && vx.hand.pathKey === key) return vx.hand.path;
     const P = g.points.filter((p, i, a) => !i || haversine(a[i - 1].lat, a[i - 1].lon, p.lat, p.lon) > 0.05);
     const lat0 = P[0].lat, lon0 = P[0].lon, mLat = 111320, mLon = 111320 * Math.cos(lat0 * Math.PI / 180);
@@ -5789,7 +6011,7 @@ ${pts}
 
   function vxHandDefaultStart() {
     const v = vx.video;
-    return Math.round(v && v.recorded ? v.recorded : vx.gpxRaw.start);
+    return Math.round(v && v.recorded ? v.recorded : vx.gpxRaw && !vx.hand.shape ? vx.gpxRaw.start : Date.now() / 1000);
   }
 
   function vxHandTrack(g) {
@@ -5800,7 +6022,12 @@ ${pts}
     const Wc = [0];
     for (let i = 0; i < n; i++) Wc.push(Wc[i] + w[i]);
     const cumW = t => { const i = Math.min(n - 1, Math.max(0, Math.floor(t))); return Wc[i] + w[i] * (Math.min(t, n) - i); };
-    const pins = vx.hand.pins.map(p => ({ r: p.vt * K, s: p.s })).filter(p => p.r > 0 && p.r < D).sort((a, b) => a.r - b.r);
+    // Pins are places, so they stay put when the route is edited; each is found on the path as it is now.
+    // One that no longer fits (a later moment but further back along the route) is left out, and counted.
+    const sorted = vx.hand.pins.map(p => ({ r: p.vt * K, s: vxPathNearest(path, p.lat, p.lon).s })).filter(p => p.r > 0 && p.r < D).sort((a, b) => a.r - b.r);
+    const pins = [];
+    sorted.forEach(p => { if (!pins.length || p.s > pins[pins.length - 1].s) pins.push(p); });
+    vx.hand.unused = sorted.length - pins.length;
     const anchors = [{ r: 0, s: 0 }, ...pins, { r: D, s: path.L }];
     const sAt = t => {
       let k = 0;
@@ -5817,7 +6044,7 @@ ${pts}
     let top = 0;
     for (let i = 1; i < points.length; i++) top = Math.max(top, haversine(points[i - 1].lat, points[i - 1].lon, points[i].lat, points[i].lon) / Math.max(0.01, points[i].t - points[i - 1].t));
     vx.hand.T0 = T0;
-    vx.hand.info = { L: path.L, D, top, avg: path.L / D, stops: mw.stops, stopSecs: mw.stopSecs, motion: mw.used, pins: pins.length };
+    vx.hand.info = { L: path.L, D, top, avg: path.L / D, stops: mw.stops, stopSecs: mw.stopSecs, motion: mw.used, pins: pins.length, unused: vx.hand.unused };
     const out = gpxFromPoints(points);
     out.hand = true;
     return out;
@@ -5839,16 +6066,30 @@ ${pts}
   function vxHandUi() {
     const on = !!vx.hand.on;
     $("vxHandPanel").style.display = on ? "" : "none";
+    $("vxHandDrawn").disabled = !!(vx.traceOnly || vx.hand.shape); // a route drawn or edited here has no real times
+    // Matching the speed shares out the route's length over time, so it needs a route
+    if (!vx.motionJob) $("vxMotionBtn").disabled = !vxHasTrack();
+    if (!vxHasTrack()) $("vxMotionState").textContent = "Available once there's a route.";
+    else if (!vx.hand.motion && /^Available once/.test($("vxMotionState").textContent)) $("vxMotionState").textContent = "Not done yet: the track moves at a steady speed.";
     $("vxOffset").disabled = on;
     if (on) $("vxOffset").value = 0;
     $("vxCleanGps").disabled = on;
+    if (on && vx.video && !vxHasTrack()) {
+      $("vxHandStart").value = vxLocalInput(vx.hand.start !== null ? vx.hand.start : vxHandDefaultStart());
+      $("vxHandStartNote").textContent = vx.video.recorded ? "from the camera's clock" : "⚠ not stored in the video: please set it";
+      $("vxSyncState").textContent = "Nothing traced yet.";
+      $("vxHandInfo").textContent = "";
+      return;
+    }
     if (!on || !vx.video || !vx.hand.info) return;
     const h = vx.hand.info;
     $("vxHandStart").value = vxLocalInput(vx.hand.T0);
-    $("vxHandStartNote").textContent = `${fmtUtc(vx.hand.T0)} · ${vx.hand.start !== null ? "set by you" : vx.video.recorded ? "from the camera's clock" : "from the GPX file"}`;
-    $("vxSyncState").textContent = vx.hand.pins.length ? `${vx.hand.pins.length} pinned` : "None. Two or three on a long walk make the timing much more accurate.";
+    $("vxHandStartNote").textContent = `${fmtUtc(vx.hand.T0)} · ${vx.hand.start !== null ? "set by you" : vx.video.recorded ? "from the camera's clock" : vx.hand.shape ? "⚠ not stored in the video: please set it" : "from the GPX file"}`;
+    $("vxSyncState").textContent = (vx.hand.shape ? `Route: ${vx.hand.shape.length} point${vx.hand.shape.length === 1 ? "" : "s"}. ` : "") +
+      (vx.hand.pins.length ? `${vx.hand.pins.length} moment${vx.hand.pins.length === 1 ? "" : "s"} pinned.` : "No moments pinned. Two or three on a long walk make the timing much more accurate.");
     const limit = PREP_MODES[vxModeKeyForSpeed(h.avg * 3.6)].limit;
     $("vxHandInfo").innerHTML = escapeHtml(`Timed track: ${vxHandSummary()}. Average ${(h.avg * 3.6).toFixed(1)} km/h, top ${(h.top * 3.6).toFixed(1)} km/h.`) +
+      (h.unused ? `<br><span style="color:#fbbf24">⚠ ${h.unused} pinned moment${h.unused === 1 ? " doesn't" : "s don't"} fit the route's order since it was edited, so ${h.unused === 1 ? "it's" : "they're"} ignored. Check them in the editor.</span>` : "") +
       (h.top > limit * 0.9 || h.top > h.avg * 4 + 1 ? `<br><span style="color:#fbbf24">⚠ ${escapeHtml(`The top speed is high: check the sync points and the start time, or that the drawn route is the length you walked.`)}</span>` : "");
   }
 
@@ -5896,66 +6137,394 @@ ${pts}
       $("vxMotionState").textContent = `Couldn't measure the video: ${err.message}`;
     }
     $("vxMotionBarWrap").style.display = "none";
-    btn.disabled = false;
+    btn.disabled = !vxHasTrack();
     vx.motionJob = null;
   }
   $("vxMotionBtn").addEventListener("click", vxMotionRun);
 
-  // ---- Sync points: pin moments in the video to places on the track ----
-  const vs = { map: null, line: null, dot: null, sel: null, pinLayer: null, selS: null, t: 0, gen: 0, timer: null, url: null };
+
+  // ---- 🔍 Check the points: every point of a recorded GPX, to remove or drag any that are plainly wrong ----
+  const vq = { map: null, layer: null, handle: null, sel: null, undo: [], idxs: [] };
+  function vxPtsUi() {
+    const show = vxHasTrack() && !vx.hand.on;
+    $("vxPtsBtn").style.display = show ? "" : "none";
+    const ed = vx.ptEdits, n = ed ? ed.removed.size + ed.moved.size : 0;
+    $("vxPtsState").style.display = show && n ? "" : "none";
+    if (show && n) $("vxPtsState").textContent = `Points checked: ${ed.removed.size} removed, ${ed.moved.size} moved by you.`;
+  }
+  function vxPtsSnapshot() {
+    vq.undo.push({ removed: new Set(vx.ptEdits.removed), moved: new Map(vx.ptEdits.moved) });
+    if (vq.undo.length > 100) vq.undo.shift();
+    $("vxPtsUndo").disabled = false;
+  }
+  function vxPtsShown() { // every recorded point, where it shows now (after any move, resize or turn)
+    const raw = vx.gpxRaw.points, a0 = raw[0], ed = vx.ptEdits;
+    return raw.map((p, i) => ({ i, removed: ed.removed.has(i), ...mvXform(ed.moved.get(i) || p, a0, vx.gpxShift) }));
+  }
+  function vxPtsDraw(fit) {
+    const pts = vxPtsShown(), live = pts.filter(p => !p.removed);
+    // Which points the automatic clean-up would drop anyway (impossible speeds), to show in red
+    const limit = PREP_MODES[vxModeKeyForSpeed(gpxTypicalSpeed(vx.gpxShifted) * 3.6)].limit;
+    const kept = new Set(vxRemoveSpikes(live.map(p => ({ ...p, t: vx.gpxRaw.points[p.i].t })), limit).kept.map(p => p.i));
+    vq.layer.clearLayers();
+    L.polyline(live.map(p => [p.lat, p.lon]), { color: "#f97316", weight: 2, opacity: 0.8, interactive: false }).addTo(vq.layer);
+    const [s0, s1] = vq.sel ? [Math.min(vq.sel.a, vq.sel.b), Math.max(vq.sel.a, vq.sel.b)] : [-1, -2];
+    pts.forEach(p => {
+      const inSel = p.i >= s0 && p.i <= s1, spike = !p.removed && !kept.has(p.i);
+      const m = L.circleMarker([p.lat, p.lon], {
+        renderer: vq.canvas, radius: inSel ? 5 : 3.5, weight: p.removed ? 1 : 1.5,
+        color: inSel ? "#fbbf24" : p.removed ? "#9ca3af" : spike ? "#f87171" : "#ffffff",
+        fillColor: p.removed ? "#111827" : spike ? "#ef4444" : vx.ptEdits.moved.has(p.i) ? "#22c55e" : "#f97316", fillOpacity: p.removed ? 0.3 : 1
+      });
+      m.on("click", e => { L.DomEvent.stop(e); vxPtsSelect(p.i, e.originalEvent && e.originalEvent.shiftKey); });
+      m.addTo(vq.layer);
+    });
+    // One draggable handle, on a single selected point that's still in use
+    if (vq.handle) { vq.handle.remove(); vq.handle = null; }
+    if (vq.sel && vq.sel.a === vq.sel.b && !pts[vq.sel.a].removed) {
+      const p = pts[vq.sel.a];
+      vq.handle = L.marker([p.lat, p.lon], { draggable: true, keyboard: false, zIndexOffset: 1000, title: "Drag onto the path",
+        icon: L.divIcon({ className: "vx-pt-handle", iconSize: [16, 16] }) }).addTo(vq.map);
+      vq.handle.on("dragstart", vxPtsSnapshot);
+      vq.handle.on("dragend", () => {
+        const q = vq.handle.getLatLng();
+        vx.ptEdits.moved.set(p.i, mvInverse({ lat: q.lat, lon: q.lng }, vx.gpxRaw.points[0], vx.gpxShift));
+        vxPtsChanged();
+      });
+    }
+    const nSel = vq.sel ? s1 - s0 + 1 : 0, selRemoved = vq.sel ? pts.slice(s0, s1 + 1).filter(p => p.removed).length : 0;
+    $("vxPtsRemove").disabled = !nSel || selRemoved === nSel;
+    $("vxPtsRestore").disabled = !selRemoved;
+    if (vq.sel) {
+      const t0 = vx.gpxRaw.points[s0].t, t1 = vx.gpxRaw.points[s1].t;
+      $("vxPtsSel").textContent = nSel === 1 ? `Point ${s0 + 1} of ${pts.length}, recorded ${fmtUtc(t0)}${pts[s0].removed ? " (removed)" : ". Drag the yellow handle to move it."}`
+        : `Points ${s0 + 1} to ${s1 + 1} selected (${nSel}, ${Math.round(t1 - t0)} s of the recording).`;
+    } else $("vxPtsSel").textContent = "Nothing selected. Click a point; shift-click another to select a stretch.";
+    const spikes = live.length - kept.size;
+    $("vxPtsInfo").textContent = `${pts.length} points: ${vx.ptEdits.removed.size} removed and ${vx.ptEdits.moved.size} moved by you` +
+      `${spikes ? `; ${spikes} more in red will be removed automatically` : ""}.`;
+    if (fit) vq.map.fitBounds(L.latLngBounds(live.map(p => [p.lat, p.lon])), { padding: [20, 20], maxZoom: 19 });
+  }
+  function vxPtsSelect(i, extend) {
+    vq.sel = extend && vq.sel ? { a: vq.sel.a, b: i } : { a: i, b: i };
+    vxPtsDraw(false);
+  }
+  function vxPtsChanged() {
+    vx.hand.path = null; vx.hand.pathKey = null;
+    vxApplyTrack();
+    vxPtsDraw(false);
+  }
+  function vxPtsOpen() {
+    if (!vxHasTrack()) return;
+    vxShow("vxStepPts");
+    vq.undo = []; vq.sel = null;
+    $("vxPtsUndo").disabled = true;
+    if (!vq.map) {
+      vq.map = L.map("vxPtsMap", { zoomControl: true, attributionControl: true, doubleClickZoom: false });
+      vq.canvas = L.canvas({ padding: 0.3, tolerance: 6 });
+      const sat = L.tileLayer(SAT_URL, { maxZoom: 21, maxNativeZoom: 19, attribution: "Imagery © Esri" });
+      const osm = L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 21, maxNativeZoom: 19, attribution: "© OpenStreetMap contributors" });
+      sat.addTo(vq.map);
+      L.control.layers({ "Satellite": sat, "Map": osm }, null, { position: "topright" }).addTo(vq.map);
+      vq.layer = L.layerGroup().addTo(vq.map);
+      vq.map.on("click", () => { vq.sel = null; vxPtsDraw(false); });
+    }
+    setTimeout(() => { vq.map.invalidateSize(); vxPtsDraw(true); }, 50);
+  }
+  function vxPtsSelRange() { return vq.sel ? [Math.min(vq.sel.a, vq.sel.b), Math.max(vq.sel.a, vq.sel.b)] : null; }
+  $("vxPtsRemove").addEventListener("click", () => {
+    const r = vxPtsSelRange(); if (!r) return;
+    const live = vx.gpxRaw.points.length - vx.ptEdits.removed.size;
+    let n = 0; for (let i = r[0]; i <= r[1]; i++) if (!vx.ptEdits.removed.has(i)) n++;
+    if (live - n < 2) { $("vxPtsSel").textContent = "⚠ At least two points must stay."; return; }
+    vxPtsSnapshot();
+    for (let i = r[0]; i <= r[1]; i++) { vx.ptEdits.removed.add(i); vx.ptEdits.moved.delete(i); }
+    vxPtsChanged();
+  });
+  $("vxPtsRestore").addEventListener("click", () => {
+    const r = vxPtsSelRange(); if (!r) return;
+    vxPtsSnapshot();
+    for (let i = r[0]; i <= r[1]; i++) vx.ptEdits.removed.delete(i);
+    vxPtsChanged();
+  });
+  $("vxPtsUndo").addEventListener("click", () => {
+    const u = vq.undo.pop(); if (!u) return;
+    vx.ptEdits.removed = u.removed; vx.ptEdits.moved = u.moved;
+    $("vxPtsUndo").disabled = !vq.undo.length;
+    vxPtsChanged();
+  });
+  $("vxPtsReset").addEventListener("click", () => {
+    if (!vx.ptEdits.removed.size && !vx.ptEdits.moved.size) return;
+    vxPtsSnapshot();
+    vx.ptEdits = { removed: new Set(), moved: new Map() };
+    vxPtsChanged();
+  });
+  document.addEventListener("keydown", e => {
+    if (!$("vxStepPts").classList.contains("active") || !vxModal.classList.contains("open")) return;
+    if (/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName)) return;
+    if ((e.ctrlKey || e.metaKey) && !e.shiftKey && e.key.toLowerCase() === "z") { e.preventDefault(); e.stopPropagation(); $("vxPtsUndo").click(); }
+    else if (e.key === "Delete" || e.key === "Backspace") { e.preventDefault(); $("vxPtsRemove").click(); }
+  }, true);
+  $("vxPtsBtn").addEventListener("click", vxPtsOpen);
+  $("vxPtsDone").addEventListener("click", () => { vxShow("vxStepSettings"); vxFillSettings(); });
+
+  // ---- The route editor: draw or adjust the route (shape points), and pin moments in the video to places on it ----
+  const vs = { map: null, line: null, dot: null, sel: null, pinLayer: null, vLayer: null, selS: null, selV: null, t: 0, gen: 0, timer: null, url: null, undo: [], tool: "pin" };
+  const SAT_URL = "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}";
+
+  // Douglas–Peucker, in metres: a long drawn or interpolated track becomes a handful of editable points
+  function vxSimplify(pts, tol) {
+    if (pts.length < 3) return pts.slice();
+    const lat0 = pts[0].lat, mLon = 111320 * Math.cos(lat0 * Math.PI / 180);
+    const xy = pts.map(p => [(p.lon - pts[0].lon) * mLon, (p.lat - lat0) * 111320]);
+    const keep = new Array(pts.length).fill(false);
+    keep[0] = keep[pts.length - 1] = true;
+    const stack = [[0, pts.length - 1]];
+    while (stack.length) {
+      const [i, j] = stack.pop();
+      const [ax, ay] = xy[i], [bx, by] = xy[j], dx = bx - ax, dy = by - ay, L2 = dx * dx + dy * dy;
+      let best = -1, bd = tol;
+      for (let k = i + 1; k < j; k++) {
+        const [px, py] = xy[k];
+        const t = L2 ? Math.max(0, Math.min(1, ((px - ax) * dx + (py - ay) * dy) / L2)) : 0;
+        const d = Math.hypot(px - ax - t * dx, py - ay - t * dy);
+        if (d > bd) { bd = d; best = k; }
+      }
+      if (best > 0) { keep[best] = true; stack.push([i, best], [best, j]); }
+    }
+    return pts.filter((_, k) => keep[k]).map(p => ({ lat: p.lat, lon: p.lon }));
+  }
+  // The first edit of a loaded GPX turns it into editable points (with any move, resize or turn built in)
+  function vxEnsureShape() {
+    if (vx.hand.shape) return;
+    vx.hand.shape = vxSimplify(vx.gpxShifted.points, 1.5);
+    vx.gpxShift = { dLat: 0, dLon: 0, scale: 1, rot: 0, lonK: null };
+    vx.hand.shapeVer++;
+  }
+  function vxEditSnapshot() {
+    vs.undo.push({ shape: vx.hand.shape ? vx.hand.shape.map(p => ({ ...p })) : null, pins: vx.hand.pins.map(p => ({ ...p })), shift: { ...vx.gpxShift } });
+    if (vs.undo.length > 100) vs.undo.shift();
+    $("vxShapeUndo").disabled = false;
+  }
+  function vxEdited() {
+    vx.hand.shapeVer++;
+    vxApplyTrack();
+    vxSyncDraw();
+    vxSyncSeek(vs.t, true);
+  }
+  function vxSetTool(tool) {
+    if (tool === "pin" && !vxHasTrack()) tool = "draw"; // moments are pinned along a route, so draw it first
+    vs.tool = tool;
+    document.querySelector(`input[name="vxTool"][value="${tool}"]`).checked = true;
+    $("vxStepSync").classList.toggle("tool-draw", tool === "draw");
+    $("vxStepSync").classList.toggle("tool-pin", tool === "pin");
+    $("vxSyncHelp").innerHTML = tool === "draw"
+      ? "<strong>Step 1:</strong> plot the whole route. Click the map to add a point to the <strong>end</strong> of the route; click the line to add a bend, drag a point to move it, and double-click a point to remove it. On a curve, add a few points to follow it. When the orange route reaches the end of the walk, go to <strong>2 · Pin moments</strong>."
+      : "<strong>Step 2:</strong> find a moment in the video you can place on the map, such as reaching a gate, a bridge, or a corner. Click that spot on the orange line, then <strong>Pin</strong>. The track passes through every pinned spot at exactly that moment. The blue dot shows where the track currently puts you. To change the route, go back to step 1.";
+    if (vs.map) vxSyncDraw();
+  }
+  document.querySelectorAll('input[name="vxTool"]').forEach(r => r.addEventListener("change", () => vxSetTool(r.value)));
+
   function vxSyncOpen() {
     if (!vx.hand.on || !vx.video) return;
     vxShow("vxStepSync");
-    const path = vx.hand.path, v = vx.video;
-    const sl = $("vxSyncSlider");
+    const v = vx.video, sl = $("vxSyncSlider");
     sl.max = v.duration.toFixed(2);
     sl.step = v.fps > 0 ? (1 / v.fps).toFixed(4) : "0.1";
+    vs.undo = [];
+    $("vxShapeUndo").disabled = true;
+    vxSetTool(vxHasTrack() ? "pin" : "draw");
+    $("vxPinNew").checked = false;
     if (!vs.map) {
-      vs.map = L.map("vxSyncMap", { zoomControl: true, attributionControl: true });
-      const sat = L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}", { maxZoom: 21, maxNativeZoom: 19, attribution: "Imagery © Esri" });
+      vs.map = L.map("vxSyncMap", { zoomControl: true, attributionControl: true, doubleClickZoom: false });
+      const sat = L.tileLayer(SAT_URL, { maxZoom: 21, maxNativeZoom: 19, attribution: "Imagery © Esri" });
       const osm = L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 21, maxNativeZoom: 19, attribution: "© OpenStreetMap contributors" });
       sat.addTo(vs.map);
       L.control.layers({ "Satellite": sat, "Map": osm }, null, { position: "topright" }).addTo(vs.map);
       vs.line = L.polyline([], { color: "#f97316", weight: 5, className: "vx-path" }).addTo(vs.map);
+      vs.vLayer = L.layerGroup().addTo(vs.map);
       vs.pinLayer = L.layerGroup().addTo(vs.map);
-      vs.dot = L.circleMarker([0, 0], { radius: 7, color: "#fff", weight: 2, fillColor: "#3b82f6", fillOpacity: 1, interactive: false }).addTo(vs.map);
+      vs.dot = L.circleMarker([0, 0], { radius: 7, color: "#fff", weight: 2, fillColor: "#3b82f6", fillOpacity: 1, interactive: false });
       vs.sel = L.circleMarker([0, 0], { radius: 9, color: "#111", weight: 2, fillColor: "#f97316", fillOpacity: 1, interactive: false });
-      vs.map.on("click", e => {
-        const near = vxPathNearest(vx.hand.path, e.latlng.lat, e.latlng.lng);
-        vs.selS = near.s;
-        const q = vxPathAt(vx.hand.path, near.s);
-        vs.sel.setLatLng([q.lat, q.lon]).addTo(vs.map);
-        $("vxSyncPin").disabled = false;
-        $("vxSyncHint").textContent = `${vxFmtDist(near.s)} along the track.`;
-      });
+      vs.map.on("click", vxSyncMapClick);
+      vs.line.on("click", e => { L.DomEvent.stop(e); vxSyncMapClick(e, true); });
       sl.addEventListener("input", () => vxSyncSeek(parseFloat(sl.value)));
       document.querySelectorAll(".vx-sync-steps button").forEach(b => b.addEventListener("click", () =>
         vxSyncSeek(Math.min(vx.video.duration, Math.max(0, vs.t + Number(b.dataset.step) / vxPrepK())))));
     }
-    vs.line.setLatLngs(path.lat.map((la, i) => [la, path.lon[i]]));
-    vs.selS = null; vs.sel.remove();
-    $("vxSyncPin").disabled = true;
-    $("vxSyncHint").textContent = "Click the orange line where you were.";
     setTimeout(() => {
       vs.map.invalidateSize();
-      vs.map.fitBounds(vs.line.getBounds(), { padding: [20, 20], maxZoom: 18 });
+      if (vxHasTrack()) vs.map.fitBounds(L.latLngBounds(vx.hand.path.lat.map((la, i) => [la, vx.hand.path.lon[i]])), { padding: [20, 20], maxZoom: 18 });
+      else if (typeof map !== "undefined" && map && map.getCenter) vs.map.setView(map.getCenter(), Math.max(15, map.getZoom())); // where the main map is
+      else vs.map.setView([20, 0], 2);
       vxSyncDraw();
-      vxSyncSeek(vs.t);
+      vxSyncSeek(vs.t, true);
     }, 50);
   }
-  function vxSyncSeek(t) {
+
+  // Map clicks: in Draw, add to the end (or bend the line where it's clicked); in Pin, choose a spot on the route
+  function vxSyncMapClick(e, onLine) {
+    const ll = e.latlng;
+    if (vs.tool === "draw") {
+      vxEditSnapshot();
+      vxEnsureShape();
+      const sh = vx.hand.shape;
+      if (onLine && sh.length >= 2) {
+        // Insert into the segment of the drawn points nearest the click
+        const lat0 = sh[0].lat, mLon = 111320 * Math.cos(lat0 * Math.PI / 180);
+        const P = q => [(q.lon - sh[0].lon) * mLon, (q.lat - lat0) * 111320], [cx, cy] = P({ lat: ll.lat, lon: ll.lng });
+        let best = 0, bd = Infinity;
+        for (let k = 0; k < sh.length - 1; k++) {
+          const [ax, ay] = P(sh[k]), [bx, by] = P(sh[k + 1]), dx = bx - ax, dy = by - ay, L2 = dx * dx + dy * dy;
+          const t = L2 ? Math.max(0, Math.min(1, ((cx - ax) * dx + (cy - ay) * dy) / L2)) : 0;
+          const d = Math.hypot(cx - ax - t * dx, cy - ay - t * dy);
+          if (d < bd) { bd = d; best = k; }
+        }
+        sh.splice(best + 1, 0, { lat: ll.lat, lon: ll.lng });
+        vs.selV = best + 1;
+      } else {
+        sh.push({ lat: ll.lat, lon: ll.lng });
+        vs.selV = sh.length - 1;
+        if ($("vxPinNew").checked) {
+          // Each moment can be pinned once, and later points need later moments: pin, then move the video on
+          const vt = Math.round(vs.t * 1000) / 1000;
+          const latest = vx.hand.pins.reduce((m, p) => Math.max(m, p.vt), -1);
+          if (vt > latest + 0.05) {
+            vx.hand.pins.push({ vt, lat: ll.lat, lon: ll.lng });
+            const next = Math.min(vx.video.duration, vt + (parseFloat($("vxPinStep").value) || 5) / vxPrepK());
+            vxEdited();
+            vxSyncSeek(next);
+            return;
+          }
+          vxEdited();
+          $("vxSyncInfo").textContent = `⚠ Point added but not pinned: the video is at or before your last pinned moment (${vxFmtClock(latest)}). Move the video on, or untick the option.`;
+          return;
+        }
+      }
+      vxEdited();
+      return;
+    }
+    if (!vxHasTrack()) return;
+    const near = vxPathNearest(vx.hand.path, ll.lat, ll.lng);
+    vs.selS = near.s;
+    const q = vxPathAt(vx.hand.path, near.s);
+    vs.sel.setLatLng([q.lat, q.lon]).addTo(vs.map);
+    $("vxSyncPin").disabled = false;
+    $("vxSyncHint").textContent = `${vxFmtDist(near.s)} along the route.`;
+  }
+
+  // The same for the move / resize / turn window
+  $("mvMaxBtn").addEventListener("click", () => {
+    const m = $("mvMaxBtn").parentElement, big = m.classList.toggle("vx-big");
+    if (!big) { m.style.width = ""; m.style.height = ""; }
+    m.classList.toggle("vx-sized", big);
+    $("mvMaxBtn").textContent = big ? "⤡" : "⤢";
+    $("mvMaxBtn").title = big ? "Back to the normal size" : "Make this window fill the screen (or drag its bottom-right corner to resize it)";
+    setTimeout(() => { if (vt.map) vt.map.invalidateSize(); }, 60);
+  });
+  if (window.ResizeObserver) new ResizeObserver(() => {
+    const m = $("mvMaxBtn").parentElement;
+    m.classList.toggle("vx-sized", m.classList.contains("vx-big") || !!m.style.height);
+    if (vt && vt.map) vt.map.invalidateSize();
+  }).observe($("mvMaxBtn").parentElement);
+  // A bigger window: the button fills the screen; dragging the corner also works. Maps and the 360° view follow the new size.
+  $("vxMaxBtn").addEventListener("click", () => {
+    const m = $("vxMaxBtn").parentElement, big = m.classList.toggle("vx-big");
+    if (!big) { m.style.width = ""; m.style.height = ""; }
+    m.classList.toggle("vx-sized", big);
+    setTimeout(() => { if (vs.map) vs.map.invalidateSize(); vxPanoRender(); }, 60);
+    $("vxMaxBtn").textContent = big ? "⤡" : "⤢";
+    $("vxMaxBtn").title = big ? "Back to the normal size" : "Make this window fill the screen (or drag its bottom-right corner to resize it)";
+  });
+  if (window.ResizeObserver) new ResizeObserver(() => {
+    const m = $("vxMaxBtn").parentElement;
+    m.classList.toggle("vx-sized", m.classList.contains("vx-big") || !!m.style.height); // dragged corner sets a height
+    if (vs.map) vs.map.invalidateSize();
+    if (vt && vt.map) vt.map.invalidateSize();
+    if (vq.map) vq.map.invalidateSize();
+    if (typeof vxPanoRender === "function") vxPanoRender();
+  }).observe($("vxMaxBtn").parentElement);
+
+  // ---- The video frame in 360°: drag to look around, scroll to zoom (or flat, the whole panorama at once) ----
+  const vp = { on: true, r: null, scene: null, cam: null, mat: null, mesh: null, tex: null, yaw: 0, pitch: 0, fov: 80, drag: null };
+  function vxPanoInit() {
+    if (vp.r) return true;
+    if (typeof THREE === "undefined") return false;
+    try {
+      vp.r = new THREE.WebGLRenderer({ antialias: true });
+      vp.r.setPixelRatio(Math.min(2, window.devicePixelRatio || 1));
+    } catch (_) { vp.r = null; return false; }
+    vp.scene = new THREE.Scene();
+    vp.cam = new THREE.PerspectiveCamera(vp.fov, 2, 0.1, 1000);
+    const geo = new THREE.SphereGeometry(500, 64, 40);
+    geo.scale(-1, 1, 1);
+    vp.mat = new THREE.MeshBasicMaterial({ color: 0xffffff });
+    vp.mesh = new THREE.Mesh(geo, vp.mat);
+    vp.mesh.rotation.y = Math.PI; // the middle of the panorama straight ahead at yaw 0
+    vp.scene.add(vp.mesh);
+    const el = $("vxSyncPano");
+    el.appendChild(vp.r.domElement);
+    el.addEventListener("pointerdown", e => { vp.drag = { x: e.clientX, y: e.clientY, yaw: vp.yaw, pitch: vp.pitch }; el.setPointerCapture(e.pointerId); el.style.cursor = "grabbing"; });
+    el.addEventListener("pointermove", e => {
+      if (!vp.drag) return;
+      const k = vp.fov / Math.max(1, el.clientHeight);
+      vp.yaw = vp.drag.yaw - (e.clientX - vp.drag.x) * k;
+      vp.pitch = Math.max(-85, Math.min(85, vp.drag.pitch + (e.clientY - vp.drag.y) * k));
+      vxPanoRender();
+    });
+    const up = () => { vp.drag = null; el.style.cursor = "grab"; };
+    el.addEventListener("pointerup", up); el.addEventListener("pointercancel", up);
+    el.addEventListener("wheel", e => { e.preventDefault(); vp.fov = Math.max(30, Math.min(110, vp.fov + e.deltaY * 0.05)); vxPanoRender(); }, { passive: false });
+    return true;
+  }
+  function vxPanoRender() {
+    if (!vp.r) return;
+    const el = $("vxSyncPano"), w = el.clientWidth || 560, h = el.clientHeight || 280;
+    vp.r.setSize(w, h, false);
+    vp.cam.aspect = w / h; vp.cam.fov = vp.fov; vp.cam.updateProjectionMatrix();
+    const phi = THREE.MathUtils.degToRad(90 - vp.pitch), th = THREE.MathUtils.degToRad(vp.yaw);
+    vp.cam.lookAt(new THREE.Vector3(Math.sin(phi) * Math.cos(th), Math.cos(phi), Math.sin(phi) * Math.sin(th)));
+    vp.r.render(vp.scene, vp.cam);
+  }
+  function vxPanoShow(img) {
+    if (!vp.on || !vxPanoInit()) { $("vxSyncImg").parentElement.classList.remove("pano"); return; }
+    if (vp.tex) vp.tex.dispose();
+    vp.tex = new THREE.Texture(img);
+    if ("colorSpace" in vp.tex && THREE.SRGBColorSpace) vp.tex.colorSpace = THREE.SRGBColorSpace;
+    vp.tex.needsUpdate = true;
+    vp.mat.map = vp.tex; vp.mat.needsUpdate = true;
+    $("vxSyncImg").parentElement.classList.add("pano");
+    vxPanoRender();
+  }
+  $("vxSyncView").addEventListener("click", () => {
+    vp.on = !vp.on;
+    $("vxSyncView").textContent = vp.on ? "▭ Flat" : "🌐 360°";
+    if (vp.on && $("vxSyncImg").complete && $("vxSyncImg").naturalWidth) vxPanoShow($("vxSyncImg"));
+    else $("vxSyncImg").parentElement.classList.remove("pano");
+    vs.url && vp.on && vxSyncSeek(vs.t); // a sharper frame for looking around
+  });
+  $("vxSyncImg").addEventListener("load", () => { if (vp.on) vxPanoShow($("vxSyncImg")); });
+
+  function vxSyncSeek(t, quiet) {
     vs.t = t;
     $("vxSyncSlider").value = t;
     const K = vxPrepK(), r = t * K;
-    $("vxSyncTime").textContent = `Video ${vxFmtClock(t)}${K !== 1 ? ` · ${vxFmtClock(r)} into the walk` : ""} · ${new Date((vx.hand.T0 + r) * 1000).toLocaleTimeString()}`;
-    const st = gpxStateAtTime(r);
-    vs.dot.setLatLng([st.lat, st.lon]);
+    const T0 = vx.hand.T0 !== undefined && vxHasTrack() ? vx.hand.T0 : (vx.hand.start !== null ? vx.hand.start : vxHandDefaultStart());
+    $("vxSyncTime").textContent = `Video ${vxFmtClock(t)}${K !== 1 ? ` · ${vxFmtClock(r)} into the walk` : ""} · ${new Date((T0 + r) * 1000).toLocaleTimeString()}`;
+    if (vxHasTrack()) {
+      const st = gpxStateAtTime(r);
+      vs.dot.setLatLng([st.lat, st.lon]).addTo(vs.map);
+    } else vs.dot.remove();
+    if (quiet && vs.url && vs.lastT === t) return;
+    vs.lastT = t;
     clearTimeout(vs.timer);
     vs.timer = setTimeout(async () => {
       const gen = ++vs.gen;
       $("vxSyncLoading").style.display = "";
+      $("vxSyncLoading").textContent = "Loading…";
       try {
-        const res = await vxApi(`/api/frame?id=${vx.video.id}&t=${t.toFixed(3)}&small=1`);
+        const last = Math.max(0, vx.video.duration - (vx.video.fps > 0 ? 1.5 / vx.video.fps : 0.1)); // the very end has no frame
+        const res = await vxApi(`/api/frame?id=${vx.video.id}&t=${Math.min(t, last).toFixed(3)}&small=${vp.on ? 2 : 1}`);
         const blob = await res.blob();
         if (gen !== vs.gen) return;
         if (vs.url) URL.revokeObjectURL(vs.url);
@@ -5968,68 +6537,191 @@ ${pts}
     }, 180);
   }
   function vxFmtClock(sec) {
-    sec = Math.max(0, sec);
+    sec = Math.round(Math.max(0, sec) * 10) / 10;
     const h = Math.floor(sec / 3600), m = Math.floor(sec / 60) % 60, s = sec % 60;
     return (h ? `${h}:${String(m).padStart(2, "0")}` : `${m}`) + `:${s < 10 ? "0" : ""}${s.toFixed(1)}`;
   }
+
   function vxSyncDraw() {
+    const has = vxHasTrack(), path = has ? vx.hand.path : null;
+    vs.line.setLatLngs(has ? path.lat.map((la, i) => [la, path.lon[i]]) : (vx.hand.shape || []).map(q => [q.lat, q.lon]));
+    // Editable points, in Draw
+    vs.vLayer.clearLayers();
+    const sh = vx.hand.shape;
+    if (vs.tool === "draw" && sh) {
+      const pinned = new Set(vx.hand.pins.map(p => `${p.lat.toFixed(7)},${p.lon.toFixed(7)}`));
+      sh.forEach((q, k) => {
+        const m = L.marker([q.lat, q.lon], {
+          draggable: true, keyboard: false, title: `Point ${k + 1}: drag to move, double-click to remove`,
+          icon: L.divIcon({ className: `vx-vertex${k === vs.selV ? " sel" : ""}${pinned.has(`${q.lat.toFixed(7)},${q.lon.toFixed(7)}`) ? " pinned" : ""}`, iconSize: [14, 14] })
+        });
+        m.on("click", e => { L.DomEvent.stop(e); vs.selV = k; $("vxShapeDelete").disabled = false; vxSyncDraw(); });
+        m.on("dblclick", e => { L.DomEvent.stop(e); vs.selV = k; vxShapeRemove(); });
+        m.on("dragstart", () => vxEditSnapshot());
+        m.on("dragend", () => {
+          const p2 = m.getLatLng(), old = sh[k];
+          // A pin on this exact point moves with it
+          vx.hand.pins.forEach(p => { if (Math.abs(p.lat - old.lat) < 1e-9 && Math.abs(p.lon - old.lon) < 1e-9) { p.lat = p2.lat; p.lon = p2.lng; } });
+          sh[k] = { lat: p2.lat, lon: p2.lng };
+          vs.selV = k;
+          vxEdited();
+        });
+        m.addTo(vs.vLayer);
+      });
+    }
+    const pinRadio = document.querySelector('input[name="vxTool"][value="pin"]');
+    pinRadio.disabled = !has;
+    $("vxToolPinLabel").classList.toggle("off", !has);
+    $("vxToolPinNote").textContent = has ? "Then pin moments along it" : "Available once there's a route";
+    $("vxShapeDelete").disabled = !(vs.tool === "draw" && sh && vs.selV !== null && vs.selV !== undefined && vs.selV < sh.length);
+    // Pinned moments
     vs.pinLayer.clearLayers();
     const pins = vx.hand.pins.slice().sort((a, b) => a.vt - b.vt);
     pins.forEach((p, i) => {
-      const q = vxPathAt(vx.hand.path, p.s);
-      L.marker([q.lat, q.lon], { icon: L.divIcon({ className: "vx-pin-icon", html: String(i + 1), iconSize: [22, 22] }), interactive: false }).addTo(vs.pinLayer);
+      L.marker([p.lat, p.lon], { icon: L.divIcon({ className: "vx-pin-icon", html: String(i + 1), iconSize: [22, 22] }), interactive: false, zIndexOffset: 500 }).addTo(vs.pinLayer);
     });
     $("vxSyncList").innerHTML = pins.length
-      ? pins.map((p, i) => `<span>${i + 1} · video ${escapeHtml(vxFmtClock(p.vt))} → ${escapeHtml(vxFmtDist(p.s))} <button data-vt="${p.vt}" title="Remove this sync point">✕</button></span>`).join("")
-      : `<span class="vx-note" style="border:0;">No sync points yet.</span>`;
+      ? pins.map((p, i) => `<span>${i + 1} · video ${escapeHtml(vxFmtClock(p.vt))}${has ? ` → ${escapeHtml(vxFmtDist(vxPathNearest(path, p.lat, p.lon).s))}` : ""} <button data-vt="${p.vt}" title="Remove this pinned moment">✕</button></span>`).join("")
+      : `<span class="vx-note" style="border:0;">No moments pinned yet.</span>`;
     $("vxSyncList").querySelectorAll("button").forEach(b => b.addEventListener("click", () => {
+      vxEditSnapshot();
       vx.hand.pins = vx.hand.pins.filter(p => p.vt !== Number(b.dataset.vt));
-      vxApplyTrack(); vxSyncDraw(); vxSyncSeek(vs.t);
+      vxEdited();
     }));
+    const h = vx.hand.info;
+    $("vxSyncInfo").textContent = !has ? (sh && sh.length === 1 ? "One point so far: add another to make a route." : "Click the map where the walk started.")
+      : `Route ${vxFmtDist(h.L)}, average ${(h.avg * 3.6).toFixed(1)} km/h, top ${(h.top * 3.6).toFixed(1)} km/h.` +
+        (h.unused ? ` ⚠ ${h.unused} pinned moment${h.unused === 1 ? " doesn't" : "s don't"} fit the route's order and ${h.unused === 1 ? "is" : "are"} ignored.` : "");
+    $("vxShapeSave").disabled = !has;
   }
+  function vxShapeRemove() {
+    const sh = vx.hand.shape, k = vs.selV;
+    if (!sh || k === null || k === undefined || k >= sh.length) return;
+    vxEditSnapshot();
+    const old = sh[k];
+    vx.hand.pins = vx.hand.pins.filter(p => !(Math.abs(p.lat - old.lat) < 1e-9 && Math.abs(p.lon - old.lon) < 1e-9));
+    sh.splice(k, 1);
+    vs.selV = null;
+    vxEdited();
+  }
+  $("vxShapeDelete").addEventListener("click", vxShapeRemove);
+  document.addEventListener("keydown", e => {
+    if (!$("vxStepSync").classList.contains("active") || !vxModal.classList.contains("open")) return;
+    if ((e.ctrlKey || e.metaKey) && !e.shiftKey && e.key.toLowerCase() === "z" && !/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName)) {
+      e.preventDefault(); e.stopPropagation();
+      $("vxShapeUndo").click();
+    }
+  }, true);
+  $("vxShapeUndo").addEventListener("click", () => {
+    const u = vs.undo.pop();
+    if (!u) return;
+    vx.hand.shape = u.shape; vx.hand.pins = u.pins; vx.gpxShift = u.shift;
+    if (!vx.hand.shape && vx.gpxName && !vx.traceOnly) { /* back to the loaded GPX */ }
+    vs.selV = null;
+    vs.selS = null; vs.sel.remove(); $("vxSyncPin").disabled = true;
+    $("vxSyncHint").textContent = "Click the orange line where you were.";
+    $("vxShapeUndo").disabled = !vs.undo.length;
+    vxEdited();
+  });
   $("vxSyncPin").addEventListener("click", () => {
-    if (vs.selS === null) return;
-    const vt = Math.round(vs.t * 1000) / 1000, s = vs.selS;
+    if (vs.selS === null || !vxHasTrack()) return;
+    const vt = Math.round(vs.t * 1000) / 1000, s = vs.selS, path = vx.hand.path;
     const others = vx.hand.pins.filter(p => Math.abs(p.vt - vt) > 0.05);
-    const clash = others.find(p => (p.vt < vt) !== (p.s < s) || Math.abs(p.vt - vt) * vxPrepK() < 1);
+    const clash = others.find(p => { const ps = vxPathNearest(path, p.lat, p.lon).s; return (p.vt < vt) !== (ps < s) || Math.abs(p.vt - vt) * vxPrepK() < 1; });
     if (clash) {
-      $("vxSyncHint").textContent = `⚠ That doesn't fit sync point at video ${vxFmtClock(clash.vt)}: a later moment must be further along the track. Remove that one first if it's wrong.`;
+      $("vxSyncHint").textContent = `⚠ That doesn't fit the moment pinned at video ${vxFmtClock(clash.vt)}: a later moment must be further along the route. Remove that one first if it's wrong.`;
       return;
     }
-    vx.hand.pins = [...others, { vt, s }];
+    vxEditSnapshot();
+    const q = vxPathAt(path, s);
+    vx.hand.pins = [...others, { vt, lat: q.lat, lon: q.lon }];
     vs.selS = null; vs.sel.remove();
     $("vxSyncPin").disabled = true;
-    vxApplyTrack();
-    vxSyncDraw();
-    vxSyncSeek(vs.t);
+    vxEdited();
     $("vxSyncHint").textContent = "Pinned. Find another moment, or click Done.";
+  });
+  // Save the timed route as a GPX file (to keep, reuse, or open in another tool)
+  $("vxShapeSave").addEventListener("click", () => {
+    if (!vxHasTrack()) return;
+    const iso = t => new Date(t * 1000).toISOString().replace(/\.\d{3}Z$/, "Z");
+    const pts = vx.gpxBase.points.map(p => `      <trkpt lat="${p.lat.toFixed(7)}" lon="${p.lon.toFixed(7)}">${p.ele !== null ? `<ele>${p.ele.toFixed(1)}</ele>` : ""}<time>${iso(p.t)}</time></trkpt>`).join("\n");
+    const name = `${vx.video.base}_route`;
+    const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<gpx version="1.1" creator="Forward360" xmlns="http://www.topografix.com/GPX/1/1">\n  <trk>\n    <name>${escapeHtml(name)}</name>\n    <trkseg>\n${pts}\n    </trkseg>\n  </trk>\n</gpx>\n`;
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob([xml], { type: "application/gpx+xml" }));
+    a.download = `${name}.gpx`;
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+  });
+  $("vxSyncSearch").addEventListener("submit", async e => {
+    e.preventDefault();
+    const q = $("vxSyncQuery").value.trim(), box = $("vxSyncResults");
+    if (!q) return;
+    box.innerHTML = `<div class="vx-note">Searching…</div>`;
+    try {
+      const res = await fetch("https://nominatim.openstreetmap.org/search?format=jsonv2&limit=5&q=" + encodeURIComponent(q) + "&accept-language=" + encodeURIComponent(navigator.language || "en"), { headers: { Accept: "application/json" } });
+      if (!res.ok) throw new Error(String(res.status));
+      const found = await res.json();
+      if (!found.length) { box.innerHTML = `<div class="vx-note">No places found. Try adding a town or country.</div>`; return; }
+      box.innerHTML = found.map((r, k) => `<button type="button" class="msr-item" data-k="${k}">${escapeHtml(r.display_name)}</button>`).join("") + `<div class="vx-note">Search © OpenStreetMap contributors.</div>`;
+      box.querySelectorAll(".msr-item").forEach(btn => btn.addEventListener("click", () => {
+        const r = found[Number(btn.dataset.k)];
+        if (r.boundingbox && r.boundingbox.length === 4) { const [so, no, we, ea] = r.boundingbox.map(Number); vs.map.fitBounds([[so, we], [no, ea]], { maxZoom: 18 }); }
+        else vs.map.setView([Number(r.lat), Number(r.lon)], 18);
+        box.innerHTML = "";
+      }));
+    } catch (_) { box.innerHTML = `<div class="vx-note">Couldn't search just now. Check your internet connection and try again.</div>`; }
   });
   $("vxSyncBtn").addEventListener("click", vxSyncOpen);
   $("vxSyncDone").addEventListener("click", () => { vxShow("vxStepSettings"); vxFillSettings(); });
 
-  // ---- Check or move the whole GPS track on a map ----
-  const vt = { map: null, line: null, ghost: null, start: null, shift: null, drag: null };
-  function vxTrackLatLngs(shift) {
-    return vx.gpxRaw.points.map(p => [p.lat + shift.dLat, p.lon + shift.dLon]);
+  // ---- Move or resize a whole track on a map: the GPX in the video tools, or every photo in the app ----
+  // A move (xf.dLat/dLon) puts the first point somewhere else; a size (xf.scale) shrinks or enlarges the track around
+  // that first point. Sizes are worked out in metres, except for the degrees/minutes fix (xf.lonK = 1), which is exact in degrees.
+  // xf.rot turns the track clockwise (degrees, as on a compass) around its first point.
+  function mvXform(p, a, xf) {
+    const s = xf.scale || 1, nLat0 = a.lat + (xf.dLat || 0), nLon0 = a.lon + (xf.dLon || 0);
+    const cA = Math.cos(a.lat * Math.PI / 180), cN = xf.lonK === 1 ? cA : Math.cos(nLat0 * Math.PI / 180);
+    let x = (p.lon - a.lon) * cA, y = p.lat - a.lat; // degrees of latitude, east and north
+    const r = (xf.rot || 0) * Math.PI / 180;
+    if (r) { const c = Math.cos(r), sn = Math.sin(r); [x, y] = [x * c + y * sn, -x * sn + y * c]; }
+    return { lat: nLat0 + s * y, lon: nLon0 + s * x / cN };
   }
+  window.mvXform = mvXform;
+  const IDENTITY = { dLat: 0, dLon: 0, scale: 1, rot: 0, lonK: null };
+  const normRot = d => { d = ((d % 360) + 360) % 360; return d > 180 ? d - 360 : d; };
+  const vt = { map: null, line: null, ghost: null, start: null, end: null, xf: null, pts: null, drag: null, onApply: null };
+  function vxTrackLatLngs(xf) { return vt.pts.map(p => { const q = mvXform(p, vt.anchor, xf); return [q.lat, q.lon]; }); }
   function vxTrackDraw(fit) {
-    const ll = vxTrackLatLngs(vt.shift);
+    const ll = vxTrackLatLngs(vt.xf);
     vt.line.setLatLngs(ll);
     vt.start.setLatLng(ll[0]);
     vt.end.setLatLng(ll[ll.length - 1]);
-    const moved = vt.shift.dLat || vt.shift.dLon;
-    vt.ghost.setLatLngs(moved ? vxTrackLatLngs({ dLat: 0, dLon: 0 }) : []);
-    const P0 = vx.gpxRaw.points[0], m = moved ? haversine(P0.lat, P0.lon, P0.lat + vt.shift.dLat, P0.lon + vt.shift.dLon) : 0;
-    $("vxTrackInfo").textContent = moved
-      ? `Moved ${vxFmtDist(m)} ${vxCompass(P0, { lat: P0.lat + vt.shift.dLat, lon: P0.lon + vt.shift.dLon })}. The dashed grey line is where the GPS put it.`
-      : `${vx.gpxRaw.points.length} points. Drag the orange line to move the whole track; green is the start, red the end.`;
-    $("vxTrackReset").disabled = !moved;
-    if (fit) vt.map.fitBounds(L.latLngBounds(ll), { padding: [30, 30], maxZoom: 18 });
+    const P0 = vt.anchor, moved = vt.xf.dLat || vt.xf.dLon, sized = Math.abs(vt.xf.scale - 1) > 1e-6 || Math.abs(vt.xf.rot || 0) > 1e-6;
+    vt.ghost.setLatLngs(moved || sized ? vxTrackLatLngs(IDENTITY) : []);
+    const m = moved ? haversine(P0.lat, P0.lon, ll[0][0], ll[0][1]) : 0;
+    const parts = [moved && `Start moved ${vxFmtDist(m)} ${vxCompass(P0, { lat: ll[0][0], lon: ll[0][1] })}`,
+      Math.abs(vt.xf.scale - 1) > 1e-6 && `size ${+(vt.xf.scale * 100).toFixed(1)}%`,
+      Math.abs(vt.xf.rot || 0) > 1e-6 && `turned ${vxFmtRot(vt.xf.rot)}`, vt.xf.lonK === 1 && "degrees/minutes fix applied"].filter(Boolean);
+    $("vxTrackInfo").textContent = parts.length
+      ? `${parts.join(", ")}. The dashed grey line is where the GPS put it. Drag the line to move it, or the red end dot to resize and turn it.`
+      : `${vt.pts.length} points. Drag the orange line to move it. Drag the red end dot to where you finished: the track resizes and turns around the green start to fit.`;
+    if (document.activeElement !== $("mvScale")) $("mvScale").value = +(vt.xf.scale * 100).toFixed(2);
+    if (document.activeElement !== $("mvRot")) $("mvRot").value = +(vt.xf.rot || 0).toFixed(2);
+    $("vxTrackReset").disabled = !(moved || sized);
+    if (fit) vt.map.fitBounds(L.latLngBounds(ll.concat(moved || sized ? [] : [])), { padding: [30, 30], maxZoom: 18 });
   }
-  function vxTrackOpen() {
-    vt.shift = { ...vx.gpxShift };
+  // opts: { points: [{lat, lon}], xf, title, intro, applyLabel, onApply(xf) }
+  function openMover(opts) {
+    vt.pts = opts.points;
+    vt.anchor = opts.anchor || opts.points[0]; // the point the move, size and turn are measured from
+    vt.xf = { ...IDENTITY, ...(opts.xf || {}) };
+    vt.onApply = opts.onApply;
+    $("moverTitle").textContent = opts.title;
+    $("moverIntro").innerHTML = opts.intro;
+    $("vxTrackApply").textContent = opts.applyLabel || "Use this position";
     $("vxTrackResults").innerHTML = "";
-    vxShow("vxStepTrack");
+    $("moverModal").classList.add("open");
     if (!vt.map) {
       vt.map = L.map("vxTrackMap", { zoomControl: true, attributionControl: true });
       const sat = L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}", { maxZoom: 21, maxNativeZoom: 19, attribution: "Imagery © Esri" });
@@ -6038,21 +6730,32 @@ ${pts}
       L.control.layers({ "Satellite": sat, "Map": osm }, null, { position: "topright" }).addTo(vt.map);
       vt.ghost = L.polyline([], { color: "#9ca3af", weight: 3, dashArray: "6 6", interactive: false }).addTo(vt.map);
       vt.line = L.polyline([], { color: "#f97316", weight: 5, className: "vx-track-line" }).addTo(vt.map);
-      const dot = c => L.circleMarker([0, 0], { radius: 7, color: "#fff", weight: 2, fillColor: c, fillOpacity: 1, className: "vx-track-line" });
-      vt.start = dot("#22c55e").addTo(vt.map);
-      vt.end = dot("#ef4444").addTo(vt.map);
-      // Dragging the line (or its end dots) moves every point by the same amount
-      const startDrag = e => {
+      const dot = (c, cls) => L.circleMarker([0, 0], { radius: 8, color: "#fff", weight: 2, fillColor: c, fillOpacity: 1, className: cls });
+      vt.start = dot("#22c55e", "vx-track-line").addTo(vt.map);
+      vt.end = dot("#ef4444", "vx-track-end").addTo(vt.map);
+      const startDrag = (e, kind) => {
         L.DomEvent.stop(e);
         if (e.originalEvent) e.originalEvent.preventDefault(); // don't select the page's text while dragging
-        vt.drag = { from: e.latlng, base: { ...vt.shift } };
+        const ll = vxTrackLatLngs(vt.xf);
+        vt.drag = { kind, from: e.latlng, base: { ...vt.xf }, start: ll[0], end: ll[ll.length - 1] };
         vt.map.dragging.disable();
         $("vxTrackMap").classList.add("dragging-track");
       };
-      [vt.line, vt.start, vt.end].forEach(l => l.on("mousedown", startDrag));
+      [vt.line, vt.start].forEach(l => l.on("mousedown", e => startDrag(e, "move")));
+      vt.end.on("mousedown", e => startDrag(e, "size"));
       vt.map.on("mousemove", e => {
-        if (!vt.drag) return;
-        vt.shift = { dLat: vt.drag.base.dLat + e.latlng.lat - vt.drag.from.lat, dLon: vt.drag.base.dLon + e.latlng.lng - vt.drag.from.lng };
+        const d = vt.drag;
+        if (!d) return;
+        if (d.kind === "move") {
+          vt.xf = { ...d.base, dLat: d.base.dLat + e.latlng.lat - d.from.lat, dLon: d.base.dLon + e.latlng.lng - d.from.lng };
+        } else {
+          // Resize around the start: the end dot follows the pointer's distance from the start
+          const r0 = haversine(d.start[0], d.start[1], d.end[0], d.end[1]);
+          const r1 = haversine(d.start[0], d.start[1], e.latlng.lat, e.latlng.lng);
+          // ...and turns with the pointer's direction from the start, so the end lands exactly where you drop it
+          if (r0 > 0.5 && r1 > 0.01) vt.xf = { ...d.base, scale: Math.min(5, Math.max(0.05, d.base.scale * r1 / r0)),
+            rot: normRot((d.base.rot || 0) + computeBearing(d.start[0], d.start[1], e.latlng.lat, e.latlng.lng) - computeBearing(d.start[0], d.start[1], d.end[0], d.end[1])) };
+        }
         vxTrackDraw(false);
       });
       const endDrag = () => {
@@ -6066,21 +6769,53 @@ ${pts}
     }
     setTimeout(() => { vt.map.invalidateSize(); vxTrackDraw(true); }, 50);
   }
-  $("vxTrackBtn").addEventListener("click", vxTrackOpen);
-  $("vxTrackReset").addEventListener("click", () => { vt.shift = { dLat: 0, dLon: 0 }; vxTrackDraw(true); });
-  $("vxTrackCancel").addEventListener("click", () => vxShow("vxStepSettings"));
-  $("vxTrackApply").addEventListener("click", () => {
-    vx.gpxShift = { ...vt.shift };
-    vxApplyTrack();
-    vxShow("vxStepSettings");
-    vxFillSettings();
-  });
+  window.openMover = openMover;
+  const closeMover = () => $("moverModal").classList.remove("open");
+  $("vxTrackReset").addEventListener("click", () => { vt.xf = { ...IDENTITY }; vxTrackDraw(true); });
+  $("vxTrackCancel").addEventListener("click", closeMover);
+  $("vxTrackApply").addEventListener("click", () => { closeMover(); if (vt.onApply) vt.onApply({ ...vt.xf }); });
   $("vxTrackHere").addEventListener("click", () => {
-    // Put the track's start at the centre of the map
-    const c = vt.map.getCenter(), P0 = vx.gpxRaw.points[0];
-    vt.shift = { dLat: c.lat - P0.lat, dLon: c.lng - P0.lon };
+    const c = vt.map.getCenter(), P0 = vt.anchor;
+    vt.xf = { ...vt.xf, dLat: c.lat - P0.lat, dLon: c.lng - P0.lon };
     vxTrackDraw(true);
   });
+  $("mvScale").addEventListener("input", () => {
+    const v = parseFloat($("mvScale").value);
+    if (v >= 5 && v <= 500) { vt.xf = { ...vt.xf, scale: v / 100 }; vxTrackDraw(false); }
+  });
+  $("mvRot").addEventListener("input", () => {
+    const v = parseFloat($("mvRot").value);
+    if (v >= -180 && v <= 180) { vt.xf = { ...vt.xf, rot: v }; vxTrackDraw(false); }
+  });
+  document.querySelectorAll(".mover-size button[data-dr]").forEach(btn => btn.addEventListener("click", () => {
+    vt.xf = { ...vt.xf, rot: normRot(Math.round(((vt.xf.rot || 0) + Number(btn.dataset.dr) * 0.5) * 100) / 100) };
+    vxTrackDraw(false);
+  }));
+  document.querySelectorAll(".mover-size button[data-ds]").forEach(btn => btn.addEventListener("click", () => {
+    vt.xf = { ...vt.xf, scale: Math.min(5, Math.max(0.05, Math.round((vt.xf.scale * 100 + Number(btn.dataset.ds) * 0.5) * 10) / 1000)) };
+    vxTrackDraw(false);
+  }));
+  // Some GPS receivers write decimal degrees as if they were degrees and minutes (or the other way round), so every
+  // position comes out as D + 5/3 × (the decimal part): about 1⅔ times too big, and up to ~70 km away. This undoes it
+  // exactly. Two whole-degree values can fit each coordinate, so the one nearest the map's centre is chosen: search
+  // for the real place first.
+  $("mvDegMin").addEventListener("click", () => {
+    const P0 = vt.anchor, c = vt.map.getCenter();
+    const fixes = v => {
+      const sg = v < 0 ? -1 : 1, A = Math.abs(v), f = Math.floor(A), out = [sg * (f + (A - f) * 0.6)];
+      if (A - f < 2 / 3 && f >= 1) out.push(sg * (f - 1 + (A - f + 1) * 0.6));
+      return out;
+    };
+    let best = null;
+    for (const la of fixes(P0.lat)) for (const lo of fixes(P0.lon)) {
+      const d = haversine(la, lo, c.lat, c.lng);
+      if (!best || d < best.d) best = { la, lo, d };
+    }
+    vt.xf = { dLat: best.la - P0.lat, dLon: best.lo - P0.lon, scale: 0.6, rot: 0, lonK: 1 };
+    vxTrackDraw(true);
+    $("vxTrackInfo").textContent += best.d > 30000 ? " If it's still in the wrong area, search for the real place, then click the fix again." : " Check it against the satellite view, then drag it if it needs a nudge.";
+  });
+
   $("vxTrackSearch").addEventListener("submit", async e => {
     e.preventDefault();
     const q = $("vxTrackQuery").value.trim(), box = $("vxTrackResults");
@@ -6094,18 +6829,60 @@ ${pts}
       const found = await res.json();
       if (!found.length) { box.innerHTML = `<div class="vx-note">No places found. Try adding a town or country.</div>`; return; }
       box.innerHTML = found.map((r, k) => `<button type="button" class="msr-item" data-k="${k}">${escapeHtml(r.display_name)}</button>`).join("") +
-        `<div class="vx-note">Search © OpenStreetMap contributors. Pick a place, then click “Move the track here”.</div>`;
+        `<div class="vx-note">Search © OpenStreetMap contributors. Pick a place, then click “Move the start here”.</div>`;
       box.querySelectorAll(".msr-item").forEach(btn => btn.addEventListener("click", () => {
         const r = found[Number(btn.dataset.k)];
         if (r.boundingbox && r.boundingbox.length === 4) {
           const [so, no, we, ea] = r.boundingbox.map(Number);
           vt.map.fitBounds([[so, we], [no, ea]], { maxZoom: 17 });
         } else vt.map.setView([Number(r.lat), Number(r.lon)], 17);
-        box.innerHTML = `<div class="vx-note">${escapeHtml(r.display_name)}. Click “Move the track here”, then drag the line to fine-tune.</div>`;
+        box.innerHTML = `<div class="vx-note">${escapeHtml(r.display_name)}. Click “Move the start here”, then drag the line to fine-tune.</div>`;
       }));
     } catch (_) {
       box.innerHTML = `<div class="vx-note">Couldn't search just now. Check your internet connection and try again.</div>`;
     }
+  });
+  // In the video tools: the GPX track
+  $("vxTrackBtn").addEventListener("click", () => vxHasTrack() ? openMover({
+    points: vxEditedRaw(), anchor: vx.gpxRaw.points[0], xf: vx.hand.shape ? null : vx.gpxShift, title: vx.hand.shape ? "🗺️ Check or move the route" : "🗺️ Check or move the GPX track",
+    intro: `If your GPS put the track in the wrong place, search for where you really were and click <strong>Move the start here</strong>, then drag the orange line onto the path in the satellite view. If it's the wrong size or angle (for example it overshoots where you finished), drag the <strong>red end dot</strong> to where you finished: the track resizes and turns around the green start to fit. <strong>Size</strong> and <strong>Turn</strong> fine-tune it. The times don't change.`,
+    onApply: xf => {
+      // Pinned moments keep their place along the route (as a fraction of its length)
+      const oldPath = vx.hand.on && vx.hand.path ? vx.hand.path : null;
+      const fr = oldPath ? vx.hand.pins.map(p => vxPathNearest(oldPath, p.lat, p.lon).s / Math.max(1e-6, oldPath.L)) : [];
+      if (vx.hand.shape) { // a route edited here: build the change into its points
+        const a0 = vx.hand.shape[0];
+        vx.hand.shape = vx.hand.shape.map(p => mvXform(p, a0, xf));
+        vx.hand.shapeVer++;
+      } else vx.gpxShift = xf;
+      vxApplyTrack();
+      if (oldPath && vx.hand.path) vx.hand.pins.forEach((p, i) => { const q = vxPathAt(vx.hand.path, fr[i] * vx.hand.path.L); p.lat = q.lat; p.lon = q.lon; });
+      if (vx.hand.on) vxApplyTrack();
+      vxFillSettings();
+    }
+  }) : alert("Trace the route first: ✏️ Trace the route and pin moments."));
+
+  // In the app: every photo with a position
+  $("moveAllBtn").addEventListener("click", () => {
+    const located = state.photos.filter(p => p.lat !== null && p.lon !== null);
+    if (located.length < 1) { alert("There are no photos with positions on the map to move."); return; }
+    openMover({
+      points: located.map(p => ({ lat: p.lat, lon: p.lon })), title: "🗺️ Move or resize all photos",
+      intro: `Moves every photo together, for when the GPS put the whole sequence in the wrong place. Search for where you really were and click <strong>Move the start here</strong> (the green dot is the first photo), then drag the orange line onto the path. Drag the <strong>red end dot</strong> to where the last photo should be if the route is the wrong size or angle; <strong>Size</strong> and <strong>Turn</strong> fine-tune it. Ctrl+Z undoes it.`,
+      applyLabel: "Move the photos",
+      onApply: xf => {
+        const a = { lat: located[0].lat, lon: located[0].lon };
+        pushUndo("move or resize all photos");
+        located.forEach(p => {
+          const q = mvXform(p, a, xf);
+          p.lat = q.lat; p.lon = q.lon; p.modified = true;
+          // Turning the route turns each photo's direction of travel with it (forward views stay set relative to that)
+          if (xf.rot && p.heading !== null && p.heading !== undefined) p.heading = ((p.heading + xf.rot) % 360 + 360) % 360;
+        });
+        refreshAfterBulkChange();
+        showAlignToast(`✓ ${located.length} photo${located.length === 1 ? "" : "s"} moved`, xf.rot ? `Turned ${vxFmtRot(xf.rot)}, with their directions of travel. Press Ctrl+Z to undo.` : "Press Ctrl+Z to undo. Their forward views and directions are unchanged.");
+      }
+    });
   });
   $("vxCleanGps").addEventListener("change", () => { vxApplyTrack(); vxUpdateEstimate(); });
 
@@ -6357,8 +7134,17 @@ ${pts}
         html += `<p>The frames are open in the app. Check the forward view of each one, then use <strong><span class="inl ic-save"><svg class="ic" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2.5h8l4.5 4.5V20a1.5 1.5 0 0 1-1.5 1.5H6A1.5 1.5 0 0 1 4.5 20V4A1.5 1.5 0 0 1 6 2.5z"/><path d="M14 2.5V7h4.5"/><path d="M9.5 2.5v1.5M11 4v1.5M9.5 5.5V7M11 7v1.5M9.5 8.5V10" stroke-width="1.5"/><rect x="8.6" y="10.5" width="3.3" height="3.5" rx="0.6"/><path d="M15 13.5v5.5M12.8 17l2.2 2.2 2.2-2.2" stroke-width="1.6"/></svg></span> Download all modified</strong> for any you change.</p>`;
       }
     }
+    // The blue line is a separate choice; offer it here, with the same video and settings, in case it was missed
+    html += `<div class="vx-blue-offer"><p><strong>Want a blue line on Street View too?</strong> These are photos only. The smaller video and the cleaned-up GPX are made by the other option, <strong>🎞️ Blue line</strong>, using the same video and track.</p>
+      <button class="primary" id="vxToBlue">🎞️ Make the video + GPX for a blue line</button></div>`;
     $("vxDoneMsg").innerHTML = html;
     vxShow("vxStepDone");
+    $("vxToBlue").addEventListener("click", () => {
+      document.querySelector('input[name="vxGoal"][value="studio"]').checked = true;
+      vxApplyGoal();
+      vxFillSettings();
+      vxShow("vxStepSettings");
+    });
   });
 
   function vxOpenInApp(items) {
@@ -6420,7 +7206,14 @@ ${pts}
   function gsvShow(stepId) {
     gsvModal.querySelectorAll(":scope > .modal > .vx-step").forEach(el => el.classList.toggle("active", el.id === stepId));
   }
+  function gsvTitleFor(name) {
+    $("gsvTitle").textContent = name === "photos" ? "📋 My Street View photos" : "🌍 Publish to Google Street View";
+    $("gsvSigninWhy").textContent = name === "photos"
+      ? "Sign in to Google Street View to see and manage the photos you've published."
+      : "Sign in to Google Street View to publish your photos.";
+  }
   function gsvTab(name) {
+    gsvTitleFor(name);
     $("gsvTabPublish").classList.toggle("active", name === "publish");
     $("gsvTabPhotos").classList.toggle("active", name === "photos");
     $("gsvPanePublish").classList.toggle("active", name === "publish");
@@ -6465,6 +7258,7 @@ ${pts}
   // wantTab: "publish" or "photos" (which toolbar button opened the box); kept through setup and sign-in
   async function gsvOpen(wantTab) {
     if (wantTab === "publish" || wantTab === "photos") gsv.wantTab = wantTab;
+    gsvTitleFor(gsv.wantTab === "photos" ? "photos" : "publish");
     gsvModal.classList.add("open");
     gsvShow("gsvStepCheck");
     gsvSetAccount(null);
