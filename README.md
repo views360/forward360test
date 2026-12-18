@@ -16,15 +16,23 @@ Position, orient and publish 360° photos to Google Street View: a single photo,
 - **Compact layout:** colour-coded tool icons along the top, a menu listing every option by name, and panels you can resize by dragging.
 - **Blur faces and number plates:** drag a box over each one in the viewer; the blur is added when you save or publish.
 - **Fix photos already on Google:** turn or move published photos without uploading them again, one at a time or a whole walk at once.
+- **Level the horizon** on leaning photos, **smooth** a wobbly GPS route, and **leave out** individual photos without removing them.
+- **Thumbnails** in the photo list, **keyboard shortcuts**, a **daily-limit check** before publishing, and your **existing Street View photos** shown on the map.
 - **Nadir patch:** cover the tripod or pole at the bottom of every photo with your logo or a plain disc, previewed in the viewer.
 - **Undo** any move or forward-view change (Ctrl+Z), and **save your work** as you go or as a project file to carry on later.
 - **Search for a place** on the map to move a misplaced photo straight there.
 
 Your photos stay on your device until you choose to publish them. Publishing goes straight from your browser to Google, with no server in between. See the [privacy policy](https://views360.github.io/forward360/privacy.html).
 
-## Desktop version: extract photos from a 360° video
+## Desktop version: 360° video + GPX
 
-Extracting geotagged photos from a 360° video and its GPX track uses FFmpeg on your computer, so it needs the desktop version. It can pick the sharpest frame near each spot and leave out dark ones. FFmpeg is included:
+Working with a 360° video and its GPX track uses FFmpeg on your computer, so it needs the desktop version. FFmpeg is included. It can:
+
+- **Extract geotagged photos**, picking the sharpest frame near each spot and leaving out dark ones.
+- **Fix a bad GPS track**: drag the whole track back to where you really were if your GPS recorded it in the wrong place, and remove spikes and wobble automatically.
+- **Time a hand-drawn track** (for when the GPS failed and you drew the route in gpx.studio): the track is timed from the video, with stops found automatically from the footage and sync points you pin to landmarks.
+- **Prepare a blue line for [Street View Studio](https://streetviewstudio.maps.google.com/)**: re-encode the video at 0.5–7 fps (walking to driving), in real time even if it was recorded as a time-lapse, tag it as 360°, and make a GPX track that matches it second for second. The track is cleaned of repeated times and GPS spikes, resampled to one point a second, smoothed and trimmed, which removes common causes of “Inaccurate GPS” and “Jumpy GPS” rejections.
+
 
 | Your computer | Download |
 |---|---|
@@ -35,7 +43,7 @@ Extracting geotagged photos from a 360° video and its GPX track uses FFmpeg on 
 2. Make sure [Python 3.7+](https://www.python.org/downloads/) or [Node.js 14+](https://nodejs.org/) is installed. You only need one. The desktop version runs a small helper (a local web server) on your computer for video extraction and Google sign-in, and Python or Node.js is what runs it. If neither is installed, the launcher explains what to do and opens the Python download page. On Windows, select **Add python.exe to PATH** in the Python installer.
 3. Double-click `Windows_Start_Forward360.bat` (Windows) or `Mac_Start_Forward360.command` (Mac). The first time, your computer may ask you to confirm running something downloaded from the internet: the included `README.txt` explains how.
 
-The desktop version does everything the website does, plus video extraction. All downloads are on the [Releases page](https://github.com/views360/forward360/releases).
+The desktop version does everything the website does, plus the video tools. All downloads are on the [Releases page](https://github.com/views360/forward360/releases).
 
 ## Support
 
