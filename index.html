@@ -8235,16 +8235,32 @@ ${pts}
     if (local.name && !String(it.filename || it.name || "").toLowerCase().includes(local.name.toLowerCase())) return false;
     return true;
   }
-  async function gsqDetail(it, cache, recs) {
+  async function gsqDetail(it, cache, recs, run) {
     const { seqInfo } = window.f360Seq;
     try {
-      const si = seqInfo(await webGoogle.getSequence(it.id));
+      const si = seqInfo(await gsqApi(() => webGoogle.getSequence(it.id), run));
       const rec = recs.find(r => r.id === it.id) || {};
       Object.assign(it, si, { name: rec.name || null, track: si.track || rec.track || null, at: Date.now() });
       if (!it.uploaded && rec.created) it.uploaded = rec.created;
       cache[it.id] = { ...it };
-    } catch (e) { it.state = "ERR"; it.error = e.message; }
+    } catch (e) { if (e && e.stale) throw e; it.state = "ERR"; it.error = e.message; }
     return it;
+  }
+  // Google allows only so many requests a minute per person. When that's reached, wait it out and carry on
+  // (with a countdown), instead of stopping. The daily limit can't be waited out, so that one is reported.
+  async function gsqApi(fn, run) {
+    for (let attempt = 1; ; attempt++) {
+      try { return await fn(); }
+      catch (err) {
+        if (gsvIsDailyLimit(err)) throw new Error("Google's daily limit for Street View requests has been reached. It resets at midnight Pacific time. Videos already checked are remembered, so they won't need asking for again.");
+        if (!err || err.status !== 429 || attempt > 6) throw err;
+        for (let t = 65; t > 0; t--) {
+          if (run !== undefined && run !== gsq.loading) throw { stale: true };
+          $("gsqInfo").textContent = `Google's per-minute limit reached (it allows only so many requests a minute). Carrying on in ${t} s…`;
+          await new Promise(r => setTimeout(r, 1000));
+        }
+      }
+    }
   }
   const gsqKnown = (cache, id, fresh) => cache[id] && !fresh && (cache[id].state === "PROCESSED" || cache[id].state === "FAILED") ? { ...cache[id] } : null;
 
@@ -8263,11 +8279,11 @@ ${pts}
     const recs = seqRecords(), cache = gsqCache();
     const list = async (pageToken, pageSize) => {
       try {
-        const res = await webGoogle.listSequences({ pageToken, pageSize, filter: plan.filter });
+        const res = await gsqApi(() => webGoogle.listSequences({ pageToken, pageSize, filter: plan.filter }), run);
         if (plan.server.length) { const syn = gsqSyntax(); plan.server.forEach(x => { syn[x.kind] = { i: (syn[x.kind] || { i: 0 }).i, ok: true }; }); gsqSyntaxSave(syn); }
         return res;
       } catch (e) {
-        if (plan.server.length && /filter|unsupported|invalid/i.test(e.message)) {
+        if (plan.server.length && e && e.status !== 429 && /filter|unsupported|invalid/i.test(e.message || "")) {
           // Google refused this spelling: try the next one for the filter not yet known to work, or do it here
           const syn = gsqSyntax();
           const x = plan.server.find(y => !(syn[y.kind] || {}).ok) || plan.server[0];
@@ -8297,7 +8313,7 @@ ${pts}
         const work = async () => {
           while (todo.length) {
             const it = todo.shift();
-            await gsqDetail(it, cache, recs);
+            await gsqDetail(it, cache, recs, run);
             done++;
             if (run !== gsq.loading) return;
             gsqRender();
@@ -8317,7 +8333,7 @@ ${pts}
           while (cur.idx < ids.length && items.length < GSQ_PAGE && spent < GSQ_BUDGET) {
             const id = ids[cur.idx++];
             let it = gsqKnown(cache, id, fresh);
-            if (!it) { it = await gsqDetail({ id, state: "?" }, cache, recs); spent++; }
+            if (!it) { it = await gsqDetail({ id, state: "?" }, cache, recs, run); spent++; }
             checked++;
             if (run !== gsq.loading) return;
             if (gsqMatches(it, plan.local)) { items.push(it); gsq.shown = items; gsqRender(); }
@@ -8335,7 +8351,9 @@ ${pts}
         gsq.budgetHit = !ended && items.length < GSQ_PAGE;
       }
     } catch (e) {
+      gsqCacheSave(cache); // keep what was learned before the problem
       if (e && e.retry) return gsqLoad(page, fresh);
+      if (e && e.stale) return;
       if (run === gsq.loading) $("gsqInfo").textContent = `⚠ Couldn't list your blue line videos: ${e.message}`;
       return;
     }
