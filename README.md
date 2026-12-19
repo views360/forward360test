@@ -11,7 +11,7 @@ Position, orient, and publish 360° photos to Google Street View: a single photo
 - **Orient** each photo by setting its forward view, so Street View opens facing the way you were travelling. For a sequence, *Aim all at next pin* sets a starting direction for every photo in one click, and *Use this forward view for all photos* copies one forward view to the rest.
 - **Check** your photos with a 360° viewer, map view cone, Street View-style arrows, and a metadata inspector.
 - **Save** updated JPGs with correct GPS, heading, and 360° (GPano) tags, one at a time or as a zip.
-- **Publish** straight to Google Street View, linking photos into a connected path and joining them to photos you published before. Then check, re-link, or delete them in **My Street View photos**.
+- **Publish** straight to Google Street View, linking photos into a connected path and joining them to photos you published before. Then check, re-link, or delete them in **My Street View uploads**.
 - **Check before publishing** for photos with no position, duplicates, big gaps, and strays, with a button to go to each one.
 - **Compact layout:** colour-coded tool icons along the top, a menu listing every option by name, and panels you can resize by dragging.
 - **Blur faces and number plates:** drag a box over each one in the viewer; the blur is added when you save or publish.
@@ -28,11 +28,12 @@ Your photos stay on your device until you choose to publish them. Publishing goe
 
 Working with a 360° video and its GPX track uses FFmpeg on your computer, so it needs the desktop version. FFmpeg is included. It can:
 
+- **Join consecutive clips** of one recording (as the camera split it) without re-encoding.
 - **Extract geotagged photos**, picking the sharpest frame near each spot and leaving out dark ones.
 - **Fix a bad GPS track**: move the whole track back to where you really were, resize or turn it if your GPS made it the wrong size or angle (including a one-click fix for receivers that mix up degrees and minutes), and remove spikes and wobble automatically. Check every point on a satellite view, and remove or drag any that drifted off the path. Photos already in the app can be moved, resized, or turned the same way.
 - **No GPX? Trace the route** on a satellite map while stepping through the video, pinning moments to landmarks as you go. Adjust any route with draggable points, and save it as a GPX.
 - **Time a hand-drawn track** (for when the GPS failed and you drew the route in gpx.studio): the track is timed from the video, with stops found automatically from the footage and sync points you pin to landmarks.
-- **Prepare a blue line for Street View**, as an optimised video and GPX pair for your preferred Street View publishing tool (or Google's [Street View Studio](https://streetviewstudio.maps.google.com/) as a fallback): re-encode the video at 0.5–7 fps (walking to driving), in real time even if it was recorded as a time-lapse, tag it as 360°, and make a GPX track that matches it second for second. The track is cleaned of repeated times and GPS spikes, resampled to one point a second, smoothed, and trimmed, which removes common causes of “Inaccurate GPS” and “Jumpy GPS” rejections.
+- **Prepare a blue line for Street View**, as an optimised video and GPX pair for your preferred Street View publishing tool (or Google's [Street View Studio](https://streetviewstudio.maps.google.com/) as a fallback): re-encode the video at 0.5–7 fps (walking to driving), in real time even if it was recorded as a time-lapse, tag it as 360°, and make a GPX track that matches it second for second. The track is cleaned of repeated times and GPS spikes, resampled to one point a second, smoothed, and trimmed, which removes common causes of “Inaccurate GPS” and “Jumpy GPS” rejections. Then publish it straight from the app if you like: the video and its cleaned track are uploaded to Google, and you see Google's processing status and, if it fails, Google's exact reason.
 
 
 | Your computer | Download |

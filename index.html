@@ -8206,8 +8206,10 @@ ${pts}
   // ("filter expression is unsupported"). So each kind of filter is tried with Google first, in a few spellings;
   // whatever Google refuses is done here instead, by checking each video's details (finished videos are remembered,
   // so a second look costs nothing). What worked is remembered in this browser.
+  // The status filter is always done here: Google's own status filter, where it's accepted at all, doesn't agree
+  // with the status Google reports for each video (it listed published videos as failed, and processing as waiting).
   const GSQ_SYNTAX = {
-    state: [v => `processingState=${v}`, v => `processing_state=${v}`, v => `processingState="${v}"`],
+    state: [],
     name: [v => `filename_query="${v}"`, v => `filename_query=${v}`]
   };
   const GSQ_BUDGET = 30; // most detail requests for one page when filtering here
