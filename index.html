@@ -935,16 +935,16 @@
     /* ---- Colour window ---- */
     .col-view.pano:not(.picking){cursor:grab}
     .col-view.pano.turning{cursor:grabbing}
-    .col-sharp{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-top:8px}
+    .col-sharp{margin-top:8px;padding-top:8px;border-top:1px solid var(--border)}
     #colModal .modal.col-modal { width: min(1320px, 96vw); max-width: 96vw; }
     .col-time[hidden], #colModal [hidden] { display: none !important; }
     .col-wrap { display: grid; grid-template-columns: minmax(0, 1fr) 330px; gap: 12px; min-height: 0; }
     @media (max-width: 860px) { .col-wrap { grid-template-columns: 1fr; } }
     .col-stage { display: flex; flex-direction: column; min-width: 0; }
     .col-bar { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 6px; }
-    .col-bar .seg, .col-sharp .seg { display: inline-flex; border: 1px solid var(--border); border-radius: 8px; overflow: hidden; }
-    .col-bar .seg button, .col-sharp .seg button { border: 0; border-radius: 0; padding: 4px 10px; }
-    .col-bar .seg button.on, .col-sharp .seg button.on { background: var(--accent, #3b82f6); color: #fff; }
+    .col-bar .seg { display: inline-flex; border: 1px solid var(--border); border-radius: 8px; overflow: hidden; }
+    .col-bar .seg button { border: 0; border-radius: 0; padding: 4px 10px; }
+    .col-bar .seg button.on { background: var(--accent, #3b82f6); color: #fff; }
     .col-grow { flex: 1; }
     .col-small { font-size: 12.5px; }
     .col-view { position: relative; background: #0b0e13; border: 1px solid var(--border); border-radius: 8px; overflow: hidden; aspect-ratio: 2 / 1; width: 100%; touch-action: none; }
@@ -964,6 +964,13 @@
     .col-card > summary { cursor: pointer; font-weight: 600; font-size: 14px; }
     .col-card[open] > summary { margin-bottom: 6px; }
     .col-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 4px; }
+    .col-btns { display: inline-flex; gap: 6px; }
+    .col-mode { display: flex; flex-direction: column; gap: 2px; margin: 2px 0 4px; }
+    .col-modenote { margin: 2px 0 6px; }
+    .vx-fps-advice { flex-basis: 100%; margin: 4px 0 0; color: #fcd34d; }
+    .vx-fps-advice.flash { animation: vxFpsFlash 1.6s ease-out; }
+    @keyframes vxFpsFlash { 0%, 40% { background: rgba(251,191,36,.28); } 100% { background: transparent; } }
+    .col-reset { font-size: 12px; padding: 3px 8px; }
     .col-row3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
     .col-row3 button.on, .col-head button.on { border-color: var(--accent, #3b82f6); color: #93c5fd; }
     .col-sl { display: grid; grid-template-columns: 1fr 58px; gap: 2px 8px; align-items: center; margin: 6px 0; font-size: 12.5px; }
@@ -1381,6 +1388,7 @@
         <li><a href="#help-video" data-help-jump="help-video">Video + GPX</a></li>
         <li><a href="#help-list" data-help-jump="help-list">Photo list</a></li>
         <li><a href="#help-viewer" data-help-jump="help-viewer">Photo viewer</a></li>
+        <li><a href="#help-colour" data-help-jump="help-colour">Colour and sharpness</a></li>
         <li><a href="#help-map" data-help-jump="help-map">Map</a></li>
         <li><a href="#help-publish" data-help-jump="help-publish">Publishing to Street View</a></li>
         <li><a href="#help-mysv" data-help-jump="help-mysv">My Street View uploads</a></li>
@@ -1396,7 +1404,7 @@
         <li><strong><span class="inl ic-file"><svg class="ic" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 8.5V18a1.5 1.5 0 0 0 1.5 1.5h16a1.5 1.5 0 0 0 1.5-1.5V9.5A1.5 1.5 0 0 0 20 8h-8l-2-2.5H4A1.5 1.5 0 0 0 2.5 7z"/><rect x="6" y="3" width="7" height="6" rx="0.8" transform="rotate(-10 9.5 6)"/><rect x="11" y="2.6" width="7" height="6" rx="0.8" transform="rotate(8 14.5 5.6)"/><path d="M6.5 15.5l3-3 2.5 2.5 2-2 3.5 3.5" stroke-width="1.5"/></svg></span> Load</strong> your 360° JPGs, or <strong><span class="inl ic-file"><svg class="ic" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="4" width="13" height="16" rx="1.5"/><path d="M5.5 4v16M12.5 4v16"/><path d="M3.6 7h0.8M3.6 10.5h0.8M3.6 14h0.8M3.6 17.3h0.8M13.6 7h0.8M13.6 10.5h0.8M13.6 14h0.8M13.6 17.3h0.8" stroke-width="1.4"/><path d="M15.5 12h6M19 9.2l2.6 2.8-2.6 2.8"/></svg></span> extract</strong> them from a video.</li>
         <li>Check the <strong>order</strong> of the photos (top of the photo list).</li>
         <li>Click <strong>🎯 Aim all</strong> on the map, then check each photo's <strong>forward view</strong> in the viewer.</li>
-        <li>Optionally blur faces, level leaning photos, and add a nadir patch.</li>
+        <li>Optionally blur faces, level leaning photos, correct the colour or sharpen, and add a nadir patch.</li>
         <li><strong><span class="inl ic-gsv"><svg class="ic" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21.5s-6.5-6.2-6.5-11a6.5 6.5 0 0 1 13 0c0 4.8-6.5 11-6.5 11z"/><path d="M12 14V7M9.3 9.6L12 6.9l2.7 2.7"/></svg></span> Publish to Street View</strong>.</li></ol><p>For a blue line, see <a href="#help-video" data-help-jump="help-video">Video + GPX</a>.</p></div>
       <div class="hitem" data-k="menu icons resize panels search"><h4>Finding your way</h4><p>Tools are the coloured icons along the top: point at one to see its name. <strong>☰ Menu</strong> lists every option by name. Type in the search box above to find anything in this guide. Drag the line between two panels to make one wider; double-click it to reset.</p></div>
       <div class="hitem" data-k="autosave project restore backup"><h4>Saving your work</h4><p>Changes are kept in this browser as you go: load the same photos again and Forward360 offers to restore them. To keep a copy or carry on elsewhere, use <strong>💾 Save project</strong> under the photo list, then later load the photos and <strong>📂 Open project</strong>. Your original files are never changed.</p></div>
@@ -1426,7 +1434,7 @@
         <ol><li>Choose the GPX and the video, and check the summary. Under “What would you like to make?”, choose <strong>📷 360° photos</strong> (there’s no default, so you always choose).</li>
         <li>If the GPS put the track in the wrong place, click <strong>🗺️ Check or move the track</strong> (see below). Leave <strong>Remove GPS spikes and smooth the track</strong> on unless your GPS is very accurate.</li>
         <li>Choose the spacing (1–10 metres) and one folder or batches of 25. Leave <strong>Pick the sharpest frame near each spot</strong> on: it swaps blurry frames for sharper neighbours and leaves out near-black ones.</li>
-        <li>Optionally, open <strong>🎨 Colour and sharpness</strong> to correct the colour or sharpen the photos (see 🎨 Colour and sharpness), then click <strong>Start extraction</strong>.</li></ol>
+        <li>Optionally, open <strong>🎨 Colour and sharpness</strong> to correct the colour or sharpen the photos (see <a href="#help-colour" data-help-jump="help-colour">Colour and sharpness</a>), then click <strong>Start extraction</strong>.</li></ol>
         <p>The JPGs are saved in a "&lt;video name&gt;_GSV_360" folder next to the app and open automatically. The desktop version needs <a class="gsv-link" href="https://www.python.org/downloads/" target="_blank" rel="noopener">Python</a> or <a class="gsv-link" href="https://nodejs.org/" target="_blank" rel="noopener">Node.js</a>; its launcher explains if neither is installed.</p></div>
       <div class="hitem" data-k="blue line street view studio video gpx prep prepper frame rate fps timelapse time-lapse inaccurate jumpy gps smooth align encode"><h4><span class="inl ic-file"><svg class="ic" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="4" width="13" height="16" rx="1.5"/><path d="M5.5 4v16M12.5 4v16"/><path d="M3.6 7h0.8M3.6 10.5h0.8M3.6 14h0.8M3.6 17.3h0.8M13.6 7h0.8M13.6 10.5h0.8M13.6 14h0.8M13.6 17.3h0.8" stroke-width="1.4"/><path d="M15.5 12h6M19 9.2l2.6 2.8-2.6 2.8"/></svg></span> Blue line</h4><p>Prepares a 360° video and its GPX track as an optimised pair for publishing to Street View as a blue line. Publish the pair with your preferred Street View publishing tool; Google's own <a class="gsv-link" href="https://streetviewstudio.maps.google.com/" target="_blank" rel="noopener">Street View Studio</a> also accepts it, as a fallback. Desktop version only.</p>
         <ol><li>Choose the GPX and the video, then under “What would you like to make?” pick <strong>🎞️ Blue line</strong>. (After extracting JPGs, the finished screen also offers it.)</li>
@@ -1462,7 +1470,7 @@
       <h3 class="help-h">Photo list</h3>
       <p class="hsec-intro">The panel on the left (📷 Photos on a phone).</p>
       <div class="hitem" data-k="sort order reverse time filename sequence direction"><h4>Order of the photos</h4><p>The order is the route: Previous and Next follow it, Aim all points each photo at the next one, and published photos are linked in this order. Choose it at the top of the list:</p><ul><li><strong>Filename</strong> or <strong>Time taken</strong> (from the time saved in each photo; photos without one go last).</li><li><strong>Reversed</strong> versions run the route the other way, for a walk that should approach something rather than leave it. Forward360 offers to turn every photo round at the same time, so you don't have to set each forward view again.</li></ul></div>
-      <div class="hitem" data-k="thumbnail badge modified row"><h4>Rows and badges</h4><p>Each row shows a thumbnail, the position, and the forward direction. Badges: <strong>Modified</strong> (changed), <strong>🌍</strong> (published), <strong>🫥 2</strong> (blurred areas), <strong>⊟</strong> (levelled), <strong>Left out</strong>. Click a row to show that photo.</p></div>
+      <div class="hitem" data-k="thumbnail badge modified row"><h4>Rows and badges</h4><p>Each row shows a thumbnail, the position, and the forward direction. Badges: <strong>Modified</strong> (changed), <strong>🌍</strong> (published), <strong>🫥 2</strong> (blurred areas), <strong>⊟</strong> (levelled), <strong>🎨</strong> (colour or sharpness changed), <strong>Left out</strong>. Click a row to show that photo.</p></div>
       <div class="hitem" data-k="skip exclude leave out hide"><h4>⊘ Leave a photo out</h4><p>Holds a photo back without removing it (blurry, private, or a duplicate). It's shown faded, isn't published or downloaded, and Aim all and the route skip it. Click ⊘ again to include it. Key: <kbd>X</kbd>.</p></div>
       <div class="hitem" data-k="remove delete"><h4>× Remove</h4><p>Takes the photo out of the list (the file itself isn't touched).</p></div>
       <div class="hitem" data-k="project save open json"><h4>💾 Save project and 📂 Open project</h4><p>Saves all your changes to a small file, and opens it again later after loading the same photos.</p></div>
@@ -1478,16 +1486,31 @@
       <div class="hitem" data-k="arrows street view links"><h4>Arrows</h4><p>Shows or hides the Street View-style arrows to the previous and next photo.</p></div>
       <div class="hitem" data-k="blur privacy face plate oval rectangle"><h4>Blur (faces and number plates)</h4><p>Google doesn't blur photos for you, and a published blur can't be removed, so check carefully. Turn on <strong>Blur</strong> (key <kbd>B</kbd>), choose a rectangle (plates, signs) or an oval (faces) in the bar at the top of the photo, and drag over each one. Click a blurred area to remove it; <strong>Done</strong> (or <kbd>Esc</kbd>) lets you look around again. The blur is added when you save or publish. A device that can't redraw a very large photo won't publish it without its blur.</p></div>
       <div class="hitem" data-k="level horizon lean tilt straighten roll"><h4>⊟ Level the horizon</h4><p>Straightens a photo that leans. Click <strong>⊟ Level</strong> (key <kbd>L</kbd>) and line the horizon or a building edge up with the dashed guides using <strong>Lean</strong>; look to the side and use <strong>Tilt</strong> if needed. <strong>Use for all photos</strong> applies the same correction to every photo. The photo is redrawn when you save or publish. Level before blurring.</p></div>
-      <div class="hitem" data-k="colour color vivid saturation sky sea turquoise white balance warmth exposure contrast sharpen sharpening detail look around"><h4>🎨 Colour and sharpness</h4><p>Calms colours that came out too vivid, for example when a camera's vivid mode was left on, fixes skies and seas that look unnaturally turquoise, and sharpens fine detail. It works the same way for photos you load and for 360° videos. Open it with <strong>🎨 Colour and sharpness</strong> under the photo (shortcut C), or in the 360° video settings (desktop version), where you can check frames from along the video.</p><ul>
-        <li><strong>Whole picture</strong>: start with Reduce vivid (calms strong colours, leaving muted ones such as skin and stone almost alone), Saturation, Warmth, Green to magenta, and the light sliders. <strong>Pick white</strong> fixes the colour balance from something that should be white or grey. <strong>Sharpen</strong> (None, Subtle, Moderate) makes fine detail crisper; judge it in <strong>Detail (100%)</strong>, because it's too fine to see in the whole picture, and too much adds noise and halos around edges.</li>
-        <li><strong>Sky</strong> and <strong>Sea</strong> (open them when they're in the picture): <strong>Pick</strong> the colour that looks wrong, and it's moved towards a natural blue. Sky settings apply above the horizon and Sea settings below; move <strong>Horizon › Height</strong> if the line (shown while you drag it) isn't where sky meets sea. Inland, tick <strong>No sea</strong>.</li>
-        <li><strong>Individual colours</strong> adjusts one kind of colour, such as grass that's still too green. <strong>Saved looks</strong> keep settings for next time, for example one for the coast and one for inland.</li>
-        <li><strong>Flat</strong> shows the whole picture; <strong>Look around</strong> shows it as you'd see it in Street View (drag to turn, scroll to zoom); <strong>Detail (100%)</strong> shows part of it at full size (for a photo, the part Look around was facing; for a video, the middle of the frame).</li>
-        <li>Compare with <strong>Split</strong> or <strong>Before</strong>, or press and hold the picture. <strong>Show what Sky and Sea change</strong> greys out everything they leave alone.</li>
-        <li>For photos, choose <strong>Use for this photo</strong> or <strong>Use for all photos</strong>; the colour and sharpening are added when you save or publish, and your originals are never changed. For a video, the colour and sharpening go into the new blue line video (not with Frame rate › Original, which copies the video unchanged). Photos taken from it get the same colour and sharpening: the sharpening is done as each photo is taken, which keeps the most detail.</li>
-      </ul></div>
+      <div class="hitem" data-k="colour color vivid sharpen sharpness"><h4>🎨 Colour and sharpness</h4><p>Corrects colours that came out too vivid and sharpens fine detail, for this photo or all of them (key <kbd>C</kbd>). See <a href="#help-colour" data-help-jump="help-colour">Colour and sharpness</a>.</p></div>
       <div class="hitem" data-k="metadata exif xmp gps info"><h4>🔍 Metadata</h4><p>Shows the position, direction, and other data saved in the photo file.</p></div>
       <div class="hitem" data-k="nadir logo tripod cap patch disc"><h4>Nadir patch</h4><p>Covers the tripod or pole at the bottom of the photo with your logo or a plain disc. The <strong>Nadir</strong> switch turns it on (its settings open); <strong>⚙</strong> opens the settings again. Choose a logo (a round PNG with a transparent background works best), disc colour, size, which way the logo faces (direction of travel, north, or any angle), and all photos or just one. <strong>👇 Look down to check</strong>; drag the panel by its title to move it. Google allows a logo in the bottom quarter (or the top, not both). Very large photos may be too big to redraw on a phone.</p></div>
+      <a class="help-top" href="#helpToc" data-help-jump="helpTitle">↑ Contents</a>
+    </section>
+    <section class="hsec" id="help-colour">
+      <h3 class="help-h">Colour and sharpness</h3>
+      <p class="hsec-intro">One window for photos you load, a blue line video, and photos taken from a video (desktop version). Open it with <strong>🎨 Colour and sharpness</strong> under the photo (key <kbd>C</kbd>), or in the 360° video settings.</p>
+      <div class="hitem" data-k="colour color vivid mode what for why turquoise"><h4>What it's for</h4><p>Some cameras, or a vivid mode left on, give skies and seas an unnatural turquoise and grass a neon green. This calms those colours, fixes the sky and sea separately, and can sharpen fine detail. Your originals are never changed: the changes are added when you save or publish, or when the new video or photos are made.</p></div>
+      <div class="hitem" data-k="quick start steps colour how"><h4>Quick start</h4><ol>
+        <li>Raise <strong>Reduce vivid</strong> until the colours look natural.</li>
+        <li>At the coast, open <strong>Sky</strong> and click <strong>Pick the sky</strong>, then click a part of the sky that looks wrong. Do the same in <strong>Sea</strong>. Inland, tick <strong>No sea in this picture</strong>. For a cloudy sky or murky water, choose <strong>Everything above (or below) the horizon</strong> instead of picking.</li>
+        <li>Choose <strong>Detail (100%)</strong> and move <strong>Sharpen</strong> until fine detail is crisp but not grainy.</li>
+        <li>Compare with <strong>Before</strong> or <strong>Split</strong>, then choose <strong>Use for this photo</strong>, <strong>Use for all photos</strong>, or <strong>Use for this video</strong>.</li></ol></div>
+      <div class="hitem" data-k="whole picture reduce vivid saturation warmth tint green magenta exposure contrast highlights shadows whites blacks pick white balance"><h4>Whole picture</h4><p><strong>Reduce vivid</strong> calms strong colours far more than muted ones, so skin, stone and buildings stay almost as they were. <strong>Saturation</strong> changes all colours equally. <strong>Warmth</strong> and <strong>Green to magenta</strong> set the colour balance; <strong>Pick white</strong> sets them for you when you click something that should be white or grey, such as a cloud, a wall or a boat. <strong>Exposure</strong>, <strong>Contrast</strong>, <strong>Highlights</strong>, <strong>Shadows</strong>, <strong>Whites</strong> and <strong>Blacks</strong> adjust the light.</p></div>
+      <div class="hitem" data-k="sharpen sharpening sharpness detail crisp noise halo strength slider"><h4>Sharpen</h4><p>The <strong>Sharpen</strong> slider, at the bottom of Whole picture, makes fine detail crisper, from 0 (none) to 100 (strong). Start around 20 to 30 and go higher only if detail still looks soft. It's too fine to see in the whole picture, so judge it in <strong>Detail (100%)</strong>: too much adds grain and light or dark halos around edges. For a blue line video it goes into the new video; for photos taken from a video it's done as each photo is taken, which keeps the most detail.</p></div>
+      <div class="hitem" data-k="sky sea pick horizon height softness correction colour to fix change it to range inland no sea cloudy grey overcast murky dull everything above below"><h4>Sky and Sea</h4><p>Open them when they're in the picture. Each one changes either <strong>Colours I pick</strong> or <strong>Everything above (or below) the horizon</strong>.</p><p><strong>Colours I pick</strong> is for skies and water that came out too vivid, such as a turquoise sky. It only changes clear colours: a grey or cloudy sky, or dull or murky water, has too little colour for it, so nothing happens. <strong>Pick</strong> the colour that looks wrong and it's moved towards a natural blue; the two swatches show the colour being fixed and what it becomes. <strong>Correction</strong> sets how far it moves, <strong>Colourfulness</strong> and <strong>Brightness</strong> adjust it, and <strong>Range of colours</strong> sets how many similar colours are caught.</p><p><strong>Everything above the horizon</strong> (in Sky) or <strong>below</strong> (in Sea) changes that whole area whatever its colour, like a graduated filter: use it for a cloudy sky or murky water. <strong>Brightness</strong>, <strong>Contrast</strong> (which brings out clouds or waves), <strong>Colourfulness</strong> and <strong>Warmth</strong> apply to it. It can't turn a grey sky blue, but it can lift a dull one.</p><p>Sky settings apply above the horizon and Sea settings below: move <strong>Horizon › Height</strong> if the line (shown while you drag it) isn't where sky meets sea, and <strong>Softness</strong> blends the two. Inland, tick <strong>No sea in this picture</strong>.</p></div>
+      <div class="hitem" data-k="individual colours mixer grass green hue band"><h4>Individual colours</h4><p>Adjusts one kind of colour at a time: choose it (such as Green for grass and trees that are still too green), then change its <strong>Hue</strong>, <strong>Colourfulness</strong> or <strong>Brightness</strong>.</p></div>
+      <div class="hitem" data-k="flat look around detail 100% view compare before split after hold show what sky sea change affected grey"><h4>Viewing and comparing</h4><ul>
+        <li><strong>Flat</strong> shows the whole picture. <strong>Look around</strong> shows it as in Street View: drag to turn, scroll or pinch to zoom; for a photo it starts facing the forward view. <strong>Detail (100%)</strong> shows part of it at full size: for a photo, the part Look around was facing; for a video, the middle of the frame.</li>
+        <li><strong>Before</strong> shows the original, <strong>After</strong> the result, and <strong>Split</strong> both, with the original left of the line (drag it). Pressing and holding the picture also shows the original.</li>
+        <li><strong>Show what Sky and Sea change</strong> greys out everything they leave alone, even before you set them, so you can check the range of colours and the horizon. If most of the sky or sea is greyed out, its colour is too dull for Colours I pick: choose Everything above (or below) the horizon.</li>
+        <li>For a video, the buttons and slider under the picture move through the video: check frames from different parts of it, because one setting is used for the whole video.</li></ul></div>
+      <div class="hitem" data-k="reset undo saved looks save keep coast inland"><h4>Reset, Undo and Saved looks</h4><p>Each section has its own <strong>Reset</strong>; <strong>Reset all</strong> starts again, and <strong>Undo</strong> (or <kbd>Ctrl</kbd>+<kbd>Z</kbd>) steps back. Double-click a slider to reset just that one. <strong>Saved looks</strong> keep settings on this device for next time, for example one for the coast and one for inland.</p></div>
+      <div class="hitem" data-k="use for this photo all photos video original frame rate badge publish save"><h4>Using the result</h4><p>For photos, <strong>Use for this photo</strong> or <strong>Use for all photos</strong>; a 🎨 badge appears in the photo list, and the viewer shows the result. For a video, <strong>Use for this video</strong>; the settings show beside the button. A blue line video gets the colour and sharpening unless Frame rate is <strong>Original</strong>, which copies the video unchanged. Photos taken from a video open with the colour set, ready to save or publish.</p></div>
       <a class="help-top" href="#helpToc" data-help-jump="helpTitle">↑ Contents</a>
     </section>
     <section class="hsec" id="help-map">
@@ -1524,7 +1547,7 @@
     </section>
     <section class="hsec" id="help-keys">
       <h3 class="help-h">Keyboard shortcuts</h3>
-      <div class="hitem" data-k="keyboard shortcuts keys"><h4>Keys</h4><ul><li><kbd>←</kbd> / <kbd>→</kbd> (or Page Up / Down): previous / next photo</li><li><kbd>F</kbd>: set the forward view</li><li><kbd>B</kbd>: blur on / off; <kbd>Esc</kbd> leaves blur</li><li><kbd>L</kbd>: level the horizon</li><li><kbd>X</kbd>: leave the photo out / include it</li><li><kbd>Ctrl</kbd>+<kbd>Z</kbd> (<kbd>⌘</kbd>+<kbd>Z</kbd>): undo</li><li><kbd>?</kbd>: this guide</li></ul><p>Shortcuts don't work while typing in a box or with a window open.</p></div>
+      <div class="hitem" data-k="keyboard shortcuts keys"><h4>Keys</h4><ul><li><kbd>←</kbd> / <kbd>→</kbd> (or Page Up / Down): previous / next photo</li><li><kbd>F</kbd>: set the forward view</li><li><kbd>B</kbd>: blur on / off; <kbd>Esc</kbd> leaves blur</li><li><kbd>L</kbd>: level the horizon</li><li><kbd>C</kbd>: colour and sharpness</li><li><kbd>X</kbd>: leave the photo out / include it</li><li><kbd>Ctrl</kbd>+<kbd>Z</kbd> (<kbd>⌘</kbd>+<kbd>Z</kbd>): undo</li><li><kbd>?</kbd>: this guide</li></ul><p>Shortcuts don't work while typing in a box or with a window open.</p></div>
       <a class="help-top" href="#helpToc" data-help-jump="helpTitle">↑ Contents</a>
     </section>
     <section class="hsec" id="help-tips">
@@ -1648,7 +1671,7 @@
           <span id="vxTlWrap" style="display:none;">one frame every <input type="number" id="vxTlInterval" value="2" min="0.1" max="60" step="0.1" style="width:64px;" /> s</span>
         </div>
         <label class="so" for="vxPrepFps">Frame rate</label>
-        <div class="vx-inline so">
+        <div class="vx-inline so" style="flex-wrap:wrap;">
           <select id="vxPrepFps">
             <option value="0.5">0.5 fps · walking, fewest frames</option>
             <option value="1">1 fps · walking</option>
@@ -1657,6 +1680,7 @@
             <option value="7">7 fps · driving</option>
             <option value="orig">Original frame rate · video kept exactly as it is</option>
           </select>
+          <span class="vx-note vx-fps-advice" id="vxFpsAdvice" hidden>💡 If Google fails to publish the video, try again with <strong>Original frame rate</strong>. The file is larger and takes longer to upload and process, but it's the video exactly as your camera recorded it.</span>
         </div>
         <label class="po" for="vxInterval">Image interval</label>
         <div class="vx-inline po"><select id="vxInterval"></select></div>
@@ -1705,7 +1729,7 @@
       </div>
       <p class="vx-estimate po" id="vxEstimate"></p>
       <div class="modal-footer"><span></span>
-        <span class="vx-buttons"><button id="vxSettingsBack">Back</button><button class="primary po" id="vxSettingsNext">Start extraction</button><button class="primary so" id="vxPrepNext">Next: check the GPS</button></span>
+        <span class="vx-buttons"><button class="vx-cancel-any" title="Close without making anything">Cancel</button><button id="vxSettingsBack">Back</button><button class="primary po" id="vxSettingsNext">Start extraction</button><button class="primary so" id="vxPrepNext">Next: check the GPS</button></span>
       </div>
     </div>
 
@@ -1778,7 +1802,7 @@
         <span class="vx-note" id="vxEleNote">Street View doesn't need it. Leave it out if it's wrong, such as a boat shown well above sea level.</span></div>
       <p class="vx-note" id="vxPrepNote"></p>
       <div class="modal-footer"><span></span>
-        <span class="vx-buttons"><button id="vxPrepBack">Back</button><button class="primary" id="vxPrepMake">Make the video and GPX</button></span>
+        <span class="vx-buttons"><button class="vx-cancel-any" title="Close without making anything">Cancel</button><button id="vxPrepBack">Back</button><button class="primary" id="vxPrepMake">Make the video and GPX</button></span>
       </div>
     </div>
 
@@ -1806,7 +1830,7 @@
       <div class="col-stage">
         <div class="col-bar">
           <span class="seg" role="group" aria-label="View"><button data-cview="flat" class="on">Flat</button><button data-cview="pano" title="Look around the 360° picture: drag to turn, scroll or pinch to zoom">Look around</button><button data-cview="detail" title="A part of the picture at full size, one picture pixel per screen pixel: the place to judge sharpening">Detail (100%)</button></span>
-          <span class="seg" role="group" aria-label="Compare"><button data-cmp="after" class="on">After</button><button data-cmp="split">Split</button><button data-cmp="before" title="Or press and hold the picture">Before</button></span>
+          <span class="seg" role="group" aria-label="Compare"><button data-cmp="before" title="Or press and hold the picture">Before</button><button data-cmp="split" title="Before on the left of the line, after on the right: drag the line">Split</button><button data-cmp="after" class="on">After</button></span>
           <label class="vx-inline col-small"><input type="checkbox" id="colAffected" /> Show what Sky and Sea change</label>
           <span class="col-grow"></span>
           <span class="vx-note col-small" id="colReadout"></span>
@@ -2125,10 +2149,12 @@ const Grade = (function () {
         temp: 0, tint: 0, devivid: 0, saturation: 0
       },
       // from: hue to fix, to: hue to aim for, range: how far beyond that is affected (degrees)
-      sky: { from: 215, to: 250, amount: 0, range: 35, sat: 0, light: 0 },
-      sea: { on: true, from: 200, to: 238, amount: 0, range: 40, sat: 0, light: 0 },
+      // all: change everything above (sky) or below (sea) the horizon, whatever its colour, instead of picked colours;
+      // contrast and warmth are used only then
+      sky: { all: false, from: 215, to: 250, amount: 0, range: 35, sat: 0, light: 0, contrast: 0, warmth: 0 },
+      sea: { on: true, all: false, from: 200, to: 238, amount: 0, range: 40, sat: 0, light: 0, contrast: 0, warmth: 0 },
       split: { on: true, horizon: 50, feather: 0.8 },
-      sharpen: 0, // 0 none, 1 subtle, 2 moderate (Forward360; not part of the colour tables)
+      sharp: 0, // sharpening strength 0-100 (Forward360; not part of the colour tables)
       mixer
     };
   }
@@ -2136,7 +2162,7 @@ const Grade = (function () {
   // Accept settings from disk or the network: known keys only, numbers only, in range.
   const LIMITS = {
     exposure: [-3, 3], from: [0, 360], to: [0, 360], amount: [0, 100], range: [5, 90],
-    devivid: [0, 100], horizon: [0, 100], feather: [0, 30], h: [-100, 100], s: [-100, 100], l: [-100, 100], sharpen: [0, 2]
+    devivid: [0, 100], horizon: [0, 100], feather: [0, 30], h: [-100, 100], s: [-100, 100], l: [-100, 100], sharp: [0, 100]
   };
   function sanitise(input) {
     const out = defaults();
@@ -2151,6 +2177,9 @@ const Grade = (function () {
         }
       }
     })(out, input);
+    // Looks saved before the Sharpen slider had three steps: 1 Subtle, 2 Moderate
+    if (input && typeof input === 'object' && input.sharp === undefined && typeof input.sharpen === 'number')
+      out.sharp = [0, 30, 80][Math.max(0, Math.min(2, Math.round(input.sharpen)))] || 0;
     return out;
   }
 
@@ -2211,7 +2240,8 @@ const Grade = (function () {
     if (Object.values(p.mixer).some(m => m.h || m.s || m.l)) return false;
     return !zoneActive(p.sky) && !zoneActive(p.sea);
   }
-  const zoneActive = z => z.on !== false && (z.amount !== 0 || z.sat !== 0 || z.light !== 0);
+  const zoneActive = z => z.on !== false && (z.all ? (z.sat !== 0 || z.light !== 0 || z.contrast !== 0 || z.warmth !== 0)
+                                                   : (z.amount !== 0 || z.sat !== 0 || z.light !== 0));
 
   /**
    * Returns f(r,g,b) -> [r,g,b,weight]. zone: 'sky' | 'sea' | 'both' (no horizon split).
@@ -2259,10 +2289,17 @@ const Grade = (function () {
 
       let W = 0;
       for (const z of zones) {
-        const w = zoneWeight(z, oh, oC);
+        const w = z.all ? 1 : zoneWeight(z, oh, oC); // the table is only used on its side of the horizon
         if (w > W) W = w;
         if (w === 0) continue;
-        if (z.amount) h += w * z.amount / 100 * wrap(z.to - h);
+        if (z.all) {
+          if (z.warmth) { // towards yellow (warmer) or blue (cooler), also for greys
+            let a = C * Math.cos(h * D2R), b = C * Math.sin(h * D2R);
+            b += z.warmth / 100 * 0.035; a += z.warmth / 100 * 0.006;
+            C = Math.hypot(a, b); h = Math.atan2(b, a) / D2R;
+          }
+          if (z.contrast) { const x = clamp01(L); L += z.contrast / 100 * 0.9 * x * (1 - x) * (2 * x - 1); }
+        } else if (z.amount) h += w * z.amount / 100 * wrap(z.to - h);
         if (z.sat) C *= 1 + w * z.sat / 100;
         if (z.light) L += w * z.light / 100 * 0.25 * clamp01(L) * (1 - clamp01(L)) * 4;
       }
@@ -2325,13 +2362,13 @@ const Grade = (function () {
 // 33 points a side, the same size the encoded videos use, so the preview matches the result.
 const COLOUR_LUT_N = 33;
 const colourActive = look => !!look && !Grade.isNeutral(look);
-// Sharpening, the same as FFmpeg's unsharp filter on brightness only (what Forward360 uses for videos and frames):
-// level 1 = Subtle (5 × 5, 0.75), level 2 = Moderate (7 × 7, 1.65)
-const SHARPEN_LEVELS = [null, { m: 5, a: 0.75, name: "subtle" }, { m: 7, a: 1.65, name: "moderate" }];
-const sharpenLevel = look => look ? Math.round(look.sharpen || 0) : 0;
-const lookActive = look => colourActive(look) || sharpenLevel(look) > 0; // anything to redraw
-function sharpenPixels(d, w, h, level) {
-  const L = SHARPEN_LEVELS[level];
+// Sharpening, the same as FFmpeg's unsharp filter on brightness only (what the desktop helper uses for videos and
+// frames): a 7 × 7 blur, with strength 0-100 giving an amount of 0-2.0.
+const sharpAmount = look => look ? Math.max(0, Math.min(100, Math.round(look.sharp || 0))) : 0;
+const sharpParams = v => v > 0 ? { m: 7, a: v / 50 } : null;
+const lookActive = look => colourActive(look) || sharpAmount(look) > 0; // anything to redraw
+function sharpenPixels(d, w, h, strength) {
+  const L = sharpParams(strength);
   if (!L) return;
   // FFmpeg's unsharp blurs with a binomial kernel (1 4 6 4 1 for 5), measured to match it within a twentieth of a level
   let K = [1];
@@ -2359,14 +2396,14 @@ function sharpenPixels(d, w, h, level) {
   }
 }
 // Sharpen a whole canvas, a band of rows at a time (with a few rows of overlap so the bands join invisibly)
-function applySharpen(ctx, w, h, level) {
-  const L = SHARPEN_LEVELS[level];
+function applySharpen(ctx, w, h, strength) {
+  const L = sharpParams(strength);
   if (!L) return;
   const r = (L.m - 1) / 2, band = Math.max(32, Math.floor(3e6 / w));
   for (let y = 0; y < h; y += band) {
     const top = Math.max(0, y - r), rows = Math.min(band, h - y), bot = Math.min(h, y + rows + r);
     const img = ctx.getImageData(0, top, w, bot - top);
-    sharpenPixels(img.data, w, bot - top, level);
+    sharpenPixels(img.data, w, bot - top, strength);
     const keep = ctx.createImageData(w, rows);
     keep.data.set(img.data.subarray((y - top) * w * 4, (y - top + rows) * w * 4));
     ctx.putImageData(keep, 0, y);
@@ -2426,7 +2463,7 @@ function applyColour(ctx, w, h, look, T, sharpen = true) {
       ctx.putImageData(img, 0, y);
     }
   }
-  if (sharpen && look) applySharpen(ctx, w, h, sharpenLevel(look));
+  if (sharpen && look) applySharpen(ctx, w, h, sharpAmount(look));
 }
 // The tables as .cube text, for FFmpeg when a video is encoded
 function colourCube(look, zone, n = COLOUR_LUT_N) { return Grade.toCube(look, zone, n, "Forward360"); }
@@ -2441,13 +2478,13 @@ function colourForVideo(look) {
 function colourSummary(look) {
   if (!lookActive(look)) return "";
   const g = look.global, bits = [];
-  if (sharpenLevel(look)) bits.push(`sharpened (${SHARPEN_LEVELS[sharpenLevel(look)].name})`);
+  if (sharpAmount(look)) bits.push(`sharpened ${sharpAmount(look)}`);
   if (g.devivid) bits.push(`vivid reduced ${g.devivid}`);
   if (g.saturation) bits.push(`saturation ${g.saturation > 0 ? "+" : ""}${g.saturation}`);
   if (g.temp || g.tint) bits.push("white balance");
   if (g.exposure || g.contrast || g.highlights || g.shadows || g.whites || g.blacks) bits.push("light");
-  if (Grade.zoneActive(look.sky)) bits.push("sky");
-  if (look.sea.on !== false && Grade.zoneActive(look.sea)) bits.push("sea");
+  if (Grade.zoneActive(look.sky)) bits.push(look.sky.all ? "whole sky" : "sky");
+  if (look.sea.on !== false && Grade.zoneActive(look.sea)) bits.push(look.sea.all ? "whole sea" : "sea");
   if (Object.values(look.mixer).some(m => m.h || m.s || m.l)) bits.push("individual colours");
   return bits.join(", ");
 }
@@ -2484,6 +2521,12 @@ const colourWin = (() => {
     return r;
   }
   const bind = (obj, key) => [() => obj()[key], v => { obj()[key] = v; changed(); }];
+  // Reset one section back to how it starts
+  function resetBtn(what, title, fn) {
+    const b = mk("button", { type: "button", className: "col-reset", textContent: "Reset", title, onclick: e => { e.preventDefault(); fn(); syncAll(); changed(); commit(); } });
+    b.dataset.creset = what;
+    return b;
+  }
   function pickBtn(kind, label, title) {
     const b = mk("button", { type: "button", textContent: label, title });
     b.dataset.cpick = kind;
@@ -2496,46 +2539,72 @@ const colourWin = (() => {
     s.built = true;
     // Whole picture
     const g = $c("colGlobal"), go = () => s.look.global;
-    g.append(mk("div", { className: "col-head" }, mk("h3", { textContent: "Whole picture" }),
-      pickBtn("white", "Pick white", "Click something that should be white or grey, such as a cloud, a wall, or a boat, to fix the colour balance")));
+    g.append(mk("div", { className: "col-head" }, mk("h3", { textContent: "Whole picture" }), mk("span", { className: "col-btns" },
+      pickBtn("white", "Pick white", "Click something that should be white or grey, such as a cloud, a wall, or a boat, to fix the colour balance"),
+      resetBtn("global", "Sets every Whole picture slider, including Sharpen, back to 0", () => { s.look.global = Grade.defaults().global; s.look.sharp = 0; }))));
     slider(g, "Reduce vivid", ...bind(go, "devivid"), { min: 0, title: "Calms strong colours while leaving muted ones, such as skin and stone, almost alone" });
     slider(g, "Saturation", ...bind(go, "saturation"));
     slider(g, "Warmth", ...bind(go, "temp"), { track: "linear-gradient(90deg,#5b8fd6,#777,#e0a33e)" });
     slider(g, "Green to magenta", ...bind(go, "tint"), { track: "linear-gradient(90deg,#58a858,#777,#c25fb5)" });
     slider(g, "Exposure", ...bind(go, "exposure"), { min: -3, max: 3, step: 0.05 });
     for (const [k, l] of [["contrast", "Contrast"], ["highlights", "Highlights"], ["shadows", "Shadows"], ["whites", "Whites"], ["blacks", "Blacks"]]) slider(g, l, ...bind(go, k));
-    // Sharpening: the same three levels as for photos taken from a video
-    const sh = mk("span", { className: "seg", role: "group" });
-    sh.setAttribute("aria-label", "Sharpen");
-    const shBtns = [["None", 0], ["Subtle", 1], ["Moderate", 2]].map(([l, v]) => mk("button", { type: "button", textContent: l,
-      title: v ? `${l} sharpening of fine detail, the same as Forward360 uses for videos` : "No sharpening",
-      onclick: () => { s.look.sharpen = v; changed(); commit(); if (v && s.view !== "detail" && s.opts && s.opts.loadDetail) flash("Sharpening is too fine to see in the whole picture. Choose Detail (100%) above to judge it."); } }));
-    shBtns.forEach((b, i) => { b.dataset.csharp = i; });
-    sh.append(...shBtns);
-    g.append(mk("div", { className: "col-sharp", title: "Crisper fine detail. Too much makes noise and halos around edges: check it in Detail (100%)." },
-      mk("label", { textContent: "Sharpen", style: "min-width:88px;" }), sh));
-    syncers.push(() => shBtns.forEach((b, i) => b.classList.toggle("on", Math.round(s.look.sharpen || 0) === i)));
+    // Sharpening: one strength for photos, videos and photos taken from a video
+    const shr = slider(g, "Sharpen", ...bind(() => s.look, "sharp"), { min: 0, max: 100,
+      title: "Crisper fine detail. Too much adds noise and halos around edges: judge it in Detail (100%). Double-click to reset." });
+    shr.closest(".col-sl").classList.add("col-sharp");
+    // after the slider or the number box changes
+    shr.closest(".col-sl").addEventListener("change", () => { if (s.look.sharp && s.view !== "detail" && s.opts && s.opts.loadDetail) flash("Sharpening is too fine to see in the whole picture. Choose Detail (100%) above to judge it."); });
     // Sky and Sea
     for (const [z, name] of [["sky", "Sky"], ["sea", "Sea"]]) {
       const c = $c(z === "sky" ? "colSky" : "colSea"), a = mk("i"), b = mk("i");
-      c.append(mk("div", { className: "col-head" }, mk("span", { className: "col-sw", title: "The colour being fixed, and what it becomes" }, a, "→", b),
-        pickBtn(z, `Pick the ${z}`, `Click the ${z} in the picture to choose the colour that needs fixing`)));
-      syncers.push(() => { a.style.background = cssRgb(Grade.lchToRgb(.7, .11, s.look[z].from)); b.style.background = cssRgb(Grade.lchToRgb(.65, .09, s.look[z].to)); });
+      c.append(mk("div", { className: "col-head" }, mk("span", { className: "col-sw", title: "The colour being fixed, and what it becomes" }, a, "→", b), mk("span", { className: "col-btns" },
+        pickBtn(z, `Pick the ${z}`, `Click the ${z} in the picture to choose the colour that needs fixing`),
+        resetBtn(z, z === "sky" ? "Sets the Sky settings and the horizon back to how they start" : "Sets the Sea settings back to how they start (No sea stays as it is)",
+          () => { const d = Grade.defaults(); if (z === "sky") { s.look.sky = d.sky; s.look.split = d.split; } else { const on = s.look.sea.on; s.look.sea = { ...d.sea, on }; } }))));
+      const sw = a.parentElement;
+      syncers.push(() => { a.style.background = cssRgb(Grade.lchToRgb(.7, .11, s.look[z].from)); b.style.background = cssRgb(Grade.lchToRgb(.65, .09, s.look[z].to)); sw.style.visibility = s.look[z].all ? "hidden" : ""; });
       let box = c;
       if (z === "sea") { // inland: keep the settings, apply none of them
         const no = mk("input", { type: "checkbox" });
         box = mk("div");
         no.onchange = () => { s.look.sea.on = !no.checked; if (s.picking === "sea") startPick(null); syncAll(); changed(); commit(); };
         c.append(mk("label", { className: "vx-inline col-small", style: "cursor:pointer;margin:4px 0;" }, no, "No sea in this picture (inland)"), box);
-        syncers.push(() => { no.checked = s.look.sea.on === false; box.hidden = s.look.sea.on === false; c.querySelector("[data-cpick=sea]").disabled = s.look.sea.on === false; });
+        syncers.push(() => { no.checked = s.look.sea.on === false; box.hidden = s.look.sea.on === false; });
       }
+      syncers.push(() => { c.querySelector(`[data-cpick=${z}]`).disabled = s.look[z].all || s.look[z].on === false; });
+      // What to change: picked colours, or everything on this side of the horizon
+      const side = z === "sky" ? "above" : "below", modeName = `colMode-${z}`;
+      const byCol = mk("input", { type: "radio", name: modeName }), byAll = mk("input", { type: "radio", name: modeName });
+      byCol.dataset.cmode = `${z}-colour`; byAll.dataset.cmode = `${z}-all`;
+      const setMode = all => { s.look[z].all = all; if (all && s.picking === z) startPick(null); syncAll(); changed(); commit(); };
+      byCol.onchange = () => setMode(false); byAll.onchange = () => setMode(true);
+      const colOnly = mk("div"), allOnly = mk("div");
+      box.append(mk("div", { className: "col-mode col-small" },
+          mk("label", { className: "vx-inline", style: "cursor:pointer;" }, byCol, `Colours I pick (clear ${z === "sky" ? "blue skies" : "blue or green water"})`),
+          mk("label", { className: "vx-inline", style: "cursor:pointer;" }, byAll, `Everything ${side} the horizon (any colour)`)),
+        mk("p", { className: "vx-note col-small col-modenote" }), colOnly);
+      const note = box.querySelector(".col-modenote");
+      syncers.push(() => {
+        const all = !!s.look[z].all;
+        byCol.checked = !all; byAll.checked = all; colOnly.hidden = all; allOnly.hidden = !all;
+        note.textContent = all
+          ? (s.look.split.on ? `Changes the whole ${z === "sky" ? "sky" : "sea"} area, ${side} the horizon line, including greys: good for ${z === "sky" ? "a cloudy or hazy sky" : "dull or murky water"}.`
+                             : `Sky › Horizon is off, so these settings change the whole picture. Turn it on to keep them ${side} the horizon.`)
+          : `Only changes clear colours. ${z === "sky" ? "A grey or cloudy sky" : "Dull or murky water"} has too little colour for this, so nothing happens: choose Everything ${side} the horizon instead.`;
+      });
       const o = () => s.look[z], hue = { min: 150, max: 290, track: hueTrack(150, 290) }, d = Grade.defaults()[z];
-      slider(box, "Correction", ...bind(o, "amount"), { min: 0, title: "How far the picked colour moves towards the new one" });
-      slider(box, "Colour to fix", ...bind(o, "from"), { ...hue, def: d.from });
-      slider(box, "Change it to", ...bind(o, "to"), { ...hue, def: d.to });
-      slider(box, "Colourfulness", ...bind(o, "sat"));
-      slider(box, "Brightness", ...bind(o, "light"));
-      slider(box, "Range of colours", ...bind(o, "range"), { min: 5, max: 90, def: d.range, title: "Wider also catches neighbouring colours. Check with “Show what Sky and Sea change”." });
+      slider(colOnly, "Correction", ...bind(o, "amount"), { min: 0, title: "How far the picked colour moves towards the new one" });
+      slider(colOnly, "Colour to fix", ...bind(o, "from"), { ...hue, def: d.from });
+      slider(colOnly, "Change it to", ...bind(o, "to"), { ...hue, def: d.to });
+      const shared = mk("div");
+      slider(shared, "Colourfulness", ...bind(o, "sat"));
+      slider(shared, "Brightness", ...bind(o, "light"));
+      const rangeBox = mk("div");
+      slider(rangeBox, "Range of colours", ...bind(o, "range"), { min: 5, max: 90, def: d.range, title: "Wider also catches neighbouring colours. Check with “Show what Sky and Sea change”." });
+      slider(allOnly, "Contrast", ...bind(o, "contrast"), { title: z === "sky" ? "More brings out the shapes of clouds" : "More brings out waves and texture" });
+      slider(allOnly, "Warmth", ...bind(o, "warmth"), { track: "linear-gradient(90deg,#5b8fd6,#777,#e0a33e)", title: "Cooler (bluer) or warmer (yellower), greys included" });
+      box.append(shared, rangeBox, allOnly);
+      syncers.push(() => { rangeBox.hidden = !!s.look[z].all; });
       if (z === "sky") { // where the sky ends and the sea (or land) begins
         const sub = mk("div", { className: "col-sub" }), on = mk("input", { type: "checkbox" });
         on.onchange = () => { s.look.split.on = on.checked; changed(); commit(); };
@@ -2561,7 +2630,8 @@ const colourWin = (() => {
       return b;
     });
     chips.append(...btns);
-    m.append(mk("p", { className: "vx-note col-small", style: "margin:4px 0;", textContent: "For one kind of colour at a time, such as grass and trees that are still too green." }), chips);
+    m.append(mk("div", { className: "col-head" }, mk("p", { className: "vx-note col-small", style: "margin:4px 0;", textContent: "For one kind of colour at a time, such as grass and trees that are still too green." }),
+      resetBtn("mixer", "Sets every colour in Individual colours back to 0", () => { s.look.mixer = Grade.defaults().mixer; })), chips);
     syncers.push(() => btns.forEach(b => b.classList.toggle("on", b.dataset.band === band)));
     const mo = () => s.look.mixer[band];
     slider(m, "Hue", ...bind(mo, "h"));
@@ -2574,7 +2644,11 @@ const colourWin = (() => {
       document.querySelectorAll("#colModal [data-cmp]").forEach(x => x.classList.toggle("on", x === b));
       draw();
     }));
-    $c("colAffected").addEventListener("change", e => { s.affected = e.target.checked; draw(); });
+    $c("colAffected").addEventListener("change", e => {
+      s.affected = e.target.checked;
+      if (s.affected && s.cmp === "before") document.querySelector('#colModal [data-cmp="after"]').click(); // it shows the result
+      draw();
+    });
     $c("colUndo").addEventListener("click", undo);
     $c("colReset").addEventListener("click", () => { s.look = Grade.defaults(); syncAll(); changed(); commit(); });
     // Saved looks
@@ -2673,7 +2747,7 @@ const colourWin = (() => {
 
   // ---- the look: changes, undo, presets ----
   function changed() {
-    s.T = null; // rebuilt on the next draw
+    s.T = null; s.TA = null; // rebuilt on the next draw
     syncAll();
     draw();
   }
@@ -2799,8 +2873,11 @@ const colourWin = (() => {
     const key = JSON.stringify(s.look) + (s.affected ? "a" : "") + (det ? "d" + s.det.no : "");
     if (s.col && s.colKey === key) return s.col;
     const img = new ImageData(new Uint8ClampedArray(c.base.data), c.W, c.H);
-    if (colourActive(s.look)) { if (!s.T) s.T = colourTables(s.look); colourPixels(img.data, c.W, c.H, c.y0, c.fullH, s.T, s.affected); }
-    if (det && !s.affected && sharpenLevel(s.look)) sharpenPixels(img.data, c.W, c.H, sharpenLevel(s.look));
+    if (s.affected) { // where Sky (above the horizon) and Sea (below) would act, even before they're set
+      if (!s.TA) { const sp = s.look.split.on; s.TA = { n: COLOUR_LUT_N, look: s.look, split: sp, a: Grade.buildLut(s.look, sp ? "sky" : "both", COLOUR_LUT_N), b: sp ? Grade.buildLut(s.look, "sea", COLOUR_LUT_N) : null }; }
+      colourPixels(img.data, c.W, c.H, c.y0, c.fullH, s.TA, true);
+    } else if (colourActive(s.look)) { if (!s.T) s.T = colourTables(s.look); colourPixels(img.data, c.W, c.H, c.y0, c.fullH, s.T, false); }
+    if (det && !s.affected && sharpAmount(s.look)) sharpenPixels(img.data, c.W, c.H, sharpAmount(s.look));
     s.col = img; s.colKey = key;
     return img;
   }
@@ -2907,7 +2984,7 @@ const colourWin = (() => {
     s.opts = opts;
     s.look = Grade.sanitise(opts.look || Grade.defaults()); // what the photo or video already has, or a fresh start
     s.committed = JSON.stringify(s.look); s.undo = []; $c("colUndo").disabled = true;
-    s.T = null; s.base = null; s.img = null; s.det = null; s.detNo++; s.cmp = "after"; s.hold = false; s.affected = false; $c("colAffected").checked = false;
+    s.T = null; s.TA = null; s.base = null; s.img = null; s.det = null; s.detNo++; s.cmp = "after"; s.hold = false; s.affected = false; $c("colAffected").checked = false;
     document.querySelectorAll("#colModal [data-cmp]").forEach(x => x.classList.toggle("on", x.dataset.cmp === "after"));
     $c("colTitle").textContent = opts.title || "🎨 Colour and sharpness";
     if (opts.intro) $c("colIntro").innerHTML = opts.intro;
@@ -6607,6 +6684,13 @@ function updateStreetViewArrows() {
     });
   });
   $("vxPrepFps").addEventListener("change", vxColourUi);
+  // A lower frame rate: say what to try if Google won't publish it
+  function vxFpsAdvice(flash) {
+    const el = $("vxFpsAdvice"), low = $("vxPrepFps").value !== "orig";
+    el.hidden = !low;
+    if (low && flash) { el.classList.remove("flash"); void el.offsetWidth; el.classList.add("flash"); }
+  }
+  $("vxPrepFps").addEventListener("change", () => vxFpsAdvice(true));
 
   function vxFillSettings() {
     vxColourUi();
@@ -6757,6 +6841,7 @@ function updateStreetViewArrows() {
     } else $("vxRecMode").value = "normal";
     $("vxPrepFps").value = vxModeKeyForSpeed(gpxTypicalSpeed(g) * 3.6);
     vxPrepFpsLimits();
+    vxFpsAdvice(false);
   }
 
   // ---- The track used: as recorded, moved (if the GPS put it in the wrong place), and for photos optionally cleaned ----
@@ -7200,7 +7285,7 @@ ${pts}
         const body = JSON.stringify({ id: vx.video.id, encoder: enc, copy: plan.orig, fps: plan.fps, k: plan.K, ss: plan.ss, t: plan.tSrc,
           width: vx.video.width, height: vx.video.height, created: new Date(plan.a * 1000).toISOString().replace(/\.\d{3}Z$/, "Z"), out: files.video,
           ...(!plan.orig && colourActive(vx.colour) ? { colour: colourForVideo(vx.colour) } : {}),
-          ...(!plan.orig && sharpenLevel(vx.colour) ? { sharpen: SHARPEN_LEVELS[sharpenLevel(vx.colour)].name } : {}) });
+          ...(!plan.orig && sharpAmount(vx.colour) ? { sharpen: sharpAmount(vx.colour) } : {}) });
         const job = (await (await vxApi("/api/encode", { method: "POST", body, headers: { "Content-Type": "application/json" } })).json()).job;
         vx.prepJob = job;
         let info;
@@ -8536,7 +8621,7 @@ ${pts}
     const bestFrame = $("vxBestFrame").checked;
     let sharperPicked = 0, darkSkipped = 0, saved = 0;
     const mode = $("vxOutMode").value, overlap = parseInt($("vxOverlap").value, 10);
-    const sharpen = sharpenLevel(vx.colour) ? SHARPEN_LEVELS[sharpenLevel(vx.colour)].name : "none"; // from Colour and sharpness, done by FFmpeg as each frame is taken
+    const sharpen = sharpAmount(vx.colour); // 0-100, from Colour and sharpness, done by FFmpeg as each frame is taken
     const loadIntoApp = $("vxLoadIntoApp").checked;
     const { folder, targets } = vxTargets(n, mode, overlap);
     const results = new Array(n);
@@ -8659,7 +8744,7 @@ ${pts}
       rawXmp: buildUpdatedXmpPacket(meta), // the packet just written, so later exports update it in place
       modified: colourActive(vx.colour), // a colour set for the video carries over to its photos
       // (not its sharpening: FFmpeg did that as each photo was taken, so it isn't done twice)
-      ...(colourActive(vx.colour) ? { colour: { ...JSON.parse(JSON.stringify(vx.colour)), sharpen: 0 } } : {}),
+      ...(colourActive(vx.colour) ? { colour: { ...JSON.parse(JSON.stringify(vx.colour)), sharp: 0 } } : {}),
       fileHeading: meta.heading,
       savedByThisApp: true
     }));
@@ -8688,6 +8773,7 @@ ${pts}
     vx.video = null;
   }
   ["vxCheckClose", "vxPickCancel", "vxDoneBtn"].forEach(id => $(id).addEventListener("click", vxClose));
+  document.querySelectorAll(".vx-cancel-any").forEach(b => b.addEventListener("click", vxClose));
   document.getElementById("extractVideoBtn").addEventListener("click", vxOpen);
 
   // =========================================================================
