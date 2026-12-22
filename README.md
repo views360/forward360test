@@ -2,7 +2,7 @@
 
 Position, orient, and publish 360° photos to Google Street View: a single photo, a whole sequence, or frames extracted from a 360° video.
 
-**▶ Use it now: [views360.github.io/forward360](https://views360.github.io/forward360/)**. Nothing to install, and it works on computers, tablets, and phones.
+**▶ Use it now: [views360.github.io/forward360](https://views360.github.io/forward360/)**. Nothing to install, and it works on computers, tablets, and phones. If you like, install it as an app: in Chrome or Edge, choose **Install app** (on Android, ⋮ › **Add to home screen** › **Install**), and it opens in its own window from its own icon.
 
 ## What it does
 
@@ -17,6 +17,7 @@ Position, orient, and publish 360° photos to Google Street View: a single photo
 - **Blur faces and number plates:** drag a box over each one in the viewer; the blur is added when you save or publish.
 - **Fix photos already on Google:** turn or move published photos without uploading them again, one at a time or a whole walk at once.
 - **Level the horizon** on leaning photos, **smooth** a wobbly GPS route, and **leave out** individual photos without removing them.
+- **Correct over-vivid colour** (for example from a camera's vivid mode), with separate Sky and Sea settings, for one photo, all photos, or a whole video.
 - **Thumbnails** in the photo list, **keyboard shortcuts**, a **daily-limit check** before publishing, and your **existing Street View photos** shown on the map.
 - **Nadir patch:** cover the tripod or pole at the bottom of every photo with your logo or a plain disc, previewed in the viewer.
 - **Undo** any move or forward-view change (Ctrl+Z), and **save your work** as you go or as a project file to carry on later.
