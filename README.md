@@ -6,7 +6,7 @@ Position, orient, and publish 360° photos to Google Street View: a single photo
 
 ## What it does
 
-- **Load** a single 360° photo or a whole sequence of 360° JPGs (2:1 equirectangular).
+- **Load** a single 360° photo or a whole sequence of 360° JPGs (2:1 equirectangular), or Insta360 **.insp** photos, which are stitched into 360° JPGs in the browser (checked with the ONE X and X5).
 - **Position** each photo on a satellite or street map, and drag pins to fine-tune.
 - **Orient** each photo by setting its forward view, so Street View opens facing the way you were travelling. For a sequence, *Aim all at next pin* sets a starting direction for every photo in one click, and *Use this forward view for all photos* copies one forward view to the rest.
 - **Check** your photos with a 360° viewer, map view cone, Street View-style arrows, and a metadata inspector.

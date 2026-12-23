@@ -937,6 +937,7 @@
     .col-view.pano.turning{cursor:grabbing}
     .col-sharp{margin-top:8px;padding-top:8px;border-top:1px solid var(--border)}
     #colModal .modal.col-modal { width: min(1320px, 96vw); max-width: 96vw; }
+    #colModal .vx-resizable { position: relative; resize: both; min-width: min(640px, calc(100vw - 32px)); min-height: 320px; max-height: calc(100vh - 16px); }
     .col-time[hidden], #colModal [hidden] { display: none !important; }
     .col-wrap { display: grid; grid-template-columns: minmax(0, 1fr) 330px; gap: 12px; min-height: 0; }
     @media (max-width: 860px) { .col-wrap { grid-template-columns: 1fr; } }
@@ -969,6 +970,12 @@
     .col-modenote { margin: 2px 0 6px; }
     .vx-fps-advice { flex-basis: 100%; margin: 4px 0 0; color: #fcd34d; }
     .vx-fps-advice.flash { animation: vxFpsFlash 1.6s ease-out; }
+    /* "Loading…" and other work in progress in My Street View uploads: bold, coloured, with a spinner */
+    .gsv-busy { font-weight: 700; color: #fbbf24; }
+    .gsv-busy::before { content: ""; display: inline-block; width: 0.85em; height: 0.85em; margin-right: 0.45em; vertical-align: -0.1em;
+      border: 2px solid currentColor; border-right-color: transparent; border-radius: 50%; animation: gsvSpin 0.8s linear infinite; }
+    @keyframes gsvSpin { to { transform: rotate(360deg); } }
+    @media (prefers-reduced-motion: reduce) { .gsv-busy::before { animation: none; } }
     @keyframes vxFpsFlash { 0%, 40% { background: rgba(251,191,36,.28); } 100% { background: transparent; } }
     .col-reset { font-size: 12px; padding: 3px 8px; }
     .col-row3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
@@ -985,13 +992,19 @@
     .col-sub { border-top: 1px solid var(--border); margin-top: 8px; padding-top: 6px; }
     #colModal .vx-resizable.vx-big { width: calc(100vw - 24px) !important; height: calc(100vh - 24px) !important; }
     #moverModal .vx-resizable.vx-big { width: calc(100vw - 24px) !important; height: calc(100vh - 24px) !important; }
-    #moverModal h2 { padding-right: 44px; }
+    #moverModal h2 { padding-right: 88px; }
     #moverModal .vx-sized { display: flex; flex-direction: column; }
     #moverModal .vx-sized #vxTrackMap { flex: 1 1 auto; height: auto; min-height: 300px; }
     #vxModal .vx-resizable { position: relative; resize: both; min-width: min(640px, calc(100vw - 32px)); min-height: 320px; max-width: calc(100vw - 16px); max-height: calc(100vh - 16px); }
     #vxModal .vx-resizable.vx-big { width: calc(100vw - 24px) !important; height: calc(100vh - 24px) !important; }
-    .vx-max-btn { position: absolute; top: 12px; right: 14px; padding: 2px 9px; font-size: 15px; line-height: 1.4; z-index: 3; }
-    #vxModal h2 { padding-right: 44px; }
+    .vx-max-btn { position: absolute; top: 12px; right: 50px; padding: 2px 9px; font-size: 15px; line-height: 1.4; z-index: 3; }
+    .win-x { position: absolute; top: 12px; right: 14px; padding: 2px 9px; font-size: 15px; line-height: 1.4; z-index: 3; }
+    #vxModal h2, #colModal h2 { padding-right: 88px; }
+    #gsvModal .gsv-win { position: relative; }
+    #gsvModal .gsv-head { padding-right: 88px; }
+    #gsvModal .gsv-win.vx-big { width: calc(100vw - 24px); max-width: none; height: calc(100vh - 24px); max-height: none; }
+    #gsvModal .gsv-win.vx-big .gsv-table-wrap { max-height: calc(100vh - 330px); }
+    #gsvModal .gsv-win.vx-big .gsv-runs { max-height: calc(100vh - 420px); }
     .vx-sync-mapcol { display: flex; flex-direction: column; min-height: 0; }
     #vxSyncMap { flex: 1 1 auto; min-height: 300px; height: auto !important; }
     #vxPtsMap { height: 440px; border-radius: 8px; border: 1px solid var(--border); }
@@ -1121,7 +1134,7 @@
   </div>
 
   <div class="toolbar-group" id="toolbar" role="toolbar" aria-label="Main tools">
-    <label class="file-btn icon-btn ic-file with-label" title="Load 360° JPGs (one photo or a whole sequence)" aria-label="Load 360° JPGs"><svg class="ic" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 8.5V18a1.5 1.5 0 0 0 1.5 1.5h16a1.5 1.5 0 0 0 1.5-1.5V9.5A1.5 1.5 0 0 0 20 8h-8l-2-2.5H4A1.5 1.5 0 0 0 2.5 7z"/><rect x="6" y="3" width="7" height="6" rx="0.8" transform="rotate(-10 9.5 6)"/><rect x="11" y="2.6" width="7" height="6" rx="0.8" transform="rotate(8 14.5 5.6)"/><path d="M6.5 15.5l3-3 2.5 2.5 2-2 3.5 3.5" stroke-width="1.5"/></svg><span class="ib-label">Load</span><input type="file" id="fileInput" accept=".jpg,.jpeg,image/jpeg,.json,application/json" multiple /></label>
+    <label class="file-btn icon-btn ic-file with-label" title="Load 360° JPGs (one photo or a whole sequence), or Insta360 .insp photos" aria-label="Load 360° JPGs"><svg class="ic" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 8.5V18a1.5 1.5 0 0 0 1.5 1.5h16a1.5 1.5 0 0 0 1.5-1.5V9.5A1.5 1.5 0 0 0 20 8h-8l-2-2.5H4A1.5 1.5 0 0 0 2.5 7z"/><rect x="6" y="3" width="7" height="6" rx="0.8" transform="rotate(-10 9.5 6)"/><rect x="11" y="2.6" width="7" height="6" rx="0.8" transform="rotate(8 14.5 5.6)"/><path d="M6.5 15.5l3-3 2.5 2.5 2-2 3.5 3.5" stroke-width="1.5"/></svg><span class="ib-label">Load</span><input type="file" id="fileInput" accept=".jpg,.jpeg,image/jpeg,.insp,.json,application/json" multiple /></label>
     <button id="extractVideoBtn" class="icon-btn ic-file" title="360° video + GPX: extract JPGs, or prep a blue line for Street View" aria-label="Video and GPX: extract JPGs or prep a blue line"><svg class="ic" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="4" width="13" height="16" rx="1.5"/><path d="M5.5 4v16M12.5 4v16"/><path d="M3.6 7h0.8M3.6 10.5h0.8M3.6 14h0.8M3.6 17.3h0.8M13.6 7h0.8M13.6 10.5h0.8M13.6 14h0.8M13.6 17.3h0.8" stroke-width="1.4"/><path d="M15.5 12h6M19 9.2l2.6 2.8-2.6 2.8"/></svg></button>
     <span class="tb-sep" aria-hidden="true"></span>
     <button id="prevPhotoBtn" class="icon-btn ic-nav" disabled title="Previous photo (←)" aria-label="Previous photo"><svg class="ic" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
@@ -1186,7 +1199,7 @@
         </select>
         <label class="file-btn add-btn" title="Add more 360° JPGs to the current sequence">
           ➕ Add
-          <input type="file" id="addFileInput" accept=".jpg,.jpeg,image/jpeg" multiple />
+          <input type="file" id="addFileInput" accept=".jpg,.jpeg,image/jpeg,.insp" multiple />
         </label>
       </div>
     </div>
@@ -1414,7 +1427,7 @@
       <h3 class="help-h">Top bar</h3>
       <p class="hsec-intro">The icons along the top of the window, from left to right.</p>
       <div class="hitem" data-k="help juice coffee donate"><h4><span class="inl ic-help"><svg class="ic" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.6 8.6a3.5 3.5 0 1 1 5.1 3.1c-1 .5-1.7 1.2-1.7 2.4v.6"/><circle cx="12" cy="18.6" r="0.9" fill="currentColor" stroke="none"/></svg></span> How to use, and 🧃 juice</h4><p><strong>?</strong> opens this guide. The juice glass is a link to support the author.</p></div>
-      <div class="hitem" data-k="open import jpg files add"><h4><span class="inl ic-file"><svg class="ic" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 8.5V18a1.5 1.5 0 0 0 1.5 1.5h16a1.5 1.5 0 0 0 1.5-1.5V9.5A1.5 1.5 0 0 0 20 8h-8l-2-2.5H4A1.5 1.5 0 0 0 2.5 7z"/><rect x="6" y="3" width="7" height="6" rx="0.8" transform="rotate(-10 9.5 6)"/><rect x="11" y="2.6" width="7" height="6" rx="0.8" transform="rotate(8 14.5 5.6)"/><path d="M6.5 15.5l3-3 2.5 2.5 2-2 3.5 3.5" stroke-width="1.5"/></svg></span> Load</h4><p>Opens 360° JPGs: a whole sequence at once, or a single photo. Photos must be 2:1 equirectangular. You can also open a saved project (.json) here. To add more photos to what's loaded, use <strong>➕ Add</strong> at the top of the photo list.</p></div>
+      <div class="hitem" data-k="open import jpg files add insp insta360"><h4><span class="inl ic-file"><svg class="ic" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 8.5V18a1.5 1.5 0 0 0 1.5 1.5h16a1.5 1.5 0 0 0 1.5-1.5V9.5A1.5 1.5 0 0 0 20 8h-8l-2-2.5H4A1.5 1.5 0 0 0 2.5 7z"/><rect x="6" y="3" width="7" height="6" rx="0.8" transform="rotate(-10 9.5 6)"/><rect x="11" y="2.6" width="7" height="6" rx="0.8" transform="rotate(8 14.5 5.6)"/><path d="M6.5 15.5l3-3 2.5 2.5 2-2 3.5 3.5" stroke-width="1.5"/></svg></span> Load</h4><p>Opens 360° JPGs: a whole sequence at once, or a single photo. Photos must be 2:1 equirectangular. It also opens Insta360 <strong>.insp</strong> photos and stitches them into 360° JPGs (see Tips › Insta360 .insp photos). You can also open a saved project (.json) here. To add more photos to what's loaded, use <strong>➕ Add</strong> at the top of the photo list.</p></div>
       <div class="hitem" data-k="video mp4 gpx desktop"><h4><span class="inl ic-file"><svg class="ic" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="4" width="13" height="16" rx="1.5"/><path d="M5.5 4v16M12.5 4v16"/><path d="M3.6 7h0.8M3.6 10.5h0.8M3.6 14h0.8M3.6 17.3h0.8M13.6 7h0.8M13.6 10.5h0.8M13.6 14h0.8M13.6 17.3h0.8" stroke-width="1.4"/><path d="M15.5 12h6M19 9.2l2.6 2.8-2.6 2.8"/></svg></span> Video + GPX</h4><p>Works with a 360° video and its GPX track (desktop version): extract geotagged JPGs, or prepare a blue line. See <a href="#help-video" data-help-jump="help-video">Video + GPX</a>.</p></div>
       <div class="hitem" data-k="navigate arrows"><h4><span class="inl ic-nav"><svg class="ic" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></span><span class="inl ic-nav"><svg class="ic" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></span> Previous and Next</h4><p>Step through the photos in list order. Keys: <kbd>←</kbd> <kbd>→</kbd>.</p></div>
       <div class="hitem" data-k="undo mistake revert"><h4><span class="inl ic-edit"><svg class="ic" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 14L4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg></span> Undo</h4><p>Undoes moves, forward-view changes, blurs, levelling, leaving out, and more, one step at a time. Keys: <kbd>Ctrl</kbd>+<kbd>Z</kbd> (<kbd>⌘</kbd>+<kbd>Z</kbd> on a Mac).</p></div>
@@ -1553,6 +1566,8 @@
     <section class="hsec" id="help-tips">
       <h3 class="help-h">Tips and troubleshooting</h3>
       <div class="hitem" data-k="single photo one image"><h4>A single 360° photo</h4><p>Load it, place it on the map (click, drag, or search), set the forward view on a recognisable feature in the viewer, then point the green dot at that same feature on the map (or click it on the map). Check by turning the view: the orange cone should follow.</p></div>
+      <div class="hitem" data-k="insp insta360 one x x5 stitch fisheye raw camera"><h4>Insta360 .insp photos</h4><p>An .insp is the camera's raw photo: the two fisheye pictures side by side, plus the camera's lens and motion-sensor data. Load it like a JPG and Forward360 stitches it into a 360° JPG, levelled using the camera's motion sensor, and keeps its date and GPS position. It takes a few seconds per photo (about 20 for an X5 photo) and needs plenty of memory, so a computer is best; your .insp file isn't changed. The lens settings have been checked against Insta360's own stitching for the <strong>ONE X</strong> and <strong>X5</strong>. Photos from other Insta360 cameras are stitched with the nearest settings and Forward360 tells you to check where the two halves meet (at the sides of the picture). If a stitch isn't right, export a JPG from Insta360 Studio or the Insta360 app instead, or turn on in-camera stitching so the camera saves JPGs.</p></div>
+      <div class="hitem" data-k="window bigger maximise full screen close x resize"><h4>Bigger windows</h4><p>The bigger windows (My Street View uploads, Colour and sharpness, the 360° video window, and Check or move the track) have two buttons at the top right: <strong>⤢</strong> makes the window fill the screen (<strong>⤡</strong> puts it back), and <strong>✕</strong> closes it, the same as Cancel or Close. Most of them can also be resized by dragging their bottom-right corner.</p></div>
       <div class="hitem" data-k="phone tablet mobile large"><h4>Phones and tablets</h4><p>Everything works, but very large photos may be too big for a phone to redraw for blur, levelling, or a nadir patch. Forward360 says when that happens; a computer is more reliable.</p></div>
       <div class="hitem" data-k="desktop localhost port 8360"><h4>Desktop version and Google sign-in</h4><p>The desktop version runs at http://localhost:8360 (or 8361/8362). If all three are busy, Forward360 is probably already running: look for its browser tab.</p></div>
       <div class="hitem" data-k="privacy data"><h4>Privacy</h4><p>Your photos stay on your device until you publish them. See the <a class="gsv-link" href="https://views360.github.io/forward360/privacy.html" target="_blank" rel="noopener">privacy page</a>.</p></div>
@@ -1618,6 +1633,7 @@
 <div class="modal-backdrop" id="vxModal" role="dialog" aria-modal="true" aria-labelledby="vxTitle">
   <div class="modal wide vx-resizable">
     <button type="button" id="vxMaxBtn" class="vx-max-btn" title="Make this window fill the screen (or drag its bottom-right corner to resize it)" aria-label="Make this window bigger">⤢</button>
+    <button type="button" id="vxXBtn" class="win-x" title="Close" aria-label="Close">✕</button>
     <h2 id="vxTitle">🎬 Extract geotagged frames from a 360° video</h2>
 
     <div class="vx-step" id="vxStepCheck">
@@ -1747,6 +1763,7 @@
           <input type="range" id="vxSyncSlider" min="0" max="1" step="0.1" value="0" aria-label="Moment in the video" />
           <div class="vx-inline vx-sync-steps">
             <button data-step="-10">⏪ 10 s</button><button data-step="-1">◀ 1 s</button><button data-step="1">1 s ▶</button><button data-step="10">10 s ⏩</button>
+            <span class="vx-note" id="vxSyncStepNote"></span>
             <span class="vx-note" id="vxSyncTime"></span>
           </div>
         </div>
@@ -1824,6 +1841,7 @@
 <div class="modal-backdrop" id="colModal" role="dialog" aria-modal="true" aria-labelledby="colTitle">
   <div class="modal wide vx-resizable col-modal">
     <button type="button" id="colMaxBtn" class="vx-max-btn" title="Make this window fill the screen (or drag its bottom-right corner to resize it)" aria-label="Make this window bigger">⤢</button>
+    <button type="button" id="colXBtn" class="win-x" title="Close" aria-label="Close">✕</button>
     <h2 id="colTitle">🎨 Colour and sharpness</h2>
     <p class="vx-note" style="margin-top:0;" id="colIntro">Calm colours that came out too vivid, for example from a camera's vivid mode. Start with <strong>Reduce vivid</strong>. At the coast, open <strong>Sky</strong> and <strong>Sea</strong> and use <strong>Pick</strong> on each; inland, tick <strong>No sea</strong>. Your original is never changed: the colour is added when you save or publish.</p>
     <div class="col-wrap">
@@ -1870,6 +1888,7 @@
 <div class="modal-backdrop" id="moverModal" role="dialog" aria-modal="true" aria-labelledby="moverTitle">
   <div class="modal wide vx-resizable">
     <button type="button" id="mvMaxBtn" class="vx-max-btn" title="Make this window fill the screen (or drag its bottom-right corner to resize it)" aria-label="Make this window bigger">⤢</button>
+    <button type="button" id="mvXBtn" class="win-x" title="Close" aria-label="Close">✕</button>
     <h2 id="moverTitle">🗺️ Check or move the track</h2>
     <p class="vx-note" style="margin-top:0;" id="moverIntro"></p>
     <form class="vx-inline" id="vxTrackSearch" style="margin-bottom:6px;flex-wrap:wrap;">
@@ -1895,7 +1914,9 @@
 
 <!-- Publish to Google Street View -->
 <div class="modal-backdrop" id="gsvModal" role="dialog" aria-modal="true" aria-labelledby="gsvTitle">
-  <div class="modal wide">
+  <div class="modal wide gsv-win">
+    <button type="button" id="gsvMaxBtn" class="vx-max-btn" title="Make this window fill the screen" aria-label="Make this window bigger">⤢</button>
+    <button type="button" id="gsvXBtn" class="win-x" title="Close" aria-label="Close">✕</button>
     <div class="gsv-head">
       <h2 id="gsvTitle">🌍 Publish to Google Street View</h2>
       <span class="gsv-account" id="gsvAccount"></span>
@@ -2729,6 +2750,7 @@ const colourWin = (() => {
     // Video position
     $c("colTimeRange").addEventListener("input", e => seekTo(+e.target.value));
     document.querySelectorAll("[data-cstep]").forEach(b => b.addEventListener("click", () => seekTo(s.t + +b.dataset.cstep)));
+    $c("colXBtn").addEventListener("click", () => close()); // ✕: the same as Cancel
     // Full-screen
     $c("colMaxBtn").addEventListener("click", () => {
       const m2 = $c("colMaxBtn").parentElement, big = m2.classList.toggle("vx-big");
@@ -3015,6 +3037,209 @@ const colourWin = (() => {
   }
   return { open, close, get look() { return s.look; } };
 })();
+
+// ---- Insta360 .insp photos: stitched into 360° JPGs in the browser ----
+// An .insp is a JPEG of the two raw fisheye images, followed by Insta360's own data: the lens centres and
+// sizes for this camera (field 5 of record 0x101), and the motion sensor reading (record 0x300), which gives
+// which way is up. The lens model for each camera was fitted against Insta360 Studio's own stitching.
+const INSP_MAGIC = "8db42d694ccc418790edff439fe026bf";
+const INSP_PROFILES = {
+  // f/r: focal length as a share of the lens radius in the file; k, q: lens curve; rel: lens 2's small
+  // turn (degrees); up: which motion-sensor axis (and sign) is each axis of "up" in lens 1's frame
+  "Insta360 One2": { name: "ONE X", fr: [0.57318, 0.57732], k: [0.065523, 0.051082], q: [-0.020787, -0.015160],
+                     rel: [-0.241, -0.222, 0.673], up: [[0, -1], [1, -1], [2, -1]] },
+  "Insta360 X5": { name: "X5", fr: [0.53368, 0.53656], k: [0.048110, 0.043178], q: [-0.004864, -0.003379],
+                   rel: [-0.364, -0.516, -0.667], up: [[2, -1], [0, -1], [1, -1]] }
+};
+
+function inspRecords(buf) {
+  const b = new Uint8Array(buf), n = b.length, dv = new DataView(buf);
+  if (n < 78 || new TextDecoder("latin1").decode(b.subarray(n - 32)) !== INSP_MAGIC) return null;
+  const tlen = dv.getUint32(n - 40, true), out = {};
+  let pos = n - 78;
+  while (pos > n - tlen && pos > 6) {
+    const id = dv.getUint16(pos, true), len = dv.getUint32(pos + 2, true);
+    if (len > pos) break;
+    out[id] = b.subarray(pos - len, pos);
+    pos -= len + 6;
+  }
+  return out;
+}
+
+function inspProtoFields(d) {
+  const out = {};
+  let i = 0;
+  const varint = () => { let v = 0, m = 1, c; do { c = d[i++]; v += (c & 0x7f) * m; m *= 128; } while (c & 0x80 && i < d.length); return v; };
+  while (i < d.length) {
+    const key = varint(), f = Math.floor(key / 8), wt = key % 8;
+    if (wt === 0) { const v = varint(); if (!(f in out)) out[f] = v; }
+    else if (wt === 2) { const l = varint(); if (!(f in out)) out[f] = d.subarray(i, i + l); i += l; }
+    else if (wt === 1) i += 8;
+    else if (wt === 5) i += 4;
+    else break;
+  }
+  return out;
+}
+
+function inspInfo(buf) {
+  const r = inspRecords(buf);
+  if (!r || !r[0x101]) return null;
+  const f = inspProtoFields(r[0x101]), txt = b => new TextDecoder("latin1").decode(b).replace(/\0+$/, "");
+  const model = f[2] ? txt(f[2]) : "", off = f[5] ? txt(f[5]).split("_").slice(1).map(Number) : [];
+  if (off.length < 14 || off.slice(0, 14).some(v => !Number.isFinite(v))) return null;
+  let acc = null, accKind = null;
+  const a = r[0x300];
+  if (a && a.length >= 20) {
+    const dv = new DataView(a.buffer, a.byteOffset, a.byteLength), sum = [0, 0, 0];
+    let n = 0;
+    if (a.length % 56 === 0) { // older cameras: time, then accelerometer and gyro as 8-byte numbers (in g)
+      accKind = 56;
+      for (let o = 0; o + 56 <= a.length; o += 56, n++) for (let k = 0; k < 3; k++) sum[k] += dv.getFloat64(o + 8 + 8 * k, true);
+    } else if (a.length % 20 === 0) { // newer cameras: time, then 2-byte values offset by 32768 (1024 = 1 g)
+      accKind = 20;
+      for (let o = 0; o + 20 <= a.length; o += 20, n++) for (let k = 0; k < 3; k++) sum[k] += dv.getUint16(o + 8 + 2 * k, true) - 32768;
+    }
+    if (n) acc = sum.map(v => v / n);
+  }
+  return { model, off, acc, accKind };
+}
+
+const isInspName = name => /\.insp$/i.test(name || "");
+
+// Stitch an .insp into an equirectangular JPEG File (same name, .jpg), keeping its EXIF (date, GPS).
+// onProgress(fraction) is called as it goes.
+async function stitchInsp(file, onProgress = () => {}) {
+  const buf = await file.arrayBuffer();
+  const info = inspInfo(buf);
+  if (!info) throw new Error("it doesn't contain Insta360's lens data (it may have been edited or converted)");
+  const known = INSP_PROFILES[info.model];
+  // Other Insta360 cameras: the nearest fitted camera (by the kind of motion data), which may need checking
+  const P = known || (info.accKind === 56 ? INSP_PROFILES["Insta360 One2"] : INSP_PROFILES["Insta360 X5"]);
+  const blob = new Blob([buf], { type: "image/jpeg" });
+  let bmp;
+  try { bmp = await createImageBitmap(blob); }
+  catch (_) { bmp = await createImageBitmap(blob, { resizeWidth: 6144, resizeHeight: 3072, resizeQuality: "high" }); }
+  const sw = bmp.width, sh = bmp.height, S = sw / info.off[12];
+  let sc = document.createElement("canvas");
+  sc.width = sw; sc.height = sh;
+  let sctx = sc.getContext("2d", { willReadFrequently: true });
+  if (!sctx) throw new Error("this device doesn't have enough memory to open a picture this big");
+  sctx.drawImage(bmp, 0, 0);
+  if (bmp.close) bmp.close();
+  const src = sctx.getImageData(0, 0, sw, sh).data;
+  sc.width = 0; sc = sctx = null; // free the copy
+  const o = info.off;
+  const lens = [{ r: o[0] * S, cx: o[1] * S, cy: o[2] * S }, { r: o[6] * S, cx: o[7] * S, cy: o[8] * S }]
+    .map((L, i) => ({ ...L, f: P.fr[i] * L.r, k: P.k[i], q: P.q[i] }));
+
+  // Which way is up, in lens 1's frame, from the motion sensor (or straight up the picture if there's none)
+  let up = [1, 0, 0];
+  if (info.acc) {
+    const g = info.acc, m = Math.hypot(...g) || 1;
+    up = P.up.map(([i, s]) => s * g[i] / m);
+  }
+  const nu = Math.hypot(...up); up = up.map(v => v / nu);
+  let h = [-up[2] * up[0], -up[2] * up[1], 1 - up[2] * up[2]]; // lens axis, made level
+  let nh = Math.hypot(...h);
+  if (nh < 1e-3) { h = [1 - up[0] * up[0], -up[0] * up[1], -up[0] * up[2]]; nh = Math.hypot(...h); }
+  h = h.map(v => v / nh);
+  const X = [up[1] * h[2] - up[2] * h[1], up[2] * h[0] - up[0] * h[2], up[0] * h[1] - up[1] * h[0]];
+  const R0 = [[X[0], up[0], h[0]], [X[1], up[1], h[1]], [X[2], up[2], h[2]]]; // world (right, up, forward) to lens 1
+  const rad = Math.PI / 180, [a0, a1, a2] = P.rel.map(v => v * rad);
+  const mul = (A, B) => A.map(r => [0, 1, 2].map(j => r[0] * B[0][j] + r[1] * B[1][j] + r[2] * B[2][j]));
+  const Ry = t => [[Math.cos(t), 0, Math.sin(t)], [0, 1, 0], [-Math.sin(t), 0, Math.cos(t)]];
+  const Rx = t => [[1, 0, 0], [0, Math.cos(t), -Math.sin(t)], [0, Math.sin(t), Math.cos(t)]];
+  const Rz = t => [[Math.cos(t), -Math.sin(t), 0], [Math.sin(t), Math.cos(t), 0], [0, 0, 1]];
+  const R2 = mul(mul(mul(Rz(a2), Rx(a1)), Ry(Math.PI + a0)), R0);
+  const feather = 3 * rad;
+
+  // Where a direction falls in one lens's picture (bilinear sample into px)
+  const sample = (L, R, dx, dy, dz, px) => {
+    const x = R[0][0] * dx + R[0][1] * dy + R[0][2] * dz, y = R[1][0] * dx + R[1][1] * dy + R[1][2] * dz,
+      z = R[2][0] * dx + R[2][1] * dy + R[2][2] * dz;
+    const th = Math.acos(Math.max(-1, Math.min(1, z))), s = Math.hypot(x, y) || 1e-9, t2 = th * th;
+    const rho = L.f * th * (1 + L.k * t2 + L.q * t2 * t2);
+    let mx = L.cx + rho * x / s, my = L.cy - rho * y / s; // pixel centres at whole numbers, as fitted
+    if (mx < 0) mx = 0; else if (mx > sw - 1.001) mx = sw - 1.001;
+    if (my < 0) my = 0; else if (my > sh - 1.001) my = sh - 1.001;
+    const ix = mx | 0, iy = my | 0, fx = mx - ix, fy = my - iy, i0 = (iy * sw + ix) * 4, i1 = i0 + sw * 4;
+    for (let c = 0; c < 3; c++)
+      px[c] = (src[i0 + c] * (1 - fx) + src[i0 + 4 + c] * fx) * (1 - fy) + (src[i1 + c] * (1 - fx) + src[i1 + 4 + c] * fx) * fy;
+    return th;
+  };
+  const theta = (R, dx, dy, dz) => Math.acos(Math.max(-1, Math.min(1, R[2][0] * dx + R[2][1] * dy + R[2][2] * dz)));
+
+  // Match the two lenses' brightness where they overlap
+  const p1 = [0, 0, 0], p2 = [0, 0, 0], s1 = [0, 0, 0], s2 = [0, 0, 0];
+  let nOv = 0;
+  for (let j = 0; j < 256; j++) for (let i = 0; i < 512; i++) {
+    const lon = ((i + 0.5) / 512 - 0.5) * 2 * Math.PI + Math.PI, lat = (0.5 - (j + 0.5) / 256) * Math.PI;
+    const dx = Math.cos(lat) * Math.sin(lon), dy = Math.sin(lat), dz = Math.cos(lat) * Math.cos(lon);
+    if (Math.abs(theta(R0, dx, dy, dz) - theta(R2, dx, dy, dz)) > 4 * rad) continue;
+    sample(lens[0], R0, dx, dy, dz, p1); sample(lens[1], R2, dx, dy, dz, p2);
+    for (let c = 0; c < 3; c++) { s1[c] += p1[c]; s2[c] += p2[c]; }
+    nOv++;
+  }
+  const g1 = [0, 1, 2].map(c => nOv ? Math.sqrt((s1[c] + 1) / (s2[c] + 1)) : 1); // lens 1 ÷ g1, lens 2 × g1
+
+  // The output: as wide as the camera's picture, made smaller only if this device can't hold it
+  let W = sw, out = null, octx = null;
+  for (const w of [sw, 8192, 6144, 5760, 4096]) {
+    if (w > sw) continue;
+    out = document.createElement("canvas"); out.width = w; out.height = w / 2;
+    octx = out.getContext("2d");
+    try { if (octx && octx.createImageData(w, 1)) { octx.fillRect(w - 1, w / 2 - 1, 1, 1); if (octx.getImageData(w - 1, w / 2 - 1, 1, 1).data[3]) { W = w; break; } } } catch (_) {}
+    out.width = 0; out = null;
+  }
+  if (!out) throw new Error("this device doesn't have enough memory to make the 360° photo");
+  const H = W / 2, sinLon = new Float64Array(W), cosLon = new Float64Array(W);
+  for (let i = 0; i < W; i++) { const lon = ((i + 0.5) / W - 0.5) * 2 * Math.PI + Math.PI; sinLon[i] = Math.sin(lon); cosLon[i] = Math.cos(lon); }
+  const band = 64, a = [0, 0, 0], b = [0, 0, 0];
+  for (let y0 = 0; y0 < H; y0 += band) {
+    const rows = Math.min(band, H - y0), img = octx.createImageData(W, rows), d = img.data;
+    for (let r = 0; r < rows; r++) {
+      const lat = (0.5 - (y0 + r + 0.5) / H) * Math.PI, cl = Math.cos(lat), sl = Math.sin(lat);
+      for (let i = 0; i < W; i++) {
+        const dx = cl * sinLon[i], dy = sl, dz = cl * cosLon[i];
+        const w = Math.max(0, Math.min(1, 0.5 + (theta(R2, dx, dy, dz) - theta(R0, dx, dy, dz)) / (2 * feather)));
+        const o4 = (r * W + i) * 4;
+        if (w > 0) sample(lens[0], R0, dx, dy, dz, a);
+        if (w < 1) sample(lens[1], R2, dx, dy, dz, b);
+        for (let c = 0; c < 3; c++) d[o4 + c] = (w > 0 ? a[c] / g1[c] * w : 0) + (w < 1 ? b[c] * g1[c] * (1 - w) : 0);
+        d[o4 + 3] = 255;
+      }
+    }
+    octx.putImageData(img, 0, y0);
+    onProgress((y0 + rows) / H);
+    await new Promise(res => setTimeout(res, 0)); // let the page update
+  }
+  const jpg = await new Promise(res => out.toBlob(res, "image/jpeg", 0.92));
+  out.width = 0;
+  if (!jpg) throw new Error("the stitched photo couldn't be saved (not enough memory)");
+  // Keep the camera's EXIF (date and GPS) by copying its EXIF block into the new JPEG
+  const ob = new Uint8Array(await jpg.arrayBuffer()), ib = new Uint8Array(buf);
+  let exif = null;
+  for (let p = 2; p + 4 < ib.length && ib[p] === 0xFF;) {
+    const m = ib[p + 1], len = (ib[p + 2] << 8) | ib[p + 3];
+    if (m === 0xDA) break;
+    if (m === 0xE1 && new TextDecoder("latin1").decode(ib.subarray(p + 4, p + 10)) === "Exif\0\0") { exif = ib.slice(p, p + 2 + len); break; }
+    p += 2 + len;
+  }
+  if (exif) { // drop its small preview picture (of the two fisheyes): unlink the second IFD
+    try {
+      const dv = new DataView(exif.buffer, exif.byteOffset, exif.byteLength), le = exif[10] === 0x49;
+      const ifd0 = 10 + dv.getUint32(14, le), n = dv.getUint16(ifd0, le);
+      dv.setUint32(ifd0 + 2 + n * 12, 0, le);
+    } catch (_) {}
+  }
+  let at = 2;
+  if (ob[2] === 0xFF && ob[3] === 0xE0) at = 4 + ((ob[4] << 8) | ob[5]); // after the JFIF block
+  const parts = exif ? [ob.subarray(0, at), exif, ob.subarray(at)] : [ob];
+  const name = file.name.replace(/\.insp$/i, "") + ".jpg";
+  const result = new File(parts, name, { type: "image/jpeg", lastModified: file.lastModified });
+  result.inspInfo = { model: info.model, camera: known ? known.name : null, levelled: !!info.acc, width: W, fullSize: W === sw };
+  return result;
+}
 
 // ---- Notifications on this device (only while Forward360 is open; nothing is sent anywhere) ----
 // Android needs a service worker to show notifications from a web app, so a tiny one is registered. It doesn't
@@ -5493,7 +5718,23 @@ function updateStreetViewArrows() {
       (changed ? "If you used Aim all, click it again so each photo points at its new next photo." : ""));
   });
 
+  // Insta360 .insp photos are stitched into 360° JPGs first; what to tell the person afterwards
+  const inspNotes = [];
   async function readPhoto(file) {
+    if (isInspName(file.name)) {
+      const label = file.name;
+      try {
+        showAlignToast(`Stitching ${label}…`);
+        file = await stitchInsp(file, f => showAlignToast(`Stitching ${label}: ${Math.round(f * 100)}%`));
+        const i = file.inspInfo;
+        if (!i.camera) inspNotes.push(`${label}: Forward360 hasn't been checked with the ${i.model || "camera that took it"} yet, so check where the two halves meet (at the sides of the picture). If it isn't right, export a JPG from Insta360 Studio or the Insta360 app instead.`);
+        if (!i.levelled) inspNotes.push(`${label}: it has no motion-sensor reading, so it may lean: use ⊟ Level to straighten it.`);
+        if (!i.fullSize) inspNotes.push(`${label}: made ${i.width} pixels wide, smaller than the camera's picture, because this device doesn't have the memory for the full size. A computer can make it full size.`);
+      } catch (e) {
+        alert(`"${label}" couldn't be turned into a 360° photo: ${e.message}.\n\nYou can export it as a JPG from Insta360 Studio or the Insta360 app instead.`);
+        return null;
+      }
+    }
     // Metadata lives at the start of a JPEG, so only read the first 4 MB; the full file is read on export.
     const head = await file.slice(0, 4 * 1024 * 1024).arrayBuffer();
     const meta = parseJpegMetadata(head);
@@ -5633,7 +5874,10 @@ function updateStreetViewArrows() {
 
     const wasEmpty = state.photos.length === 0;
     const loaded = [];
-    for (const file of files) loaded.push(await readPhoto(file));
+    inspNotes.length = 0;
+    for (const file of files) { const p = await readPhoto(file); if (p) loaded.push(p); }
+    if (inspNotes.length) alert(inspNotes.join("\n\n"));
+    if (!loaded.length) return;
     const keep = await screen360(loaded);
     loaded.filter(p => !keep || !keep.includes(p)).forEach(p => { URL.revokeObjectURL(p.url); if (p.thumbUrl) URL.revokeObjectURL(p.thumbUrl); });
     if (!keep || !keep.length) return; // nothing to load: leave the current photos as they are
@@ -5661,12 +5905,14 @@ function updateStreetViewArrows() {
     if (!files.length) return;
 
     const existing = new Set(state.photos.map(p => p.name));
-    const toAdd = files.filter(f => !existing.has(f.name));
+    const toAdd = files.filter(f => !existing.has(f.name.replace(/\.insp$/i, ".jpg")));
     const skipped = files.length - toAdd.length;
 
     const current = state.photos[state.activeIndex] || null;
     const read = [];
-    for (const file of toAdd) read.push(await readPhoto(file));
+    inspNotes.length = 0;
+    for (const file of toAdd) { const p = await readPhoto(file); if (p) read.push(p); }
+    if (inspNotes.length) alert(inspNotes.join("\n\n"));
     const added = (await screen360(read)) || [];
     read.filter(p => !added.includes(p)).forEach(p => { URL.revokeObjectURL(p.url); if (p.thumbUrl) URL.revokeObjectURL(p.thumbUrl); });
     if (!added.length && read.length) return;
@@ -7965,9 +8211,24 @@ ${pts}
   }
   document.querySelectorAll('input[name="vxTool"]').forEach(r => r.addEventListener("change", () => vxSetTool(r.value)));
 
+  // Time-lapse and interval videos: the step buttons move by frames, not seconds
+  const vxSyncByFrame = () => vxPrepK() > 1.5 && vx.video && vx.video.fps > 0;
+  function vxSyncStepUi() {
+    const byFrame = vxSyncByFrame();
+    const real = byFrame ? vxPrepK() / vx.video.fps : 0; // seconds of travel between frames
+    const each = real ? (real >= 1 ? `${+real.toFixed(1)} s` : `${+real.toFixed(2)} s`) : "";
+    document.querySelectorAll(".vx-sync-steps button").forEach(b => {
+      const k = Number(b.dataset.step), a = Math.abs(k);
+      const what = byFrame ? `${a} frame${a > 1 ? "s" : ""}` : `${a} s`;
+      b.textContent = k < 0 ? `${a > 1 ? "⏪" : "◀"} ${what}` : `${what} ${a > 1 ? "⏩" : "▶"}`;
+      b.title = byFrame ? `${k < 0 ? "Back" : "Forward"} ${what} (${+(a * real).toFixed(1)} s of travel)` : `${k < 0 ? "Back" : "Forward"} ${a} second${a > 1 ? "s" : ""} of travel`;
+    });
+    $("vxSyncStepNote").textContent = byFrame ? `Time-lapse: one frame every ${each}` : "";
+  }
   function vxSyncOpen() {
     if (!vx.video) return;
     vxShow("vxStepSync");
+    vxSyncStepUi();
     const v = vx.video, sl = $("vxSyncSlider");
     sl.max = v.duration.toFixed(2);
     sl.step = v.fps > 0 ? (1 / v.fps).toFixed(4) : "0.1";
@@ -7990,8 +8251,12 @@ ${pts}
       vs.map.on("click", vxSyncMapClick);
       vs.line.on("click", e => { L.DomEvent.stop(e); vxSyncMapClick(e, true); });
       sl.addEventListener("input", () => vxSyncSeek(parseFloat(sl.value)));
-      document.querySelectorAll(".vx-sync-steps button").forEach(b => b.addEventListener("click", () =>
-        vxSyncSeek(Math.min(vx.video.duration, Math.max(0, vs.t + Number(b.dataset.step) / vxPrepK())))));
+      document.querySelectorAll(".vx-sync-steps button").forEach(b => b.addEventListener("click", () => {
+        const n = Number(b.dataset.step), fps = vx.video.fps > 0 ? vx.video.fps : 30;
+        // A time-lapse moves a frame at a time (each one is seconds of travel); a normal video, seconds of travel
+        const t = vxSyncByFrame() ? (Math.round(vs.t * fps) + n) / fps : vs.t + n / vxPrepK();
+        vxSyncSeek(Math.min(vx.video.duration, Math.max(0, t)));
+      }));
     }
     setTimeout(() => {
       vs.map.invalidateSize();
@@ -8419,6 +8684,7 @@ ${pts}
   const closeMover = () => $("moverModal").classList.remove("open");
   $("vxTrackReset").addEventListener("click", () => { vt.xf = { ...IDENTITY }; vxTrackDraw(true); });
   $("vxTrackCancel").addEventListener("click", closeMover);
+  $("mvXBtn").addEventListener("click", closeMover);
   $("vxTrackApply").addEventListener("click", () => { closeMover(); if (vt.onApply) vt.onApply({ ...vt.xf }); });
   $("vxTrackHere").addEventListener("click", () => {
     const c = vt.map.getCenter(), P0 = vt.anchor;
@@ -8773,6 +9039,10 @@ ${pts}
     vx.video = null;
   }
   ["vxCheckClose", "vxPickCancel", "vxDoneBtn"].forEach(id => $(id).addEventListener("click", vxClose));
+  $("vxXBtn").addEventListener("click", () => {
+    if (vx.running) { $("vxXBtn").title = "Can't close while this is working: use Stop first"; return; }
+    vxClose();
+  });
   document.querySelectorAll(".vx-cancel-any").forEach(b => b.addEventListener("click", vxClose));
   document.getElementById("extractVideoBtn").addEventListener("click", vxOpen);
 
@@ -10094,7 +10364,23 @@ ${pts}
     gsvModal.classList.remove("open");
   }
   $("gsvReauthBtn").addEventListener("click", () => webGoogle.reauthClick());
+  // A status line that's still working (it has a "…") stands out, so nobody thinks the window has stuck
+  ["gsvListInfo", "gsqInfo"].forEach(id => {
+    const el = $(id), mark = () => el.classList.toggle("gsv-busy", /…/.test(el.textContent) && !/^[✓⚠]/.test(el.textContent));
+    mark();
+    new MutationObserver(mark).observe(el, { childList: true, characterData: true, subtree: true });
+  });
   ["gsvCheckClose", "gsvSetupCancel", "gsvSigninCancel", "gsvPubClose", "gsvPhotosClose"].forEach(id => $(id).addEventListener("click", gsvClose));
+  $("gsvXBtn").addEventListener("click", () => {
+    if (gsv.publishing) { $("gsvXBtn").title = "Can't close while publishing: wait until it finishes"; return; }
+    gsvClose();
+  });
+  $("gsvMaxBtn").addEventListener("click", () => {
+    const big = $("gsvMaxBtn").parentElement.classList.toggle("vx-big");
+    $("gsvMaxBtn").textContent = big ? "⤡" : "⤢";
+    $("gsvMaxBtn").title = big ? "Back to the normal size" : "Make this window fill the screen";
+    $("gsvMaxBtn").setAttribute("aria-label", big ? "Make this window smaller" : "Make this window bigger");
+  });
   $("publishGsvBtn").addEventListener("click", () => gsvOpen("publish"));
   $("myGsvBtn").addEventListener("click", () => gsvOpen("photos"));
 
